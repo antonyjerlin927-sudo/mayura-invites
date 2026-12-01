@@ -1,0 +1,502 @@
+/* ============================================================
+   Mayura Invites — Wedding Order Page
+   Brand colors:
+     Cream        : #FFF8F0
+     Soft Pink    : #EBC9C2
+     Soft Brown   : #9A7660
+     Gold         : #C9A227
+     Dark Text    : #3E3430
+   Fonts:
+     Arapey       : headings
+     Zilla Slab   : body
+   ============================================================ */
+
+:root {
+  --cream:        #FFF8F0;
+  --soft-pink:    #EBC9C2;
+  --soft-pink-2:  #F4DED8;
+  --soft-brown:   #9A7660;
+  --gold:         #C9A227;
+  --gold-soft:    #E2C766;
+  --dark-text:    #3E3430;
+  --muted:        #7C6F68;
+  --white:        #FFFFFF;
+  --border:       rgba(154, 118, 96, 0.22);
+  --shadow-sm:    0 4px 12px rgba(62, 52, 48, 0.06);
+  --shadow-md:    0 10px 28px rgba(62, 52, 48, 0.10);
+  --shadow-lg:    0 22px 60px rgba(62, 52, 48, 0.16);
+  --radius:       14px;
+  --radius-lg:    22px;
+  --ease:         cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Zilla Slab', Georgia, serif;
+  background: var(--cream);
+  color: var(--dark-text);
+  line-height: 1.55;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .brand-text {
+  font-family: 'Arapey', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+}
+
+a { color: var(--soft-brown); text-decoration: none; transition: color 0.25s var(--ease); }
+a:hover { color: var(--gold); }
+
+/* ============ HEADER ============ */
+.site-header {
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: saturate(180%) blur(8px);
+}
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--dark-text); }
+.brand-mark {
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--soft-brown) 100%);
+  color: var(--cream);
+  font-family: 'Arapey', serif;
+  font-size: 20px;
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+}
+.brand-text { font-size: 22px; }
+.site-nav { display: flex; gap: 22px; }
+.site-nav a {
+  font-size: 15px;
+  color: var(--dark-text);
+  position: relative;
+  padding: 4px 0;
+}
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width 0.3s var(--ease);
+}
+.site-nav a:hover { color: var(--gold); }
+.site-nav a:hover::after { width: 100%; }
+
+/* ============ ORDER PAGE ============ */
+.order-page {
+  padding: 48px 28px 80px;
+  min-height: calc(100vh - 70px);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(235, 201, 194, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(201, 162, 39, 0.12) 0%, transparent 50%),
+    var(--cream);
+}
+.order-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* ---- LEFT: invitation preview ---- */
+.invitation-preview {
+  position: sticky;
+  top: 90px;
+}
+.preview-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.preview-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.preview-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--soft-pink-2) 0%, var(--cream) 100%);
+  margin-bottom: 18px;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.preview-image-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease);
+}
+.preview-card:hover .preview-image-wrap img { transform: scale(1.04); }
+
+.preview-fallback {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-family: 'Arapey', serif;
+  font-size: 22px;
+  color: var(--soft-brown);
+  text-align: center;
+  padding: 20px;
+}
+
+.preview-name {
+  font-size: 26px;
+  margin: 4px 0 16px;
+  text-align: center;
+  color: var(--dark-text);
+}
+
+.preview-meta {
+  border-top: 1px dashed var(--border);
+  padding-top: 16px;
+}
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 4px;
+  font-size: 15px;
+}
+.meta-label { color: var(--muted); }
+.meta-value { font-weight: 500; color: var(--dark-text); }
+.meta-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 10px 4px;
+}
+.total-row .meta-label {
+  font-family: 'Arapey', serif;
+  font-size: 18px;
+  color: var(--dark-text);
+}
+.meta-value.total {
+  font-family: 'Arapey', serif;
+  font-size: 22px;
+  color: var(--gold);
+}
+
+/* ---- RIGHT: order form ---- */
+.order-form-section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px 38px;
+  box-shadow: var(--shadow-md);
+}
+.form-title {
+  font-size: 34px;
+  margin: 0 0 6px;
+  color: var(--dark-text);
+}
+.form-subtitle {
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 22px;
+}
+.field { display: flex; flex-direction: column; }
+.field-full { grid-column: 1 / -1; }
+
+.field label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 7px;
+  color: var(--dark-text);
+}
+.req { color: var(--gold); }
+
+.field input,
+.field select {
+  font-family: 'Zilla Slab', serif;
+  font-size: 15px;
+  color: var(--dark-text);
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease);
+  width: 100%;
+  outline: none;
+}
+.field input::placeholder { color: #B6A8A0; }
+
+.field input:hover,
+.field select:hover { border-color: var(--soft-brown); }
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--gold);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.14);
+}
+
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239A7660' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.field.has-error input,
+.field.has-error select {
+  border-color: #C0453B;
+  background: #FBEFED;
+}
+.error-text {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #C0453B;
+  min-height: 14px;
+}
+
+/* ---- Form summary ---- */
+.form-summary {
+  margin-top: 26px;
+  background: linear-gradient(135deg, rgba(235, 201, 194, 0.35) 0%, rgba(255, 248, 240, 0.6) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 15px;
+}
+.summary-total {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-family: 'Arapey', serif;
+  font-size: 20px;
+}
+.summary-total span:last-child { color: var(--gold); font-size: 22px; }
+
+/* ---- Submit button ---- */
+.submit-btn {
+  margin-top: 26px;
+  width: 100%;
+  padding: 15px 24px;
+  font-family: 'Arapey', serif;
+  font-size: 20px;
+  letter-spacing: 0.6px;
+  color: var(--cream);
+  background: linear-gradient(135deg, var(--soft-brown) 0%, var(--gold) 100%);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(154, 118, 96, 0.25);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), filter 0.25s var(--ease);
+}
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgba(154, 118, 96, 0.32);
+  filter: brightness(1.05);
+}
+.submit-btn:active { transform: translateY(0); }
+.submit-btn:focus-visible { outline: 3px solid var(--gold-soft); outline-offset: 3px; }
+
+/* ============ THANK YOU PAGE ============ */
+.thankyou-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(235, 201, 194, 0.45) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(201, 162, 39, 0.18) 0%, transparent 55%),
+    var(--cream);
+  animation: fadeIn 0.6s var(--ease) both;
+}
+.thankyou-card {
+  max-width: 640px;
+  width: 100%;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 56px 48px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+.thankyou-card::before,
+.thankyou-card::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.thankyou-card::before {
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(235, 201, 194, 0.45) 0%, transparent 70%);
+  top: -80px; left: -80px;
+}
+.thankyou-card::after {
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(201, 162, 39, 0.18) 0%, transparent 70%);
+  bottom: -100px; right: -100px;
+}
+
+.thankyou-logo {
+  position: relative;
+  z-index: 1;
+  max-width: 240px;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 24px;
+  display: block;
+}
+.thankyou-logo-text {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  font-family: 'Arapey', serif;
+  font-size: 42px;
+  color: var(--soft-brown);
+  margin: 0 0 24px;
+  letter-spacing: 1px;
+}
+
+.thankyou-heading {
+  position: relative;
+  z-index: 1;
+  font-size: 34px;
+  margin: 0 0 18px;
+  color: var(--dark-text);
+}
+
+.thankyou-message {
+  position: relative;
+  z-index: 1;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0 auto 36px;
+  max-width: 480px;
+}
+
+.thankyou-home-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding: 14px 38px;
+  font-family: 'Arapey', serif;
+  font-size: 19px;
+  letter-spacing: 0.6px;
+  color: var(--cream);
+  background: linear-gradient(135deg, var(--soft-brown) 0%, var(--gold) 100%);
+  border-radius: 30px;
+  box-shadow: 0 8px 18px rgba(154, 118, 96, 0.25);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), filter 0.25s var(--ease);
+}
+.thankyou-home-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgba(154, 118, 96, 0.32);
+  filter: brightness(1.05);
+  color: var(--cream);
+}
+
+/* ============ ANIMATIONS ============ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ RESPONSIVE ============ */
+
+/* Tablet */
+@media (max-width: 980px) {
+  .order-container {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .invitation-preview {
+    position: static;
+    max-width: 520px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .preview-card {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 22px;
+    align-items: center;
+    padding: 20px;
+  }
+  .preview-image-wrap {
+    margin-bottom: 0;
+    aspect-ratio: 3 / 4;
+  }
+  .preview-name { text-align: left; margin-top: 0; }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .header-inner { padding: 12px 18px; }
+  .brand-text { font-size: 18px; }
+  .brand-mark { width: 32px; height: 32px; font-size: 17px; }
+  .site-nav { gap: 14px; }
+  .site-nav a { font-size: 14px; }
+
+  .order-page { padding: 28px 16px 60px; }
+  .order-form-section { padding: 26px 20px; }
+  .form-title { font-size: 26px; }
+  .form-subtitle { font-size: 14.5px; margin-bottom: 20px; }
+
+  .form-grid { grid-template-columns: 1fr; }
+
+  .preview-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .preview-image-wrap { margin: 0 auto 14px; max-width: 280px; }
+  .preview-name { text-align: center; margin-top: 4px; }
+
+  .thankyou-card { padding: 40px 24px; }
+  .thankyou-heading { font-size: 26px; }
+  .thankyou-message { font-size: 16px; }
+  .thankyou-logo-text { font-size: 34px; }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  .site-nav a:nth-child(2) { display: none; }
+  .form-title { font-size: 22px; }
+  .submit-btn { font-size: 17px; padding: 13px 18px; }
+}

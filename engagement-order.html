@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engagement Invitation Order | Mayura Invites</title>
+  <meta name="description" content="Order your elegant engagement invitation from Mayura Invites. Choose your model, theme, color and quantity with instant price calculation." />
+
+  <!-- Google Fonts: Arapey for headings, Zilla Slab for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arapey:ital,wght@0,400;1,400&family=Zilla+Slab:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="engagement-order.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-link" aria-label="Mayura Invites Home">
+        <img src="logo.png" alt="Mayura Invites" class="site-logo"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+        <span class="logo-fallback" style="display:none;">
+          <span class="peacock-mark" aria-hidden="true">&#9670;</span>
+          Mayura Invites
+        </span>
+      </a>
+      
+
+  <!-- ===================== ORDER PAGE ===================== -->
+  <main class="order-page" id="orderPage">
+    <div class="container">
+
+      <div class="page-heading">
+        <span class="ornament" aria-hidden="true"></span>
+        <h1>Engagement Invitation Order</h1>
+        <span class="ornament" aria-hidden="true"></span>
+        <p class="subtitle">Crafted elegance for your beautiful beginning</p>
+      </div>
+
+      <div class="order-grid">
+
+        <!-- LEFT: Selected Invitation Preview -->
+        <section class="invitation-preview" id="invitationPreview" aria-label="Selected invitation preview">
+          <div class="preview-card">
+            <div class="preview-corner tl" aria-hidden="true"></div>
+            <div class="preview-corner tr" aria-hidden="true"></div>
+            <div class="preview-corner bl" aria-hidden="true"></div>
+            <div class="preview-corner br" aria-hidden="true"></div>
+
+            <div class="preview-frame">
+              <img id="selectedImage" src="" alt="Selected Engagement Invitation" class="preview-image" />
+              <div class="preview-placeholder" id="previewPlaceholder">
+                <div class="placeholder-content">
+                  <div class="peacock-icon" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" width="64" height="64" fill="none">
+                      <path d="M32 8c-6 6-9 12-9 18 0 7 4 12 9 12s9-5 9-12c0-6-3-12-9-18z" fill="#C9A227" opacity=".8"/>
+                      <circle cx="32" cy="26" r="4" fill="#9A7660"/>
+                      <path d="M22 38c-2 4-2 10 0 14M42 38c2 4 2 10 0 14M27 40c-1 5-1 9 0 12M37 40c1 5 1 9 0 12" stroke="#9A7660" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <p class="placeholder-title">No Invitation Selected</p>
+                  <p class="placeholder-sub">Please choose a design from the
+                    <a href="engagement-invitations.html">Engagement Invitations</a> gallery.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-details">
+              <span class="preview-eyebrow">Your Selection</span>
+              <h2 id="selectedName" class="preview-name">&mdash;</h2>
+              <div class="preview-price-row">
+                <span class="price-label">Original Price</span>
+                <span id="originalPrice" class="price-value">&mdash;</span>
+              </div>
+              <div class="preview-decor" aria-hidden="true">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT: Order Form -->
+        <section class="order-form-section" id="orderFormSection" aria-label="Engagement invitation order form">
+          <form id="orderForm" class="order-form" novalidate>
+
+            <div class="form-header">
+              <h2 class="form-title">Order Details</h2>
+              <p class="form-subtitle">Fill in your details and preferences below</p>
+            </div>
+
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label for="customerName">Customer Name <span class="required">*</span></label>
+                <input type="text" id="customerName" name="customerName" placeholder="Your full name" autocomplete="name" />
+                <span class="error-msg" id="customerNameError"></span>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+                <span class="error-msg" id="emailError"></span>
+              </div>
+            </div>
+
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label for="brideName">Bride&rsquo;s Name <span class="required">*</span></label>
+                <input type="text" id="brideName" name="brideName" placeholder="Bride's full name" />
+                <span class="error-msg" id="brideNameError"></span>
+              </div>
+              <div class="form-group">
+                <label for="groomName">Groom&rsquo;s Name <span class="required">*</span></label>
+                <input type="text" id="groomName" name="groomName" placeholder="Groom's full name" />
+                <span class="error-msg" id="groomNameError"></span>
+              </div>
+            </div>
+
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label for="invitationModel">Select Invitation Model <span class="required">*</span></label>
+                <div class="select-wrap">
+                  <select id="invitationModel" name="invitationModel">
+                    <option value="" disabled selected>Choose a model</option>
+                    <option value="standard">Standard Model</option>
+                    <option value="premium">Premium Model</option>
+                    <option value="deluxe">Deluxe Model</option>
+                    <option value="luxury">Luxury Model</option>
+                  </select>
+                  <span class="select-caret" aria-hidden="true">&#9662;</span>
+                </div>
+                <span class="error-msg" id="invitationModelError"></span>
+              </div>
+              <div class="form-group">
+                <label for="invitationTheme">Select Invitation Theme <span class="required">*</span></label>
+                <div class="select-wrap">
+                  <select id="invitationTheme" name="invitationTheme">
+                    <option value="" disabled selected>Choose a theme</option>
+                    <option value="floral">Floral Elegance</option>
+                    <option value="royal">Royal Heritage</option>
+                    <option value="modern">Modern Minimalist</option>
+                    <option value="vintage">Vintage Charm</option>
+                    <option value="peacock">Peacock Art</option>
+                    <option value="paisley">Traditional Paisley</option>
+                  </select>
+                  <span class="select-caret" aria-hidden="true">&#9662;</span>
+                </div>
+                <span class="error-msg" id="invitationThemeError"></span>
+              </div>
+            </div>
+
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label for="quantity">Number of Invitations <span class="required">*</span></label>
+                <input type="number" id="quantity" name="quantity" min="1" step="1" placeholder="e.g. 100" />
+                <span class="error-msg" id="quantityError"></span>
+              </div>
+              <div class="form-group">
+                <label for="invitationColor">Select Invitation Color <span class="required">*</span></label>
+                <div class="select-wrap">
+                  <select id="invitationColor" name="invitationColor">
+                    <option value="" disabled selected>Choose a color</option>
+                    <option value="cream-gold">Cream &amp; Gold</option>
+                    <option value="pink-maroon">Pink &amp; Maroon</option>
+                    <option value="red-gold">Red &amp; Gold</option>
+                    <option value="blue-silver">Blue &amp; Silver</option>
+                    <option value="green-gold">Green &amp; Gold</option>
+                    <option value="purple-pink">Purple &amp; Pink</option>
+                  </select>
+                  <span class="select-caret" aria-hidden="true">&#9662;</span>
+                </div>
+                <span class="error-msg" id="invitationColorError"></span>
+              </div>
+            </div>
+
+            <!-- Price Summary -->
+            <div class="price-summary" id="priceSummary">
+              <div class="summary-header">
+                <h3 class="summary-title">Price Summary</h3>
+                <span class="summary-badge">Live</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Selected Invitation</span>
+                <span class="summary-value" id="summaryInvitation">&mdash;</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Price Per Invitation</span>
+                <span class="summary-value" id="summaryUnitPrice">&#8377;0</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Number of Invitations</span>
+                <span class="summary-value" id="summaryQuantity">0</span>
+              </div>
+              <div class="summary-divider" aria-hidden="true"></div>
+              <div class="summary-row total-row">
+                <span class="summary-label">Total Price</span>
+                <span class="summary-value" id="summaryTotal">&#8377;0</span>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+              <span class="btn-text">Submit Order</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== THANK YOU PAGE ===================== -->
+  <section class="thank-you-page" id="thankYouPage" aria-hidden="true">
+    <div class="ty-overlay" aria-hidden="true"></div>
+
+    <div class="floating-decor" aria-hidden="true">
+      <span class="petal p1"></span>
+      <span class="petal p2"></span>
+      <span class="petal p3"></span>
+      <span class="petal p4"></span>
+      <span class="petal p5"></span>
+      <span class="petal p6"></span>
+      <span class="petal p7"></span>
+      <span class="petal p8"></span>
+      <span class="feather f1"></span>
+      <span class="feather f2"></span>
+      <span class="sparkle s1"></span>
+      <span class="sparkle s2"></span>
+      <span class="sparkle s3"></span>
+    </div>
+
+    <div class="thank-you-card">
+      <div class="ty-logo-wrap">
+        <img src="logo.png" alt="Mayura Invites" class="ty-logo"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="ty-logo-fallback" style="display:none;">
+          <span class="fallback-mark" aria-hidden="true">&#9670;</span>
+          <span class="fallback-text">Mayura Invites</span>
+        </div>
+      </div>
+
+      <div class="ty-divider" aria-hidden="true">
+        <span class="line"></span>
+        <span class="diamond"></span>
+        <span class="line"></span>
+      </div>
+
+      <h1 class="ty-heading">
+        Thank You for Visiting<br />
+        <span class="ty-highlight">Mayura Invites!</span>
+      </h1>
+
+      <p class="ty-message">
+        Thank you for choosing Mayura Invites to make your engagement celebration even more special.
+        We truly appreciate your interest and look forward to creating beautiful invitations for your memorable occasion.
+      </p>
+
+      <div class="ty-ornament" aria-hidden="true">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+
+      <div class="ty-summary" id="tySummary">
+        <div class="ty-summary-row">
+          <span>Order for</span>
+          <strong id="tyCustomerName">&mdash;</strong>
+        </div>
+        <div class="ty-summary-row">
+          <span>Invitation</span>
+          <strong id="tyInvitationName">&mdash;</strong>
+        </div>
+        <div class="ty-summary-row">
+          <span>Total</span>
+          <strong id="tyTotal">&mdash;</strong>
+        </div>
+      </div>
+
+      <a href="index.html" class="ty-home-btn">
+        <span class="btn-arrow-back" aria-hidden="true">&larr;</span>
+        <span>Return to Home</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Mayura Invites &middot; Crafted with elegance</p>
+    </div>
+  </footer>
+
+ <script>
+
+  
+(function () {
+  "use strict";
+
+  /* ---------- Configuration: model -> price multiplier ---------- */
+  /* The Standard model uses the original card price (1.0x).
+     Other tiers apply a transparent premium. */
+  var MODEL_CONFIG = {
+    standard: { label: "Standard Model", multiplier: 1.0 },
+    premium:  { label: "Premium Model",  multiplier: 1.3 },
+    deluxe:   { label: "Deluxe Model",   multiplier: 1.6 },
+    luxury:   { label: "Luxury Model",   multiplier: 2.0 }
+  };
+
+  /* ---------- State ---------- */
+  var state = {
+    invitationName: "",
+    basePrice: 0,        // original price from the gallery card
+    selectedModel: "",   // standard | premium | deluxe | luxury
+    unitPrice: 0,        // basePrice * multiplier
+    quantity: 0,
+    currency: "\u20B9"   // Indian Rupee sign
+  };
+
+  /* ---------- DOM cache ---------- */
+  var dom = {};
+
+  function cacheDom() {
+    dom.selectedImage      = document.getElementById("selectedImage");
+    dom.previewPlaceholder = document.getElementById("previewPlaceholder");
+    dom.selectedName       = document.getElementById("selectedName");
+    dom.originalPrice      = document.getElementById("originalPrice");
+    dom.invitationModel    = document.getElementById("invitationModel");
+    dom.invitationTheme    = document.getElementById("invitationTheme");
+    dom.invitationColor    = document.getElementById("invitationColor");
+    dom.quantity           = document.getElementById("quantity");
+    dom.customerName       = document.getElementById("customerName");
+    dom.email              = document.getElementById("email");
+    dom.brideName          = document.getElementById("brideName");
+    dom.groomName          = document.getElementById("groomName");
+    dom.orderForm          = document.getElementById("orderForm");
+    dom.summaryInvitation  = document.getElementById("summaryInvitation");
+    dom.summaryUnitPrice   = document.getElementById("summaryUnitPrice");
+    dom.summaryQuantity    = document.getElementById("summaryQuantity");
+    dom.summaryTotal       = document.getElementById("summaryTotal");
+    dom.orderPage          = document.getElementById("orderPage");
+    dom.orderFormSection   = document.getElementById("orderFormSection");
+    dom.invitationPreview  = document.getElementById("invitationPreview");
+    dom.thankYouPage       = document.getElementById("thankYouPage");
+    dom.tyCustomerName     = document.getElementById("tyCustomerName");
+    dom.tyInvitationName   = document.getElementById("tyInvitationName");
+    dom.tyTotal            = document.getElementById("tyTotal");
+  }
+
+  /* ---------- Utility: read URL params ---------- */
+  function getUrlParams() {
+    var params = new URLSearchParams(window.location.search);
+    return {
+      image: params.get("img"),
+      name:  params.get("name"),
+      price: params.get("price")
+    };
+  }
+
+  function safeDecode(value) {
+    try { return decodeURIComponent(value); }
+    catch (e) { return value; }
+  }
+
+  function formatMoney(amount) {
+    var rounded = Math.round(amount);
+    return state.currency + rounded.toLocaleString("en-IN");
+  }
+
+  /* ---------- Step 1: load invitation details from URL ---------- */
+  function loadInvitationDetails() {
+    var p = getUrlParams();
+
+    if (p.image && p.name && p.price) {
+      var decodedImg  = safeDecode(p.image);
+      var decodedName = safeDecode(p.name);
+      var price       = parseFloat(p.price);
+
+      dom.selectedImage.src = decodedImg;
+      dom.selectedImage.alt = decodedName + " - Engagement Invitation";
+      dom.selectedImage.style.display = "block";
+      dom.previewPlaceholder.style.display = "none";
+
+      dom.selectedName.textContent = decodedName;
+
+      if (!isNaN(price) && price > 0) {
+        state.basePrice = price;
+        state.invitationName = decodedName;
+        dom.originalPrice.textContent = formatMoney(price);
+      } else {
+        state.basePrice = 0;
+        state.invitationName = decodedName;
+        dom.originalPrice.textContent = "\u2014";
+      }
+    } else {
+      /* Direct visit - no invitation chosen yet */
+      dom.selectedImage.style.display = "none";
+      dom.selectedImage.removeAttribute("src");
+      dom.previewPlaceholder.style.display = "flex";
+      dom.selectedName.textContent = "No Invitation Selected";
+      dom.originalPrice.textContent = "\u2014";
+      state.basePrice = 0;
+      state.invitationName = "";
+    }
+    updateSummary();
+  }
+
+  /* ---------- Step 2: form event wiring ---------- */
+  function setupFormListeners() {
+    dom.invitationModel.addEventListener("change", onModelChange);
+    dom.quantity.addEventListener("input", onQuantityChange);
+    dom.orderForm.addEventListener("submit", onSubmit);
+
+    /* Clear individual field error as the user types/changes */
+    [dom.customerName, dom.email, dom.brideName, dom.groomName, dom.quantity].forEach(function (el) {
+      el.addEventListener("input", function () { clearFieldError(el); });
+    });
+    [dom.invitationModel, dom.invitationTheme, dom.invitationColor].forEach(function (el) {
+      el.addEventListener("change", function () { clearFieldError(el); });
+    });
+  }
+
+  function clearFieldError(el) {
+    el.classList.remove("error");
+    var errEl = document.getElementById(el.id + "Error");
+    if (errEl) errEl.textContent = "";
+  }
+
+  /* ---------- Step 3: dynamic pricing ---------- */
+  function onModelChange(e) {
+    state.selectedModel = e.target.value;
+    var cfg = MODEL_CONFIG[state.selectedModel];
+    if (cfg) {
+      state.unitPrice = Math.round(state.basePrice * cfg.multiplier);
+    } else {
+      state.unitPrice = 0;
+    }
+    updateSummary(true);
+  }
+
+  function onQuantityChange(e) {
+    var raw = e.target.value;
+    var n = parseInt(raw, 10);
+    if (isNaN(n) || n < 0) n = 0;
+    state.quantity = n;
+    updateSummary(true);
+  }
+
+  function updateSummary(pulse) {
+    var total = state.unitPrice * state.quantity;
+
+    dom.summaryInvitation.textContent = state.invitationName || "\u2014";
+    dom.summaryUnitPrice.textContent  = state.unitPrice > 0 ? formatMoney(state.unitPrice) : state.currency + "0";
+    dom.summaryQuantity.textContent   = state.quantity;
+
+    dom.summaryTotal.textContent = formatMoney(total);
+
+    if (pulse) {
+      dom.summaryTotal.classList.remove("pulse");
+      /* reflow to restart animation */
+      void dom.summaryTotal.offsetWidth;
+      dom.summaryTotal.classList.add("pulse");
+    }
+  }
+
+  /* ---------- Step 4: validation ---------- */
+  function validateForm() {
+    var ok = true;
+    var errors = [];
+
+    function fail(el, message) {
+      var errEl = document.getElementById(el.id + "Error");
+      if (errEl) errEl.textContent = message;
+      el.classList.add("error");
+      ok = false;
+      errors.push({ el: el, message: message });
+    }
+
+    function pass(el) {
+      clearFieldError(el);
+    }
+
+    /* Customer name */
+    if (dom.customerName.value.trim().length < 2) {
+      fail(dom.customerName, "Please enter your full name (min 2 characters).");
+    } else pass(dom.customerName);
+
+    /* Email */
+    var emailVal = dom.email.value.trim();
+    var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if (!emailRe.test(emailVal)) {
+      fail(dom.email, "Please enter a valid email address.");
+    } else pass(dom.email);
+
+    /* Bride name */
+    if (dom.brideName.value.trim().length < 2) {
+      fail(dom.brideName, "Please enter the bride's name.");
+    } else pass(dom.brideName);
+
+    /* Groom name */
+    if (dom.groomName.value.trim().length < 2) {
+      fail(dom.groomName, "Please enter the groom's name.");
+    } else pass(dom.groomName);
+
+    /* Model */
+    if (!dom.invitationModel.value) {
+      fail(dom.invitationModel, "Please select an invitation model.");
+    } else pass(dom.invitationModel);
+
+    /* Theme */
+    if (!dom.invitationTheme.value) {
+      fail(dom.invitationTheme, "Please select an invitation theme.");
+    } else pass(dom.invitationTheme);
+
+    /* Quantity */
+    var qty = parseInt(dom.quantity.value, 10);
+    if (isNaN(qty) || qty < 1) {
+      fail(dom.quantity, "Please enter a valid quantity (minimum 1).");
+    } else pass(dom.quantity);
+
+    /* Color */
+    if (!dom.invitationColor.value) {
+      fail(dom.invitationColor, "Please select an invitation color.");
+    } else pass(dom.invitationColor);
+
+    /* Invitation must be chosen from gallery */
+    if (state.basePrice <= 0 || !state.invitationName) {
+      ok = false;
+      errors.push({ message: "Please choose an invitation from the gallery first." });
+    }
+
+    return { ok: ok, errors: errors };
+  }
+
+  /* ---------- Step 5: submit -> thank you ---------- */
+  function onSubmit(e) {
+    e.preventDefault();
+    var result = validateForm();
+    if (!result.ok) {
+      /* Scroll to first invalid field */
+      if (result.errors.length && result.errors[0].el) {
+        result.errors[0].el.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(function () { result.errors[0].el.focus(); }, 350);
+      } else if (result.errors.length) {
+        /* Gallery-level error */
+        alert(result.errors[0].message);
+      }
+      return;
+    }
+
+    /* Successful submission */
+    showThankYou();
+  }
+
+  function showThankYou() {
+    /* Populate the small order recap on the Thank You page */
+    dom.tyCustomerName.textContent   = dom.customerName.value.trim();
+    dom.tyInvitationName.textContent = state.invitationName;
+    dom.tyTotal.textContent          = formatMoney(state.unitPrice * state.quantity);
+
+    /* Hide the order page, show the Thank You page */
+    dom.orderPage.style.display = "none";
+    dom.thankYouPage.classList.add("active");
+    dom.thankYouPage.setAttribute("aria-hidden", "false");
+
+    /* Scroll to top so the Thank You card is centered */
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ---------- Bootstrap ---------- */
+  document.addEventListener("DOMContentLoaded", function () {
+    cacheDom();
+    loadInvitationDetails();
+    setupFormListeners();
+  });
+
+})();
+
+ </script>
+</body>
+</html>

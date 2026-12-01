@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wedding Invitation Form | Mayura Invites</title>
+
+    <link rel="stylesheet" href="weddinhform.css">
+</head>
+
+<body>
+
+    <section class="wedding-form-section">
+
+        <div class="wedding-form-container">
+
+            <div class="form-heading">
+                <span>MAYURA INVITES</span>
+                <h1>Customize Your Invitation</h1>
+                <p>Share your details to personalize your wedding invitation.</p>
+            </div>
+
+            <form id="weddingBookingForm">
+
+                <div class="selected-design">
+                    <h3>Selected Invitation</h3>
+
+                 <div class="form-group">
+    <label for="selectedName">Invitation Name</label>
+    <input type="text" id="selectedName"
+           placeholder="Enter invitation name" required>
+</div>
+
+<div class="form-group">
+    <label for="selectedPrice">Price (₹)</label>
+    <input type="number" id="selectedPrice"
+           placeholder="Enter price" min="0" required>
+</div>
+
+                <h3 class="form-subheading">Your Details</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" id="customerName"
+                               placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="customerEmail"
+                               placeholder="Enter your email" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="customerPhone"
+                               placeholder="Enter phone number"
+                               pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Wedding Date</label>
+                        <input type="date" id="weddingDate" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Bride Name</label>
+                    <input type="text" id="brideName"
+                           placeholder="Enter bride name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Groom Name</label>
+                    <input type="text" id="groomName"
+                           placeholder="Enter groom name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Wedding Venue</label>
+                    <input type="text" id="weddingVenue"
+                           placeholder="Enter wedding venue" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Additional Message</label>
+                    <textarea id="additionalMessage"
+                              placeholder="Enter your special requirements"></textarea>
+                </div>
+<a href="thankyou.html">
+                <button type="submit" class="submit-wedding">
+                    Submit Invitation
+                </button></a>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

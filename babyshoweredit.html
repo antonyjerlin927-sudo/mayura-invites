@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayura Invites - Baby Shower Invitation Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600&family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Quicksand:wght@400;500;600;700&family=Montserrat:wght@400;500;600&family=Lora:wght@400;500;600&family=Pacifico&family=Sacramento&family=Satisfy&family=Caveat:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="babyshoweredit.css" />
+</head>
+<body>
+  <!-- <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">Mayura <em>Invites</em></span>
+    </div>
+    <nav class="header-nav">
+      <span class="header-step" id="header-step">Step 1 of 3 · Choose Theme</span>
+    </nav>
+  </header> -->
+
+  <!-- ===================== SCREEN 1: CREATE INVITATION ===================== -->
+  <main id="screen-create" class="screen active">
+    <div class="container">
+      <div class="screen-intro">
+        
+        <h1 class="screen-title">Create Invitation</h1>
+        <p class="screen-subtitle">
+          Pick a theme to start designing a baby shower invitation. Every theme comes with
+          matching templates you can fully customize.
+        </p>
+         <a href="createinvitation.html">
+           <button class="back-btn" data-target="screen-create" style="margin-right: 1050px;">
+          <span class="arrow">←</span> Back
+        </button></a>
+      </div>
+
+      <section class="theme-section">
+    
+        <div class="theme-section-head">
+          <h2 class="theme-section-title">Invitation Style</h2>
+          <span class="theme-section-hint">Curated styles with a cohesive look</span>
+         
+        </div>
+        <div class="theme-buttons invitation-styles">
+          <button class="theme-btn style-btn" data-theme="baby-elephant">
+            <span class="theme-icon">🐘</span>
+            <span class="theme-name">Baby Elephant</span>
+            <span class="theme-deco">♡</span>
+          </button>
+          <button class="theme-btn style-btn" data-theme="little-blossom">
+            <span class="theme-icon">🌸</span>
+            <span class="theme-name">Little Blossom</span>
+            <span class="theme-deco">❀</span>
+          </button>
+          <button class="theme-btn style-btn" data-theme="little-star">
+            <span class="theme-icon">⭐</span>
+            <span class="theme-name">Little Star</span>
+            <span class="theme-deco">✦</span>
+          </button>
+          <button class="theme-btn style-btn" data-theme="pastel-dreams">
+            <span class="theme-icon">🌈</span>
+            <span class="theme-name">Pastel Dreams</span>
+            <span class="theme-deco">♡</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="theme-section">
+        <div class="theme-section-head">
+          <h2 class="theme-section-title">General Theme</h2>
+          <span class="theme-section-hint">Single-motif themes</span>
+        </div>
+        <div class="theme-buttons general-themes">
+          <button class="theme-btn" data-theme="elephant">
+            <span class="theme-icon">🐘</span>
+            <span class="theme-name">Elephant</span>
+          </button>
+          <button class="theme-btn" data-theme="butterfly">
+            <span class="theme-icon">🦋</span>
+            <span class="theme-name">Butterfly</span>
+          </button>
+          <button class="theme-btn" data-theme="floral">
+            <span class="theme-icon">🌷</span>
+            <span class="theme-name">Floral</span>
+          </button>
+          <button class="theme-btn" data-theme="teddy">
+            <span class="theme-icon">🧸</span>
+            <span class="theme-name">Teddy</span>
+          </button>
+          <button class="theme-btn" data-theme="cloud">
+            <span class="theme-icon">☁️</span>
+            <span class="theme-name">Cloud</span>
+          </button>
+          <button class="theme-btn" data-theme="pastel">
+            <span class="theme-icon">🎨</span>
+            <span class="theme-name">Pastel</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================== SCREEN 2: TEMPLATE SELECTION ===================== -->
+  <main id="screen-templates" class="screen">
+    <div class="container">
+      <div class="screen-header">
+        <button class="back-btn" data-target="screen-create">
+          <span class="arrow">←</span> Back to Themes
+        </button>
+        <div class="screen-header-title">
+          <h1 class="screen-title" id="templates-title">Templates</h1>
+          <p class="screen-subtitle" id="templates-subtitle">
+            Choose a template to start customizing.
+          </p>
+        </div>
+      </div>
+      <div id="templates-grid" class="templates-grid"></div>
+    </div>
+  </main>
+
+  <!-- ===================== SCREEN 3: EDITOR ===================== -->
+  <main id="screen-editor" class="screen">
+    <div class="editor-wrapper">
+      <!-- Toolbar -->
+      <div class="editor-toolbar">
+        <div class="toolbar-left">
+          <button class="back-btn" data-target="screen-templates">
+            <span class="arrow">←</span> Back to Templates
+          </button>
+          <span class="toolbar-template-name" id="toolbar-template-name">Editing template</span>
+        </div>
+        <div class="toolbar-actions">
+          <button id="btn-undo" class="tool-btn" title="Undo (Ctrl+Z)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M3 13a9 9 0 1 0 3-7.7L3 7"/></svg>
+            Undo
+          </button>
+          <button id="btn-redo" class="tool-btn" title="Redo (Ctrl+Y)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M21 13a9 9 0 1 1-3-7.7L21 7"/></svg>
+            Redo
+          </button>
+          <button id="btn-delete" class="tool-btn danger" title="Delete selected (Del)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+            Delete
+          </button>
+          <div class="toolbar-divider"></div>
+          <button id="btn-download-image" class="tool-btn primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Image
+          </button>
+          <button id="btn-download-pdf" class="tool-btn primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Download PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Editor Body -->
+      <div class="editor-main">
+        <!-- Left Sidebar: Tools -->
+        <aside class="editor-sidebar">
+          <div class="sidebar-tabs">
+            <button class="sidebar-tab active" data-tab="text">
+              <span class="tab-icon">T</span><span class="tab-label">Text</span>
+            </button>
+            <button class="sidebar-tab" data-tab="background">
+              <span class="tab-icon">▦</span><span class="tab-label">Background</span>
+            </button>
+            <button class="sidebar-tab" data-tab="elements">
+              <span class="tab-icon">✿</span><span class="tab-label">Elements</span>
+            </button>
+            <button class="sidebar-tab" data-tab="images">
+              <span class="tab-icon">▣</span><span class="tab-label">Images</span>
+            </button>
+          </div>
+
+          <div class="sidebar-content">
+            <!-- TEXT PANEL -->
+            <div class="tab-panel active" data-panel="text">
+              <h3 class="panel-title">Add Text</h3>
+              <button class="primary-block-btn" id="btn-add-text">+ Add Text Box</button>
+
+              <h3 class="panel-title">Quick Add</h3>
+              <div class="text-presets">
+                <button class="text-preset" data-preset="title">Title</button>
+                <button class="text-preset" data-preset="subtitle">Subtitle</button>
+                <button class="text-preset" data-preset="mom">Mom to Be</button>
+                <button class="text-preset" data-preset="names">Names</button>
+                <button class="text-preset" data-preset="date">Date</button>
+                <button class="text-preset" data-preset="time">Time</button>
+                <button class="text-preset" data-preset="venue">Venue</button>
+                <button class="text-preset" data-preset="address">Address</button>
+                <button class="text-preset" data-preset="rsvp">RSVP</button>
+                <button class="text-preset" data-preset="note">Note</button>
+              </div>
+            </div>
+
+            <!-- BACKGROUND PANEL -->
+            <div class="tab-panel" data-panel="background">
+              <h3 class="panel-title">Solid Colors</h3>
+              <div class="color-swatches" id="bg-color-swatches"></div>
+
+              <h3 class="panel-title">Gradients</h3>
+              <div class="gradient-swatches" id="bg-gradient-swatches"></div>
+
+              <h3 class="panel-title">Patterns</h3>
+              <div class="pattern-swatches" id="bg-pattern-swatches"></div>
+
+              <h3 class="panel-title">Custom Image</h3>
+              <label class="upload-block">
+                <input type="file" id="bg-upload" accept="image/*" hidden />
+                <span>Upload Background Image</span>
+              </label>
+              <button class="ghost-btn" id="bg-remove-image">Remove Image</button>
+            </div>
+
+            <!-- ELEMENTS PANEL -->
+            <div class="tab-panel" data-panel="elements">
+              <h3 class="panel-title">Decorative Elements</h3>
+              <div class="element-categories" id="element-categories">
+                <button class="element-category active" data-cat="flowers">Flowers</button>
+                <button class="element-category" data-cat="animals">Animals</button>
+                <button class="element-category" data-cat="baby">Baby</button>
+                <button class="element-category" data-cat="frames">Frames</button>
+                <button class="element-category" data-cat="icons">Icons</button>
+                <button class="element-category" data-cat="shapes">Shapes</button>
+              </div>
+              <div class="elements-grid" id="elements-grid"></div>
+            </div>
+
+            <!-- IMAGES PANEL -->
+            <div class="tab-panel" data-panel="images">
+              <h3 class="panel-title">Add Image</h3>
+              <label class="upload-block">
+                <input type="file" id="image-upload" accept="image/*" hidden />
+                <span>Upload Your Image</span>
+              </label>
+              <p class="panel-hint">
+                Uploaded images can be moved, resized, rotated, and deleted just like any
+                other element.
+              </p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Center: Canvas Area -->
+        <div class="editor-canvas-area">
+          <div class="canvas-frame">
+            <div class="invitation-canvas" id="invitation-canvas">
+              <!-- Elements are rendered here dynamically -->
+            </div>
+          </div>
+          <p class="canvas-hint">
+            Click an element to select · Drag to move · Use handles to resize / rotate · Double-click text to edit
+          </p>
+        </div>
+
+        <!-- Right: Properties Panel -->
+        <aside class="editor-properties" id="properties-panel">
+          <div class="properties-empty" id="properties-empty">
+            <span class="prop-empty-icon">✦</span>
+            <p>Select an element to edit its properties.</p>
+          </div>
+
+          <div class="properties-content" id="properties-content" style="display:none">
+            <h3 class="panel-title">Properties</h3>
+
+            <!-- TEXT PROPERTIES -->
+            <div class="prop-section" id="prop-text" style="display:none">
+              <label class="prop-label">Text Content</label>
+              <textarea class="prop-textarea" id="prop-text-content" rows="3"></textarea>
+
+              <label class="prop-label">Font Family</label>
+              <select class="prop-select" id="prop-font-family"></select>
+
+              <div class="prop-row">
+                <div>
+                  <label class="prop-label">Font Size</label>
+                  <input type="number" class="prop-input" id="prop-font-size" min="8" max="120" value="24" />
+                </div>
+                <div>
+                  <label class="prop-label">Letter Spacing</label>
+                  <input type="number" class="prop-input" id="prop-letter-spacing" min="-5" max="20" value="0" />
+                </div>
+              </div>
+
+              <div class="prop-row">
+                <div>
+                  <label class="prop-label">Line Height</label>
+                  <input type="number" class="prop-input" id="prop-line-height" min="0.8" max="3" step="0.1" value="1.2" />
+                </div>
+                <div>
+                  <label class="prop-label">Rotation°</label>
+                  <input type="number" class="prop-input" id="prop-rotation" min="-180" max="180" value="0" />
+                </div>
+              </div>
+
+              <label class="prop-label">Style</label>
+              <div class="prop-toggles">
+                <button class="toggle-btn" id="prop-bold" title="Bold"><b>B</b></button>
+                <button class="toggle-btn" id="prop-italic" title="Italic"><i>I</i></button>
+                <button class="toggle-btn" id="prop-underline" title="Underline"><u>U</u></button>
+              </div>
+
+              <label class="prop-label">Alignment</label>
+              <div class="prop-toggles">
+                <button class="toggle-btn align-btn active" data-align="left" title="Left">≡</button>
+                <button class="toggle-btn align-btn" data-align="center" title="Center">≡</button>
+                <button class="toggle-btn align-btn" data-align="right" title="Right">≡</button>
+              </div>
+
+              <label class="prop-label">Text Color</label>
+              <div class="color-row">
+                <input type="color" class="prop-color" id="prop-text-color" value="#5a4a3a" />
+                <input type="text" class="prop-hex" id="prop-text-color-hex" value="#5a4a3a" />
+              </div>
+              <div class="color-swatches small" id="text-color-swatches"></div>
+            </div>
+
+            <!-- IMAGE PROPERTIES -->
+            <div class="prop-section" id="prop-image" style="display:none">
+              <label class="prop-label">Opacity</label>
+              <input type="range" class="prop-range" id="prop-opacity" min="0" max="100" value="100" />
+
+              <label class="prop-label">Rotation°</label>
+              <input type="number" class="prop-input" id="prop-image-rotation" min="-180" max="180" value="0" />
+
+              <label class="prop-label">Width (px)</label>
+              <input type="number" class="prop-input" id="prop-image-width" min="20" max="800" value="120" />
+
+              <label class="prop-label">Height (px)</label>
+              <input type="number" class="prop-input" id="prop-image-height" min="20" max="800" value="120" />
+
+              <label class="upload-block small">
+                <input type="file" id="prop-replace-image" accept="image/*" hidden />
+                <span>Replace Image</span>
+              </label>
+            </div>
+
+            <!-- EMOJI/ELEMENT PROPERTIES -->
+            <div class="prop-section" id="prop-emoji" style="display:none">
+              <label class="prop-label">Size</label>
+              <input type="number" class="prop-input" id="prop-emoji-size" min="10" max="300" value="60" />
+
+              <label class="prop-label">Rotation°</label>
+              <input type="number" class="prop-input" id="prop-emoji-rotation" min="-180" max="180" value="0" />
+            </div>
+
+            <!-- COMMON ACTIONS -->
+            <div class="prop-actions">
+              <button class="ghost-btn" id="prop-duplicate">Duplicate</button>
+              <button class="ghost-btn" id="prop-front">Bring Front</button>
+              <button class="ghost-btn" id="prop-back">Send Back</button>
+              <button class="danger-btn" id="prop-delete">Delete Element</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast notifications -->
+  <div id="toast" class="toast"></div>
+
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+    referrerpolicy="no-referrer"
+  ></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+    referrerpolicy="no-referrer"
+  ></script>
+  
+<script>
+/* ====================================================================
+   Mayura Invites - Baby Shower Invitation Creator
+   babyshoweredit.js
+   ==================================================================== */
+
+(function () {
+  "use strict";
+
+  /* ====================================================================
+     1. CONSTANTS & DATA
+     ==================================================================== */
+
+  const CANVAS_W = 500;
+  const CANVAS_H = 700;
+
+  // Font options available in the editor
+  const FONTS = [
+    { name: "Playfair Display", stack: "'Playfair Display', serif" },
+    { name: "Cormorant Garamond", stack: "'Cormorant Garamond', serif" },
+    { name: "Lora", stack: "'Lora', serif" },
+    { name: "Great Vibes", stack: "'Great Vibes', cursive" },
+    { name: "Dancing Script", stack: "'Dancing Script', cursive" },
+    { name: "Pacifico", stack: "'Pacifico', cursive" },
+    { name: "Sacramento", stack: "'Sacramento', cursive" },
+    { name: "Satisfy", stack: "'Satisfy', cursive" },
+    { name: "Caveat", stack: "'Caveat', cursive" },
+    { name: "Quicksand", stack: "'Quicksand', sans-serif" },
+    { name: "Montserrat", stack: "'Montserrat', sans-serif" },
+    { name: "Inter", stack: "'Inter', sans-serif" },
+  ];
+
+  // Text color palette
+  const COLOR_SWATCHES = [
+    "#2c2420", "#5a4a3a", "#a05866", "#c97b8a", "#c9a86a", "#6f8f7a", "#7aa5b8",
+    "#ffffff", "#f8e8d0", "#f4d6dd", "#e8c9b8", "#cfe0d2", "#bcd3e0", "#d8c9e0",
+    "#8b3a4a", "#b85a3e", "#3e6b8b", "#4a8b6b", "#6b3e8b", "#8b6b3e", "#444444",
+  ];
+
+  // Background solid colors
+  const BG_COLORS = [
+    "#ffffff", "#f8f3ec", "#fbe7eb", "#e8f0f5", "#eef3e8", "#f5ebf0", "#fff7e6",
+    "#f4ecd8", "#ecdcc8", "#d8c9b8", "#c9a86a", "#a05866", "#6f8f7a", "#7aa5b8",
+    "#5a4a3a", "#2c2420", "#e8c9b8", "#f4d6dd", "#cfe0d2", "#bcd3e0",
+  ];
+
+  // Background gradients
+  const BG_GRADIENTS = [
+    "linear-gradient(135deg, #fbe7eb 0%, #f8e8d0 100%)",
+    "linear-gradient(135deg, #e8f0f5 0%, #fbe7eb 100%)",
+    "linear-gradient(135deg, #eef3e8 0%, #d8e5dc 100%)",
+    "linear-gradient(135deg, #f5ebf0 0%, #e8c9b8 100%)",
+    "linear-gradient(135deg, #fff7e6 0%, #f4ecd8 100%)",
+    "linear-gradient(135deg, #a05866 0%, #c97b8a 100%)",
+    "linear-gradient(135deg, #6f8f7a 0%, #cfe0d2 100%)",
+    "linear-gradient(135deg, #7aa5b8 0%, #bcd3e0 100%)",
+    "linear-gradient(180deg, #ffffff 0%, #fbe7eb 100%)",
+    "linear-gradient(180deg, #f8f3ec 0%, #e8c9b8 100%)",
+    "linear-gradient(180deg, #e8f0f5 0%, #bcd3e0 100%)",
+    "linear-gradient(180deg, #eef3e8 0%, #cfe0d2 100%)",
+  ];
+
+  // Background patterns (SVG data URIs)
+  const BG_PATTERNS = [
+    patternDots("#c97b8a"),
+    patternDots("#6f8f7a"),
+    patternStripes("#c9a86a"),
+    patternStripes("#7aa5b8"),
+    patternHearts("#c97b8a"),
+    patternStars("#c9a86a"),
+    patternFloral("#6f8f7a"),
+    patternConfetti("#a05866"),
+  ];
+
+  // Decorative element library (emoji-based, easy to render & scale)
+  const ELEMENT_LIBRARY = {
+    flowers: ["🌸", "🌷", "🌹", "🌺", "🌻", "💐", "🏵️", "💮", "🌼", "🪷"],
+    animals: ["🐘", "🦋", "🐰", "🧸", "🐑", "🦢", "🦜", "🐝", "🦉", "🐦"],
+    baby: ["🍼", "👶", "🧸", "🚼", "🪀", "👶🏻", "👶🏼", "👶🏽", "🛏️", "🛁"],
+    frames: ["❀", "✿", "✾", "❁", "❃", "✦", "✧", "❖", "❉", "❄"],
+    icons: ["♡", "♥", "💕", "⭐", "✨", "🌟", "💫", "🌙", "☁️", "🌈"],
+    shapes: ["⭕", "🔺", "🔸", "🔹", "♦️", "❄️", "⚪", "🟢", "🟣", "🟡"],
+  };
+
+  // Text presets
+  const TEXT_PRESETS = {
+    title: { content: "Baby Shower", fontSize: 38, fontFamily: "Great Vibes", fontWeight: "normal", align: "center" },
+    subtitle: { content: "You're invited to celebrate", fontSize: 14, fontFamily: "Quicksand", fontWeight: "500", align: "center" },
+    mom: { content: "Honoring\n[Mom to Be]", fontSize: 22, fontFamily: "Playfair Display", fontWeight: "600", align: "center" },
+    names: { content: "[Bride's Name]\n&\n[Groom's Name]", fontSize: 26, fontFamily: "Cormorant Garamond", fontWeight: "600", align: "center" },
+    date: { content: "Saturday, January 18, 2026", fontSize: 16, fontFamily: "Montserrat", fontWeight: "500", align: "center" },
+    time: { content: "at 2:00 in the afternoon", fontSize: 14, fontFamily: "Quicksand", fontWeight: "400", align: "center" },
+    venue: { content: "The Garden Pavilion", fontSize: 16, fontFamily: "Playfair Display", fontWeight: "600", align: "center" },
+    address: { content: "123 Rosewood Lane\nSpringfield, CA 90210", fontSize: 13, fontFamily: "Lora", fontWeight: "400", align: "center" },
+    rsvp: { content: "RSVP by January 4th\n[Phone] · [Email]", fontSize: 13, fontFamily: "Quicksand", fontWeight: "500", align: "center" },
+    note: { content: "A little one is on the way!\nLet's shower the parents-to-be with love.", fontSize: 14, fontFamily: "Caveat", fontWeight: "400", align: "center" },
+  };
+
+  // ------------------------------------------------------------------
+  // Template definitions for each theme
+  // Each template = { name, background, elements: [...] }
+  // ------------------------------------------------------------------
+  const THEMES = {
+    "baby-elephant": {
+      label: "Baby Elephant",
+      templates: [
+        {
+          name: "Soft Gray Elephant",
+          meta: "Elegant gray & gold",
+          background: { type: "gradient", value: "linear-gradient(160deg, #f8f3ec 0%, #e8e0d2 100%)" },
+          elements: [
+            { type: "text", content: "Baby Shower", x: 50, y: 50, width: 400, fontSize: 44, fontFamily: "Great Vibes", color: "#8b7355", align: "center", rotation: 0, fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "🐘", x: 200, y: 130, width: 100, height: 100, fontSize: 80, rotation: 0 },
+            { type: "text", content: "Honoring\nSarah & Michael", x: 75, y: 240, width: 350, fontSize: 24, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 75, y: 350, width: 350, fontSize: 15, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane\nSpringfield, CA", x: 75, y: 430, width: 350, fontSize: 13, fontFamily: "Lora", color: "#8b7355", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "emoji", content: "❀", x: 230, y: 540, width: 40, height: 40, fontSize: 32, rotation: 0 },
+            { type: "text", content: "RSVP by January 4th · 555-0123", x: 50, y: 600, width: 400, fontSize: 12, fontFamily: "Quicksand", color: "#a08568", align: "center", fontWeight: "500", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Blue Elephant Baby",
+          meta: "Soft blue & cream",
+          background: { type: "gradient", value: "linear-gradient(180deg, #e8f0f5 0%, #f8f3ec 100%)" },
+          elements: [
+            { type: "emoji", content: "🐘", x: 210, y: 60, width: 80, height: 80, fontSize: 64, rotation: 0 },
+            { type: "text", content: "A Baby Shower", x: 50, y: 150, width: 400, fontSize: 30, fontFamily: "Cormorant Garamond", color: "#4a6b8b", align: "center", fontWeight: "600", italic: true, underline: false },
+            { type: "text", content: "for\nSarah & Michael", x: 50, y: 200, width: 400, fontSize: 32, fontFamily: "Sacramento", color: "#4a6b8b", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "✦", x: 240, y: 290, width: 20, height: 20, fontSize: 16, rotation: 0 },
+            { type: "text", content: "Saturday, January 18, 2026\nat 2:00 in the afternoon", x: 50, y: 350, width: 400, fontSize: 16, fontFamily: "Quicksand", color: "#4a6b8b", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 430, width: 400, fontSize: 14, fontFamily: "Lora", color: "#5a4a3a", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 530, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#7aa5b8", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Elephant Garden",
+          meta: "Green & gold",
+          background: { type: "gradient", value: "linear-gradient(135deg, #eef3e8 0%, #f4ecd8 100%)" },
+          elements: [
+            { type: "emoji", content: "🌿", x: 60, y: 50, width: 50, height: 50, fontSize: 40, rotation: -15 },
+            { type: "emoji", content: "🌿", x: 390, y: 50, width: 50, height: 50, fontSize: 40, rotation: 15 },
+            { type: "text", content: "Baby Shower", x: 50, y: 120, width: 400, fontSize: 42, fontFamily: "Great Vibes", color: "#6f8f7a", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "🐘", x: 220, y: 200, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Honoring\nSarah & Michael", x: 50, y: 290, width: 400, fontSize: 26, fontFamily: "Playfair Display", color: "#5a6b4a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday\nJanuary 18, 2026 · 2:00 PM", x: 50, y: 410, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 500, width: 400, fontSize: 14, fontFamily: "Lora", color: "#6f8f7a", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "emoji", content: "🌷", x: 240, y: 600, width: 30, height: 30, fontSize: 24, rotation: 0 },
+          ],
+        },
+        {
+          name: "Gray Elephant Bliss",
+          meta: "Minimalist gray",
+          background: { type: "color", value: "#f8f3ec" },
+          elements: [
+            { type: "text", content: "Baby Shower", x: 50, y: 70, width: 400, fontSize: 40, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "700", italic: false, underline: false },
+            { type: "emoji", content: "🐘", x: 215, y: 150, width: 70, height: 70, fontSize: 56, rotation: 0 },
+            { type: "text", content: "Honoring\nSarah & Michael", x: 50, y: 260, width: 400, fontSize: 26, fontFamily: "Cormorant Garamond", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 380, width: 400, fontSize: 16, fontFamily: "Quicksand", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane\nSpringfield, CA", x: 50, y: 450, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b7355", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 580, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#8b7355", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+      ],
+    },
+
+    "little-blossom": {
+      label: "Little Blossom",
+      templates: [
+        {
+          name: "Cherry Blossom",
+          meta: "Pink & cream",
+          background: { type: "gradient", value: "linear-gradient(180deg, #fbe7eb 0%, #fff7f5 100%)" },
+          elements: [
+            { type: "emoji", content: "🌸", x: 50, y: 40, width: 50, height: 50, fontSize: 40, rotation: -20 },
+            { type: "emoji", content: "🌸", x: 400, y: 40, width: 50, height: 50, fontSize: 40, rotation: 20 },
+            { type: "text", content: "Little Blossom", x: 50, y: 110, width: 400, fontSize: 42, fontFamily: "Great Vibes", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower", x: 50, y: 170, width: 400, fontSize: 20, fontFamily: "Cormorant Garamond", color: "#a05866", align: "center", fontWeight: "500", italic: true, underline: false },
+            { type: "text", content: "Honoring\nSarah & Michael", x: 50, y: 230, width: 400, fontSize: 26, fontFamily: "Playfair Display", color: "#8b3a4a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "emoji", content: "❀", x: 240, y: 330, width: 20, height: 20, fontSize: 16, rotation: 0 },
+            { type: "text", content: "Saturday, January 18, 2026\nat 2:00 PM", x: 50, y: 390, width: 400, fontSize: 16, fontFamily: "Quicksand", color: "#8b3a4a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 470, width: 400, fontSize: 14, fontFamily: "Lora", color: "#a05866", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th · 555-0123", x: 50, y: 580, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#a05866", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Pink Petals",
+          meta: "Soft rose",
+          background: { type: "gradient", value: "linear-gradient(135deg, #f4d6dd 0%, #fbe7eb 100%)" },
+          elements: [
+            { type: "text", content: "A Baby Shower", x: 50, y: 80, width: 400, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#8b3a4a", align: "center", fontWeight: "600", italic: true, underline: false },
+            { type: "text", content: "Little Blossom", x: 50, y: 130, width: 400, fontSize: 50, fontFamily: "Sacramento", color: "#8b3a4a", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "🌸", x: 220, y: 220, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "for\nSarah & Michael", x: 50, y: 310, width: 400, fontSize: 28, fontFamily: "Dancing Script", color: "#a05866", align: "center", fontWeight: "700", italic: false, underline: false },
+            { type: "text", content: "January 18, 2026 · 2:00 PM", x: 50, y: 430, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#8b3a4a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane, Springfield", x: 50, y: 490, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b3a4a", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "emoji", content: "🌸", x: 240, y: 580, width: 30, height: 30, fontSize: 24, rotation: 0 },
+          ],
+        },
+        {
+          name: "Blossom Garden",
+          meta: "Floral & green",
+          background: { type: "gradient", value: "linear-gradient(180deg, #fbe7eb 0%, #eef3e8 100%)" },
+          elements: [
+            { type: "emoji", content: "🌷", x: 60, y: 60, width: 40, height: 40, fontSize: 32, rotation: -10 },
+            { type: "emoji", content: "🌹", x: 400, y: 60, width: 40, height: 40, fontSize: 32, rotation: 10 },
+            { type: "text", content: "Little Blossom", x: 50, y: 130, width: 400, fontSize: 40, fontFamily: "Great Vibes", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower", x: 50, y: 195, width: 400, fontSize: 22, fontFamily: "Cormorant Garamond", color: "#6f8f7a", align: "center", fontWeight: "500", italic: true, underline: false },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 260, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#8b3a4a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "emoji", content: "❀", x: 240, y: 320, width: 20, height: 20, fontSize: 16, rotation: 0 },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 380, width: 400, fontSize: 16, fontFamily: "Quicksand", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 470, width: 400, fontSize: 14, fontFamily: "Lora", color: "#6f8f7a", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 580, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#a05866", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Sweet Petal",
+          meta: "Pastel pink",
+          background: { type: "color", value: "#f8e8d0" },
+          elements: [
+            { type: "emoji", content: "🌸", x: 220, y: 50, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Little Blossom", x: 50, y: 140, width: 400, fontSize: 38, fontFamily: "Pacifico", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower Invitation", x: 50, y: 210, width: 400, fontSize: 16, fontFamily: "Quicksand", color: "#8b3a4a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "Honoring\nSarah & Michael", x: 50, y: 280, width: 400, fontSize: 24, fontFamily: "Playfair Display", color: "#8b3a4a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 400, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 480, width: 400, fontSize: 14, fontFamily: "Lora", color: "#a05866", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by Jan 4 · 555-0123", x: 50, y: 580, width: 400, fontSize: 12, fontFamily: "Quicksand", color: "#a05866", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+      ],
+    },
+
+    "little-star": {
+      label: "Little Star",
+      templates: [
+        {
+          name: "Night Sky Star",
+          meta: "Navy & gold",
+          background: { type: "gradient", value: "linear-gradient(180deg, #2c3a5a 0%, #4a5b8b 100%)" },
+          elements: [
+            { type: "emoji", content: "✨", x: 80, y: 50, width: 25, height: 25, fontSize: 20, rotation: 0 },
+            { type: "emoji", content: "✨", x: 400, y: 50, width: 25, height: 25, fontSize: 20, rotation: 0 },
+            { type: "emoji", content: "⭐", x: 220, y: 80, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Little Star", x: 50, y: 160, width: 400, fontSize: 42, fontFamily: "Great Vibes", color: "#c9a86a", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower", x: 50, y: 220, width: 400, fontSize: 22, fontFamily: "Cormorant Garamond", color: "#f4d99e", align: "center", fontWeight: "500", italic: true, underline: false },
+            { type: "text", content: "Honoring\nSarah & Michael", x: 50, y: 280, width: 400, fontSize: 26, fontFamily: "Playfair Display", color: "#f8e8d0", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "emoji", content: "✦", x: 240, y: 380, width: 20, height: 20, fontSize: 16, rotation: 0 },
+            { type: "text", content: "Saturday, January 18, 2026\nat 2:00 PM", x: 50, y: 430, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#f8e8d0", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 510, width: 400, fontSize: 14, fontFamily: "Lora", color: "#f4d99e", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 600, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#c9a86a", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Golden Star",
+          meta: "Cream & gold",
+          background: { type: "gradient", value: "linear-gradient(180deg, #fff7e6 0%, #f4ecd8 100%)" },
+          elements: [
+            { type: "text", content: "A Little Star", x: 50, y: 80, width: 400, fontSize: 20, fontFamily: "Cormorant Garamond", color: "#8b6b3e", align: "center", fontWeight: "600", italic: true, underline: false },
+            { type: "text", content: "is Born", x: 50, y: 130, width: 400, fontSize: 46, fontFamily: "Sacramento", color: "#c9a86a", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "⭐", x: 220, y: 210, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 300, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 390, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 470, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b6b3e", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "emoji", content: "✨", x: 240, y: 570, width: 25, height: 25, fontSize: 20, rotation: 0 },
+            { type: "text", content: "RSVP by January 4th · 555-0123", x: 50, y: 610, width: 400, fontSize: 12, fontFamily: "Quicksand", color: "#8b6b3e", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Twinkle Star",
+          meta: "Purple & silver",
+          background: { type: "gradient", value: "linear-gradient(180deg, #6b3e8b 0%, #a08568 100%)" },
+          elements: [
+            { type: "emoji", content: "✨", x: 80, y: 50, width: 25, height: 25, fontSize: 20, rotation: 0 },
+            { type: "emoji", content: "⭐", x: 220, y: 70, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "emoji", content: "✨", x: 400, y: 50, width: 25, height: 25, fontSize: 20, rotation: 0 },
+            { type: "text", content: "Little Star", x: 50, y: 160, width: 400, fontSize: 40, fontFamily: "Great Vibes", color: "#f8e8d0", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower", x: 50, y: 220, width: 400, fontSize: 20, fontFamily: "Cormorant Garamond", color: "#f4d99e", align: "center", fontWeight: "500", italic: true, underline: false },
+            { type: "text", content: "Honoring\nSarah & Michael", x: 50, y: 280, width: 400, fontSize: 24, fontFamily: "Playfair Display", color: "#ffffff", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 400, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#f8e8d0", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 480, width: 400, fontSize: 14, fontFamily: "Lora", color: "#f4d99e", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 580, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#f8e8d0", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Star Bright",
+          meta: "Silver & navy",
+          background: { type: "color", value: "#2c3a5a" },
+          elements: [
+            { type: "emoji", content: "⭐", x: 220, y: 60, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Twinkle, Twinkle", x: 50, y: 140, width: 400, fontSize: 36, fontFamily: "Great Vibes", color: "#c9a86a", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Little Star", x: 50, y: 195, width: 400, fontSize: 30, fontFamily: "Sacramento", color: "#f4d99e", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 270, width: 400, fontSize: 26, fontFamily: "Playfair Display", color: "#f8e8d0", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "emoji", content: "✦", x: 240, y: 330, width: 20, height: 20, fontSize: 16, rotation: 0 },
+            { type: "text", content: "January 18, 2026 · 2:00 PM", x: 50, y: 400, width: 400, fontSize: 16, fontFamily: "Quicksand", color: "#f8e8d0", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 480, width: 400, fontSize: 14, fontFamily: "Lora", color: "#f4d99e", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th · 555-0123", x: 50, y: 590, width: 400, fontSize: 12, fontFamily: "Quicksand", color: "#c9a86a", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+      ],
+    },
+
+    "pastel-dreams": {
+      label: "Pastel Dreams",
+      templates: [
+        {
+          name: "Pastel Rainbow",
+          meta: "Multi-pastel",
+          background: { type: "gradient", value: "linear-gradient(180deg, #fbe7eb 0%, #e8f0f5 50%, #eef3e8 100%)" },
+          elements: [
+            { type: "emoji", content: "🌈", x: 220, y: 60, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Pastel Dreams", x: 50, y: 150, width: 400, fontSize: 40, fontFamily: "Pacifico", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower", x: 50, y: 220, width: 400, fontSize: 20, fontFamily: "Quicksand", color: "#7aa5b8", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Honoring\nSarah & Michael", x: 50, y: 280, width: 400, fontSize: 26, fontFamily: "Playfair Display", color: "#6f8f7a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 400, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 480, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b7355", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 580, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#a05866", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Dreamy Pastel",
+          meta: "Soft cream",
+          background: { type: "gradient", value: "linear-gradient(135deg, #fff7f5 0%, #f5ebf0 100%)" },
+          elements: [
+            { type: "emoji", content: "☁️", x: 70, y: 50, width: 40, height: 40, fontSize: 32, rotation: 0 },
+            { type: "emoji", content: "☁️", x: 390, y: 50, width: 40, height: 40, fontSize: 32, rotation: 0 },
+            { type: "text", content: "Pastel Dreams", x: 50, y: 120, width: 400, fontSize: 42, fontFamily: "Great Vibes", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "a baby shower invitation", x: 50, y: 185, width: 400, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#6f8f7a", align: "center", fontWeight: "500", italic: true, underline: false },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 250, width: 400, fontSize: 28, fontFamily: "Dancing Script", color: "#a05866", align: "center", fontWeight: "700", italic: false, underline: false },
+            { type: "emoji", content: "🌸", x: 240, y: 330, width: 30, height: 30, fontSize: 24, rotation: 0 },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 400, width: 400, fontSize: 16, fontFamily: "Quicksand", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 480, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b7355", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th · 555-0123", x: 50, y: 580, width: 400, fontSize: 12, fontFamily: "Quicksand", color: "#a05866", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Sweet Pastel",
+          meta: "Mint & rose",
+          background: { type: "gradient", value: "linear-gradient(135deg, #eef3e8 0%, #fbe7eb 100%)" },
+          elements: [
+            { type: "text", content: "Pastel Dreams", x: 50, y: 80, width: 400, fontSize: 38, fontFamily: "Satisfy", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "🌸", x: 220, y: 160, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Baby Shower", x: 50, y: 240, width: 400, fontSize: 22, fontFamily: "Quicksand", color: "#6f8f7a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Honoring\nSarah & Michael", x: 50, y: 300, width: 400, fontSize: 26, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 420, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 500, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b7355", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 590, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#a05866", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Soft Pastel",
+          meta: "Cream dream",
+          background: { type: "color", value: "#f8e8d0" },
+          elements: [
+            { type: "emoji", content: "🌷", x: 220, y: 60, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Pastel Dreams", x: 50, y: 150, width: 400, fontSize: 42, fontFamily: "Great Vibes", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower Invitation", x: 50, y: 215, width: 400, fontSize: 16, fontFamily: "Quicksand", color: "#7aa5b8", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 280, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 390, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane, Springfield", x: 50, y: 470, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b7355", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "emoji", content: "🌷", x: 240, y: 570, width: 30, height: 30, fontSize: 24, rotation: 0 },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 615, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#a05866", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+      ],
+    },
+
+    "elephant": {
+      label: "Elephant",
+      templates: [
+        {
+          name: "Classic Elephant",
+          meta: "Gray & gold",
+          background: { type: "gradient", value: "linear-gradient(135deg, #e8e0d2 0%, #f8f3ec 100%)" },
+          elements: [
+            { type: "emoji", content: "🐘", x: 210, y: 60, width: 80, height: 80, fontSize: 64, rotation: 0 },
+            { type: "text", content: "Baby Shower", x: 50, y: 160, width: 400, fontSize: 38, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "700", italic: false, underline: false },
+            { type: "text", content: "Honoring\nSarah & Michael", x: 50, y: 250, width: 400, fontSize: 26, fontFamily: "Cormorant Garamond", color: "#8b7355", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 380, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 460, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b7355", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 580, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#8b7355", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Elephant Love",
+          meta: "Soft & warm",
+          background: { type: "gradient", value: "linear-gradient(180deg, #f8e8d0 0%, #f8f3ec 100%)" },
+          elements: [
+            { type: "text", content: "Baby Shower", x: 50, y: 80, width: 400, fontSize: 36, fontFamily: "Great Vibes", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "🐘", x: 215, y: 150, width: 70, height: 70, fontSize: 56, rotation: 0 },
+            { type: "emoji", content: "♡", x: 290, y: 170, width: 30, height: 30, fontSize: 24, rotation: 0 },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 260, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#8b3a4a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 380, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 460, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b7355", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th · 555-0123", x: 50, y: 580, width: 400, fontSize: 12, fontFamily: "Quicksand", color: "#a05866", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Elephant Joy",
+          meta: "Cream & brown",
+          background: { type: "color", value: "#f4ecd8" },
+          elements: [
+            { type: "emoji", content: "🐘", x: 220, y: 50, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Elephant", x: 50, y: 130, width: 400, fontSize: 40, fontFamily: "Sacramento", color: "#8b6b3e", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower", x: 50, y: 195, width: 400, fontSize: 22, fontFamily: "Cormorant Garamond", color: "#8b6b3e", align: "center", fontWeight: "600", italic: true, underline: false },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 260, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026 · 2:00 PM", x: 50, y: 400, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 480, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b6b3e", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 580, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#8b6b3e", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Elephant Bliss",
+          meta: "Soft gray",
+          background: { type: "gradient", value: "linear-gradient(135deg, #d8c9b8 0%, #f4ecd8 100%)" },
+          elements: [
+            { type: "text", content: "Baby Shower", x: 50, y: 70, width: 400, fontSize: 38, fontFamily: "Great Vibes", color: "#5a4a3a", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "🐘", x: 215, y: 140, width: 70, height: 70, fontSize: 56, rotation: 0 },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 250, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 380, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane\nSpringfield, CA", x: 50, y: 450, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b7355", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th · 555-0123", x: 50, y: 580, width: 400, fontSize: 12, fontFamily: "Quicksand", color: "#8b7355", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+      ],
+    },
+
+    "butterfly": {
+      label: "Butterfly",
+      templates: [
+        {
+          name: "Butterfly Bliss",
+          meta: "Purple & pink",
+          background: { type: "gradient", value: "linear-gradient(180deg, #f5ebf0 0%, #fbe7eb 100%)" },
+          elements: [
+            { type: "emoji", content: "🦋", x: 80, y: 50, width: 40, height: 40, fontSize: 32, rotation: -15 },
+            { type: "emoji", content: "🦋", x: 380, y: 50, width: 40, height: 40, fontSize: 32, rotation: 15 },
+            { type: "text", content: "Baby Shower", x: 50, y: 120, width: 400, fontSize: 42, fontFamily: "Great Vibes", color: "#8b3a4a", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "🦋", x: 220, y: 200, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 290, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#6b3e8b", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 400, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 480, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b3a4a", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 580, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#8b3a4a", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Butterfly Garden",
+          meta: "Blue & purple",
+          background: { type: "gradient", value: "linear-gradient(135deg, #e8f0f5 0%, #f5ebf0 100%)" },
+          elements: [
+            { type: "text", content: "A Baby Shower", x: 50, y: 80, width: 400, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#6b3e8b", align: "center", fontWeight: "600", italic: true, underline: false },
+            { type: "text", content: "Butterfly", x: 50, y: 130, width: 400, fontSize: 46, fontFamily: "Sacramento", color: "#6b3e8b", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "🦋", x: 220, y: 210, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 300, width: 400, fontSize: 26, fontFamily: "Playfair Display", color: "#4a6b8b", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 410, width: 400, fontSize: 16, fontFamily: "Quicksand", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 490, width: 400, fontSize: 14, fontFamily: "Lora", color: "#6b3e8b", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "emoji", content: "🦋", x: 240, y: 570, width: 30, height: 30, fontSize: 24, rotation: 0 },
+          ],
+        },
+        {
+          name: "Butterfly Wings",
+          meta: "Pink & soft",
+          background: { type: "gradient", value: "linear-gradient(180deg, #fbe7eb 0%, #fff7f5 100%)" },
+          elements: [
+            { type: "emoji", content: "🦋", x: 220, y: 50, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Baby Shower", x: 50, y: 140, width: 400, fontSize: 38, fontFamily: "Pacifico", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Honoring\nSarah & Michael", x: 50, y: 230, width: 400, fontSize: 24, fontFamily: "Playfair Display", color: "#8b3a4a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "emoji", content: "🦋", x: 80, y: 340, width: 30, height: 30, fontSize: 24, rotation: -20 },
+            { type: "emoji", content: "🦋", x: 390, y: 340, width: 30, height: 30, fontSize: 24, rotation: 20 },
+            { type: "text", content: "January 18, 2026 · 2:00 PM", x: 50, y: 430, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 490, width: 400, fontSize: 14, fontFamily: "Lora", color: "#a05866", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 590, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#a05866", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Butterfly Dream",
+          meta: "Lavender",
+          background: { type: "color", value: "#f5ebf0" },
+          elements: [
+            { type: "text", content: "Butterfly Dream", x: 50, y: 80, width: 400, fontSize: 36, fontFamily: "Great Vibes", color: "#6b3e8b", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "🦋", x: 215, y: 150, width: 70, height: 70, fontSize: 56, rotation: 0 },
+            { type: "text", content: "Baby Shower", x: 50, y: 240, width: 400, fontSize: 22, fontFamily: "Cormorant Garamond", color: "#8b3a4a", align: "center", fontWeight: "600", italic: true, underline: false },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 290, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 400, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 480, width: 400, fontSize: 14, fontFamily: "Lora", color: "#6b3e8b", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th · 555-0123", x: 50, y: 580, width: 400, fontSize: 12, fontFamily: "Quicksand", color: "#6b3e8b", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+      ],
+    },
+
+    "floral": {
+      label: "Floral",
+      templates: [
+        {
+          name: "Floral Wreath",
+          meta: "Rose & green",
+          background: { type: "gradient", value: "linear-gradient(180deg, #f8f3ec 0%, #eef3e8 100%)" },
+          elements: [
+            { type: "emoji", content: "🌹", x: 60, y: 40, width: 40, height: 40, fontSize: 32, rotation: -10 },
+            { type: "emoji", content: "🌷", x: 220, y: 40, width: 40, height: 40, fontSize: 32, rotation: 0 },
+            { type: "emoji", content: "🌹", x: 400, y: 40, width: 40, height: 40, fontSize: 32, rotation: 10 },
+            { type: "text", content: "Baby Shower", x: 50, y: 120, width: 400, fontSize: 42, fontFamily: "Great Vibes", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 200, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "emoji", content: "🌸", x: 240, y: 280, width: 30, height: 30, fontSize: 24, rotation: 0 },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 380, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 460, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b7355", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "emoji", content: "🌷", x: 60, y: 580, width: 30, height: 30, fontSize: 24, rotation: -10 },
+            { type: "emoji", content: "🌹", x: 410, y: 580, width: 30, height: 30, fontSize: 24, rotation: 10 },
+          ],
+        },
+        {
+          name: "Rose Garden",
+          meta: "Pink & sage",
+          background: { type: "gradient", value: "linear-gradient(135deg, #fbe7eb 0%, #eef3e8 100%)" },
+          elements: [
+            { type: "emoji", content: "🌹", x: 220, y: 50, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Rose Garden", x: 50, y: 140, width: 400, fontSize: 40, fontFamily: "Sacramento", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower", x: 50, y: 200, width: 400, fontSize: 22, fontFamily: "Cormorant Garamond", color: "#6f8f7a", align: "center", fontWeight: "600", italic: true, underline: false },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 270, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "January 18, 2026 · 2:00 PM", x: 50, y: 400, width: 400, fontSize: 16, fontFamily: "Quicksand", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 470, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b3a4a", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "emoji", content: "🌷", x: 240, y: 570, width: 30, height: 30, fontSize: 24, rotation: 0 },
+          ],
+        },
+        {
+          name: "Spring Floral",
+          meta: "Pastel bloom",
+          background: { type: "gradient", value: "linear-gradient(180deg, #fff7f5 0%, #fbe7eb 100%)" },
+          elements: [
+            { type: "text", content: "Spring Floral", x: 50, y: 80, width: 400, fontSize: 36, fontFamily: "Pacifico", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "🌷", x: 130, y: 160, width: 40, height: 40, fontSize: 32, rotation: -10 },
+            { type: "emoji", content: "🌹", x: 215, y: 150, width: 50, height: 50, fontSize: 40, rotation: 0 },
+            { type: "emoji", content: "🌸", x: 310, y: 160, width: 40, height: 40, fontSize: 32, rotation: 10 },
+            { type: "text", content: "Honoring\nSarah & Michael", x: 50, y: 240, width: 400, fontSize: 26, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 400, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 480, width: 400, fontSize: 14, fontFamily: "Lora", color: "#a05866", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 590, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#a05866", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Floral Bloom",
+          meta: "Cream floral",
+          background: { type: "color", value: "#fff7f5" },
+          elements: [
+            { type: "emoji", content: "🌸", x: 220, y: 50, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Floral Bloom", x: 50, y: 140, width: 400, fontSize: 40, fontFamily: "Great Vibes", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower", x: 50, y: 205, width: 400, fontSize: 20, fontFamily: "Cormorant Garamond", color: "#6f8f7a", align: "center", fontWeight: "600", italic: true, underline: false },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 270, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 390, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 470, width: 400, fontSize: 14, fontFamily: "Lora", color: "#a05866", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "emoji", content: "🌹", x: 240, y: 570, width: 30, height: 30, fontSize: 24, rotation: 0 },
+            { type: "text", content: "RSVP by January 4th · 555-0123", x: 50, y: 615, width: 400, fontSize: 12, fontFamily: "Quicksand", color: "#a05866", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+      ],
+    },
+
+    "teddy": {
+      label: "Teddy",
+      templates: [
+        {
+          name: "Teddy Bear Love",
+          meta: "Brown & cream",
+          background: { type: "gradient", value: "linear-gradient(180deg, #f4ecd8 0%, #ecdcc8 100%)" },
+          elements: [
+            { type: "emoji", content: "🧸", x: 215, y: 60, width: 70, height: 70, fontSize: 56, rotation: 0 },
+            { type: "text", content: "Teddy Bear", x: 50, y: 160, width: 400, fontSize: 40, fontFamily: "Pacifico", color: "#8b6b3e", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower", x: 50, y: 220, width: 400, fontSize: 22, fontFamily: "Cormorant Garamond", color: "#8b6b3e", align: "center", fontWeight: "600", italic: true, underline: false },
+            { type: "text", content: "Honoring\nSarah & Michael", x: 50, y: 280, width: 400, fontSize: 26, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 400, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 480, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b6b3e", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 580, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#8b6b3e", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Cuddle Teddy",
+          meta: "Soft brown",
+          background: { type: "gradient", value: "linear-gradient(135deg, #f8e8d0 0%, #f4ecd8 100%)" },
+          elements: [
+            { type: "text", content: "A Baby Shower", x: 50, y: 80, width: 400, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#8b6b3e", align: "center", fontWeight: "600", italic: true, underline: false },
+            { type: "text", content: "Cuddle Teddy", x: 50, y: 130, width: 400, fontSize: 42, fontFamily: "Sacramento", color: "#8b6b3e", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "🧸", x: 215, y: 210, width: 70, height: 70, fontSize: 56, rotation: 0 },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 320, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "January 18, 2026 · 2:00 PM", x: 50, y: 430, width: 400, fontSize: 16, fontFamily: "Quicksand", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 500, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b6b3e", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "emoji", content: "🧸", x: 240, y: 590, width: 30, height: 30, fontSize: 24, rotation: 0 },
+          ],
+        },
+        {
+          name: "Teddy Bear Hug",
+          meta: "Warm cream",
+          background: { type: "color", value: "#f4ecd8" },
+          elements: [
+            { type: "emoji", content: "🧸", x: 220, y: 50, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Teddy Bear Hug", x: 50, y: 140, width: 400, fontSize: 36, fontFamily: "Great Vibes", color: "#8b6b3e", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower Invitation", x: 50, y: 210, width: 400, fontSize: 16, fontFamily: "Quicksand", color: "#a08568", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 280, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 400, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 480, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b6b3e", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th · 555-0123", x: 50, y: 580, width: 400, fontSize: 12, fontFamily: "Quicksand", color: "#8b6b3e", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Sweet Teddy",
+          meta: "Honey tones",
+          background: { type: "gradient", value: "linear-gradient(180deg, #ecdcc8 0%, #fff7e6 100%)" },
+          elements: [
+            { type: "text", content: "Sweet Teddy", x: 50, y: 80, width: 400, fontSize: 38, fontFamily: "Satisfy", color: "#8b6b3e", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "🧸", x: 215, y: 160, width: 70, height: 70, fontSize: 56, rotation: 0 },
+            { type: "text", content: "Baby Shower", x: 50, y: 250, width: 400, fontSize: 22, fontFamily: "Cormorant Garamond", color: "#8b6b3e", align: "center", fontWeight: "600", italic: true, underline: false },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 300, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 420, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 500, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b6b3e", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 600, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#8b6b3e", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+      ],
+    },
+
+    "cloud": {
+      label: "Cloud",
+      templates: [
+        {
+          name: "Cloud Sky",
+          meta: "Sky blue",
+          background: { type: "gradient", value: "linear-gradient(180deg, #e8f0f5 0%, #bcd3e0 100%)" },
+          elements: [
+            { type: "emoji", content: "☁️", x: 70, y: 50, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "emoji", content: "☁️", x: 370, y: 50, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Baby Shower", x: 50, y: 140, width: 400, fontSize: 42, fontFamily: "Great Vibes", color: "#4a6b8b", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "☁️", x: 220, y: 220, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Honoring\nSarah & Michael", x: 50, y: 310, width: 400, fontSize: 26, fontFamily: "Playfair Display", color: "#4a6b8b", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 420, width: 400, fontSize: 16, fontFamily: "Quicksand", color: "#2c3a5a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 500, width: 400, fontSize: 14, fontFamily: "Lora", color: "#4a6b8b", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 590, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#4a6b8b", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Dreamy Cloud",
+          meta: "Soft white",
+          background: { type: "gradient", value: "linear-gradient(135deg, #ffffff 0%, #e8f0f5 100%)" },
+          elements: [
+            { type: "text", content: "A Baby Shower", x: 50, y: 80, width: 400, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#7aa5b8", align: "center", fontWeight: "600", italic: true, underline: false },
+            { type: "text", content: "Dreamy Cloud", x: 50, y: 130, width: 400, fontSize: 44, fontFamily: "Sacramento", color: "#7aa5b8", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "☁️", x: 215, y: 210, width: 70, height: 70, fontSize: 56, rotation: 0 },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 310, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#4a6b8b", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 420, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 500, width: 400, fontSize: 14, fontFamily: "Lora", color: "#7aa5b8", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th · 555-0123", x: 50, y: 580, width: 400, fontSize: 12, fontFamily: "Quicksand", color: "#7aa5b8", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Soft Cloud",
+          meta: "Sky & cream",
+          background: { type: "gradient", value: "linear-gradient(180deg, #e8f0f5 0%, #f8f3ec 100%)" },
+          elements: [
+            { type: "emoji", content: "☁️", x: 220, y: 50, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Soft Cloud", x: 50, y: 140, width: 400, fontSize: 40, fontFamily: "Pacifico", color: "#7aa5b8", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower", x: 50, y: 210, width: 400, fontSize: 20, fontFamily: "Quicksand", color: "#a05866", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 270, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 400, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 480, width: 400, fontSize: 14, fontFamily: "Lora", color: "#7aa5b8", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "emoji", content: "☁️", x: 240, y: 580, width: 30, height: 30, fontSize: 24, rotation: 0 },
+          ],
+        },
+        {
+          name: "Cloud Heaven",
+          meta: "Pale blue",
+          background: { type: "color", value: "#bcd3e0" },
+          elements: [
+            { type: "emoji", content: "☁️", x: 80, y: 50, width: 50, height: 50, fontSize: 40, rotation: 0 },
+            { type: "emoji", content: "☁️", x: 370, y: 50, width: 50, height: 50, fontSize: 40, rotation: 0 },
+            { type: "text", content: "Cloud Heaven", x: 50, y: 130, width: 400, fontSize: 40, fontFamily: "Great Vibes", color: "#ffffff", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower", x: 50, y: 195, width: 400, fontSize: 22, fontFamily: "Cormorant Garamond", color: "#ffffff", align: "center", fontWeight: "600", italic: true, underline: false },
+            { type: "emoji", content: "☁️", x: 220, y: 240, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 340, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#2c3a5a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 440, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#2c3a5a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 510, width: 400, fontSize: 14, fontFamily: "Lora", color: "#2c3a5a", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 600, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#2c3a5a", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+      ],
+    },
+
+    "pastel": {
+      label: "Pastel",
+      templates: [
+        {
+          name: "Pastel Bliss",
+          meta: "Mixed pastels",
+          background: { type: "gradient", value: "linear-gradient(135deg, #fbe7eb 0%, #e8f0f5 50%, #eef3e8 100%)" },
+          elements: [
+            { type: "emoji", content: "🌸", x: 80, y: 50, width: 30, height: 30, fontSize: 24, rotation: 0 },
+            { type: "emoji", content: "⭐", x: 240, y: 50, width: 30, height: 30, fontSize: 24, rotation: 0 },
+            { type: "emoji", content: "🌷", x: 390, y: 50, width: 30, height: 30, fontSize: 24, rotation: 0 },
+            { type: "text", content: "Pastel Bliss", x: 50, y: 110, width: 400, fontSize: 42, fontFamily: "Great Vibes", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower", x: 50, y: 175, width: 400, fontSize: 22, fontFamily: "Cormorant Garamond", color: "#6f8f7a", align: "center", fontWeight: "500", italic: true, underline: false },
+            { type: "text", content: "Honoring\nSarah & Michael", x: 50, y: 230, width: 400, fontSize: 26, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 380, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 460, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b7355", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "emoji", content: "❀", x: 240, y: 570, width: 20, height: 20, fontSize: 16, rotation: 0 },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 610, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#a05866", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Pastel Sweet",
+          meta: "Lavender & rose",
+          background: { type: "gradient", value: "linear-gradient(180deg, #f5ebf0 0%, #fbe7eb 100%)" },
+          elements: [
+            { type: "text", content: "Pastel Sweet", x: 50, y: 80, width: 400, fontSize: 38, fontFamily: "Pacifico", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "emoji", content: "🌸", x: 215, y: 160, width: 70, height: 70, fontSize: 56, rotation: 0 },
+            { type: "text", content: "Baby Shower", x: 50, y: 250, width: 400, fontSize: 22, fontFamily: "Quicksand", color: "#6b3e8b", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 310, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 420, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 500, width: 400, fontSize: 14, fontFamily: "Lora", color: "#a05866", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "text", content: "RSVP by January 4th · 555-0123", x: 50, y: 590, width: 400, fontSize: 12, fontFamily: "Quicksand", color: "#a05866", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Pastel Love",
+          meta: "Mint & pink",
+          background: { type: "gradient", value: "linear-gradient(135deg, #eef3e8 0%, #fbe7eb 100%)" },
+          elements: [
+            { type: "emoji", content: "💕", x: 240, y: 50, width: 30, height: 30, fontSize: 24, rotation: 0 },
+            { type: "text", content: "Pastel Love", x: 50, y: 110, width: 400, fontSize: 42, fontFamily: "Sacramento", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower", x: 50, y: 170, width: 400, fontSize: 20, fontFamily: "Cormorant Garamond", color: "#6f8f7a", align: "center", fontWeight: "600", italic: true, underline: false },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 240, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "emoji", content: "❀", x: 240, y: 320, width: 20, height: 20, fontSize: 16, rotation: 0 },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 400, width: 400, fontSize: 16, fontFamily: "Quicksand", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 480, width: 400, fontSize: 14, fontFamily: "Lora", color: "#a05866", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "emoji", content: "💕", x: 240, y: 580, width: 25, height: 25, fontSize: 20, rotation: 0 },
+            { type: "text", content: "RSVP by January 4th", x: 50, y: 615, width: 400, fontSize: 13, fontFamily: "Quicksand", color: "#a05866", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+        {
+          name: "Pastel Joy",
+          meta: "Cream & peach",
+          background: { type: "color", value: "#f8e8d0" },
+          elements: [
+            { type: "emoji", content: "🌸", x: 220, y: 50, width: 60, height: 60, fontSize: 48, rotation: 0 },
+            { type: "text", content: "Pastel Joy", x: 50, y: 140, width: 400, fontSize: 40, fontFamily: "Great Vibes", color: "#a05866", align: "center", fontWeight: "normal", italic: false, underline: false },
+            { type: "text", content: "Baby Shower", x: 50, y: 205, width: 400, fontSize: 22, fontFamily: "Cormorant Garamond", color: "#8b6b3e", align: "center", fontWeight: "600", italic: true, underline: false },
+            { type: "text", content: "Sarah & Michael", x: 50, y: 270, width: 400, fontSize: 28, fontFamily: "Playfair Display", color: "#5a4a3a", align: "center", fontWeight: "600", italic: false, underline: false },
+            { type: "text", content: "Saturday, January 18, 2026\n2:00 PM", x: 50, y: 390, width: 400, fontSize: 16, fontFamily: "Montserrat", color: "#5a4a3a", align: "center", fontWeight: "500", italic: false, underline: false },
+            { type: "text", content: "The Garden Pavilion\n123 Rosewood Lane", x: 50, y: 470, width: 400, fontSize: 14, fontFamily: "Lora", color: "#8b7355", align: "center", fontWeight: "400", italic: false, underline: false },
+            { type: "emoji", content: "🌷", x: 240, y: 570, width: 30, height: 30, fontSize: 24, rotation: 0 },
+            { type: "text", content: "RSVP by January 4th · 555-0123", x: 50, y: 615, width: 400, fontSize: 12, fontFamily: "Quicksand", color: "#a05866", align: "center", fontWeight: "600", italic: false, underline: false },
+          ],
+        },
+      ],
+    },
+  };
+
+  /* ====================================================================
+     2. STATE MANAGEMENT
+     ==================================================================== */
+
+  // Editor state
+  let state = {
+    background: { type: "color", value: "#ffffff" },
+    elements: [],
+    selectedId: null,
+  };
+
+  let history = [];
+  let historyIndex = -1;
+  let elementCounter = 1;
+  let currentTheme = null;
+  let currentTemplate = null;
+
+  /* ====================================================================
+     3. UTILITIES
+     ==================================================================== */
+
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+  function uid() {
+    return "el_" + (elementCounter++) + "_" + Math.random().toString(36).slice(2, 7);
+  }
+
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function showToast(message, type = "") {
+    const toast = $("#toast");
+    toast.textContent = message;
+    toast.className = "toast show " + type;
+    setTimeout(() => { toast.className = "toast"; }, 2400);
+  }
+
+  function fontStack(name) {
+    const f = FONTS.find(x => x.name === name);
+    return f ? f.stack : name;
+  }
+
+  // SVG pattern generators (return data URI)
+  function patternDots(color) {
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'><circle cx='14' cy='14' r='2' fill='${color}' opacity='0.35'/></svg>`;
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
+  function patternStripes(color) {
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><path d='M0 24 L24 0' stroke='${color}' stroke-width='2' opacity='0.25'/></svg>`;
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
+  function patternHearts(color) {
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><text x='6' y='18' font-size='14' fill='${color}' opacity='0.3'>♥</text></svg>`;
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
+  function patternStars(color) {
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><text x='8' y='18' font-size='14' fill='${color}' opacity='0.3'>✦</text></svg>`;
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
+  function patternFloral(color) {
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><text x='6' y='18' font-size='14' fill='${color}' opacity='0.3'>❀</text></svg>`;
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
+  function patternConfetti(color) {
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><circle cx='10' cy='10' r='1.5' fill='${color}' opacity='0.4'/><circle cx='30' cy='20' r='1' fill='${color}' opacity='0.4'/><circle cx='15' cy='30' r='1.2' fill='${color}' opacity='0.4'/></svg>`;
+    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+  }
+
+  /* ====================================================================
+     4. SCREEN NAVIGATION
+     ==================================================================== */
+
+  function showScreen(id) {
+    $$(".screen").forEach(s => s.classList.remove("active"));
+    $("#" + id).classList.add("active");
+    updateHeaderStep(id);
+    window.scrollTo(0, 0);
+  }
+
+  function updateHeaderStep(id) {
+    const stepEl = $("#header-step");
+    if (!stepEl) return;
+    if (id === "screen-create") stepEl.textContent = "Step 1 of 3 · Choose Theme";
+    else if (id === "screen-templates") stepEl.textContent = "Step 2 of 3 · Choose Template";
+    else if (id === "screen-editor") stepEl.textContent = "Step 3 of 3 · Customize";
+  }
+
+  /* ====================================================================
+     5. TEMPLATE SELECTION SCREEN
+     ==================================================================== */
+
+  function openTheme(themeKey) {
+    currentTheme = themeKey;
+    const theme = THEMES[themeKey];
+    if (!theme) return;
+
+    $("#templates-title").textContent = theme.label + " Templates";
+    $("#templates-subtitle").textContent =
+      "Choose a template to start customizing. You can edit all text, colors, and elements later.";
+
+    const grid = $("#templates-grid");
+    grid.innerHTML = "";
+
+    theme.templates.forEach((tpl, idx) => {
+      const card = document.createElement("div");
+      card.className = "template-card";
+
+      // Preview
+      const preview = document.createElement("div");
+      preview.className = "template-preview";
+      const mini = document.createElement("div");
+      mini.className = "mini-invitation";
+      renderTemplatePreview(tpl, mini);
+      preview.appendChild(mini);
+      card.appendChild(preview);
+
+      // Info
+      const info = document.createElement("div");
+      info.className = "template-info";
+
+      const textBlock = document.createElement("div");
+      const name = document.createElement("h3");
+      name.className = "template-name";
+      name.textContent = tpl.name;
+      const meta = document.createElement("span");
+      meta.className = "template-meta";
+      meta.textContent = tpl.meta;
+      textBlock.appendChild(name);
+      textBlock.appendChild(meta);
+      info.appendChild(textBlock);
+
+      const chooseBtn = document.createElement("button");
+      chooseBtn.className = "choose-btn";
+      chooseBtn.textContent = "Choose";
+      chooseBtn.addEventListener("click", () => openEditor(themeKey, idx));
+      info.appendChild(chooseBtn);
+
+      card.appendChild(info);
+      grid.appendChild(card);
+    });
+
+    showScreen("screen-templates");
+  }
+
+  // Render a scaled-down preview of a template inside a container
+  function renderTemplatePreview(tpl, container) {
+    container.style.background = getBgCss(tpl.background);
+    container.style.backgroundSize = "cover";
+    container.style.backgroundPosition = "center";
+    container.innerHTML = "";
+
+    // Scale: preview container is ~260px wide vs canvas 500px
+    const scale = container.offsetWidth / CANVAS_W || 0.52;
+
+    tpl.elements.forEach(el => {
+      const node = document.createElement("div");
+      node.className = "mini-el";
+      node.style.position = "absolute";
+      node.style.left = (el.x * scale) + "px";
+      node.style.top = (el.y * scale) + "px";
+      if (el.width) node.style.width = (el.width * scale) + "px";
+      if (el.height) node.style.height = (el.height * scale) + "px";
+      node.style.transform = `rotate(${el.rotation || 0}deg)`;
+      node.style.textAlign = el.align || "center";
+
+      if (el.type === "text") {
+        node.style.fontFamily = fontStack(el.fontFamily);
+        node.style.fontSize = (el.fontSize * scale) + "px";
+        node.style.color = el.color;
+        node.style.fontWeight = el.fontWeight || "normal";
+        node.style.fontStyle = el.italic ? "italic" : "normal";
+        node.style.textDecoration = el.underline ? "underline" : "none";
+        node.style.lineHeight = "1.2";
+        node.style.whiteSpace = "pre-wrap";
+        node.textContent = el.content;
+      } else if (el.type === "emoji") {
+        node.style.fontSize = (el.fontSize * scale) + "px";
+        node.style.display = "grid";
+        node.style.placeItems = "center";
+        node.textContent = el.content;
+      } else if (el.type === "image") {
+        const img = document.createElement("img");
+        img.src = el.src;
+        img.style.width = "100%";
+        img.style.height = "100%";
+        img.style.objectFit = "contain";
+        node.appendChild(img);
+      }
+      container.appendChild(node);
+    });
+  }
+
+  function getBgCss(bg) {
+    if (!bg) return "#ffffff";
+    if (bg.type === "color") return bg.value;
+    if (bg.type === "gradient") return bg.value;
+    if (bg.type === "pattern") return `url("${bg.value}")`;
+    if (bg.type === "image") return `url("${bg.value}")`;
+    return "#ffffff";
+  }
+
+  /* ====================================================================
+     6. EDITOR OPENING & RENDERING
+     ==================================================================== */
+
+  function openEditor(themeKey, tplIndex) {
+    const tpl = THEMES[themeKey].templates[tplIndex];
+    currentTemplate = { theme: themeKey, index: tplIndex, name: tpl.name };
+
+    // Build state from template
+    state = {
+      background: deepClone(tpl.background),
+      elements: tpl.elements.map(el => ({
+        ...deepClone(el),
+        id: uid(),
+      })),
+      selectedId: null,
+    };
+
+    // Reset history
+    history = [];
+    historyIndex = -1;
+    pushHistory();
+
+    // Update toolbar text
+    $("#toolbar-template-name").textContent = "Editing: " + tpl.name;
+
+    // Show editor screen
+    showScreen("screen-editor");
+
+    // Render
+    renderCanvas();
+    updatePropertiesPanel();
+    updateUndoRedoButtons();
+
+    // Switch to text tab by default
+    switchSidebarTab("text");
+  }
+
+  function renderCanvas() {
+    const canvas = $("#invitation-canvas");
+    canvas.style.background = getBgCss(state.background);
+    canvas.style.backgroundSize = "cover";
+    canvas.style.backgroundPosition = "center";
+    canvas.innerHTML = "";
+
+    state.elements.forEach(el => renderElement(el, canvas));
+  }
+
+  function renderElement(el, canvas) {
+    const node = document.createElement("div");
+    node.className = "inv-el " + el.type + "-el";
+    node.dataset.id = el.id;
+    node.style.left = el.x + "px";
+    node.style.top = el.y + "px";
+
+    // Sizing
+    if (el.type === "text") {
+      if (el.width) node.style.width = el.width + "px";
+      node.style.fontFamily = fontStack(el.fontFamily);
+      node.style.fontSize = (el.fontSize || 18) + "px";
+      node.style.color = el.color || "#5a4a3a";
+      node.style.fontWeight = el.fontWeight || "normal";
+      node.style.fontStyle = el.italic ? "italic" : "normal";
+      node.style.textDecoration = el.underline ? "underline" : "none";
+      node.style.textAlign = el.align || "center";
+      node.style.lineHeight = el.lineHeight || 1.2;
+      node.style.letterSpacing = (el.letterSpacing || 0) + "px";
+      node.textContent = el.content || "";
+    } else if (el.type === "emoji") {
+      node.style.width = (el.width || 60) + "px";
+      node.style.height = (el.height || 60) + "px";
+      node.style.fontSize = (el.fontSize || 48) + "px";
+      node.textContent = el.content || "";
+    } else if (el.type === "image") {
+      node.style.width = (el.width || 120) + "px";
+      node.style.height = (el.height || 120) + "px";
+      node.style.opacity = (el.opacity != null ? el.opacity : 1);
+      const img = document.createElement("img");
+      img.src = el.src;
+      img.draggable = false;
+      node.appendChild(img);
+    }
+
+    node.style.transform = `rotate(${el.rotation || 0}deg)`;
+
+    // Selection state
+    if (el.id === state.selectedId) {
+      node.classList.add("selected");
+      attachHandles(node, el);
+    }
+
+    // Drag
+    attachDrag(node, el);
+
+    // Double-click to edit text
+    if (el.type === "text") {
+      node.addEventListener("dblclick", e => {
+        e.stopPropagation();
+        startInlineEdit(node, el);
+      });
+    }
+
+    canvas.appendChild(node);
+  }
+
+  // Attach selection handles (resize corners, rotate, delete)
+  function attachHandles(node, el) {
+    ["nw", "ne", "sw", "se"].forEach(corner => {
+      const h = document.createElement("div");
+      h.className = "el-handle " + corner;
+      h.addEventListener("pointerdown", e => startResize(e, el, corner));
+      node.appendChild(h);
+    });
+
+    const rot = document.createElement("div");
+    rot.className = "el-rotate";
+    rot.textContent = "↻";
+    rot.addEventListener("pointerdown", e => startRotate(e, el));
+    node.appendChild(rot);
+
+    const del = document.createElement("div");
+    del.className = "el-delete";
+    del.textContent = "×";
+    del.title = "Delete";
+    del.addEventListener("pointerdown", e => {
+      e.stopPropagation();
+      deleteElement(el.id);
+    });
+    node.appendChild(del);
+  }
+
+  /* ====================================================================
+     7. SELECTION
+     ==================================================================== */
+
+  function selectElement(id) {
+    state.selectedId = id;
+    renderCanvas();
+    updatePropertiesPanel();
+  }
+
+  function deselect() {
+    state.selectedId = null;
+    renderCanvas();
+    updatePropertiesPanel();
+  }
+
+  /* ====================================================================
+     8. DRAG, RESIZE, ROTATE
+     ==================================================================== */
+
+  function attachDrag(node, el) {
+    node.addEventListener("pointerdown", e => {
+      if (e.target.classList.contains("el-handle") ||
+          e.target.classList.contains("el-rotate") ||
+          e.target.classList.contains("el-delete")) return;
+      if (node.getAttribute("contenteditable") === "true") return;
+
+      e.preventDefault();
+      e.stopPropagation();
+      selectElement(el.id);
+
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const origX = el.x;
+      const origY = el.y;
+      let moved = false;
+
+      function onMove(ev) {
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
+        el.x = origX + dx;
+        el.y = origY + dy;
+        // Constrain within canvas
+        el.x = Math.max(-50, Math.min(el.x, CANVAS_W - 20));
+        el.y = Math.max(-50, Math.min(el.y, CANVAS_H - 20));
+        updateNodePosition(node, el);
+      }
+
+      function onUp() {
+        document.removeEventListener("pointermove", onMove);
+        document.removeEventListener("pointerup", onUp);
+        if (moved) pushHistory();
+      }
+
+      document.addEventListener("pointermove", onMove);
+      document.addEventListener("pointerup", onUp);
+    });
+  }
+
+  function updateNodePosition(node, el) {
+    node.style.left = el.x + "px";
+    node.style.top = el.y + "px";
+  }
+
+  function startResize(e, el, corner) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const origW = el.width || 100;
+    const origH = el.height || 100;
+    const origFontSize = el.fontSize || 18;
+
+    function onMove(ev) {
+      const dx = ev.clientX - startX;
+      const dy = ev.clientY - startY;
+      let newW, newH;
+
+      if (corner === "se") {
+        newW = Math.max(20, origW + dx);
+        newH = Math.max(20, origH + dy);
+      } else if (corner === "sw") {
+        newW = Math.max(20, origW - dx);
+        newH = Math.max(20, origH + dy);
+      } else if (corner === "ne") {
+        newW = Math.max(20, origW + dx);
+        newH = Math.max(20, origH - dy);
+      } else { // nw
+        newW = Math.max(20, origW - dx);
+        newH = Math.max(20, origH - dy);
+      }
+
+      if (el.type === "text") {
+        // For text, adjust font size based on width change
+        const ratio = newW / origW;
+        el.fontSize = Math.max(8, Math.min(120, Math.round(origFontSize * ratio)));
+        el.width = newW;
+      } else {
+        el.width = newW;
+        el.height = newH;
+        if (el.type === "emoji") {
+          el.fontSize = Math.round(Math.min(newW, newH) * 0.8);
+        }
+      }
+      renderCanvas();
+      updatePropertiesPanel();
+    }
+
+    function onUp() {
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerup", onUp);
+      pushHistory();
+    }
+
+    document.addEventListener("pointermove", onMove);
+    document.addEventListener("pointerup", onUp);
+  }
+
+  function startRotate(e, el) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const node = $(`.inv-el[data-id="${el.id}"]`);
+    if (!node) return;
+    const rect = node.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    const startAngle = Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI;
+    const origRot = el.rotation || 0;
+
+    function onMove(ev) {
+      const angle = Math.atan2(ev.clientY - cy, ev.clientX - cx) * 180 / Math.PI;
+      let newRot = origRot + (angle - startAngle);
+      // Normalize to -180..180
+      while (newRot > 180) newRot -= 360;
+      while (newRot < -180) newRot += 360;
+      el.rotation = Math.round(newRot);
+      node.style.transform = `rotate(${el.rotation}deg)`;
+      updatePropertiesPanel();
+    }
+
+    function onUp() {
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerup", onUp);
+      pushHistory();
+    }
+
+    document.addEventListener("pointermove", onMove);
+    document.addEventListener("pointerup", onUp);
+  }
+
+  /* ====================================================================
+     9. INLINE TEXT EDITING
+     ==================================================================== */
+
+  function startInlineEdit(node, el) {
+    node.setAttribute("contenteditable", "true");
+    node.focus();
+    // Select all text
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+
+    function onBlur() {
+      node.removeAttribute("contenteditable");
+      el.content = node.textContent;
+      node.removeEventListener("blur", onBlur);
+      pushHistory();
+      updatePropertiesPanel();
+    }
+
+    node.addEventListener("blur", onBlur);
+
+    // Pressing Enter without shift should exit
+    node.addEventListener("keydown", function onKey(e) {
+      if (e.key === "Escape") {
+        node.blur();
+      }
+    });
+  }
+
+  /* ====================================================================
+     10. PROPERTIES PANEL
+     ==================================================================== */
+
+  function updatePropertiesPanel() {
+    const empty = $("#properties-empty");
+    const content = $("#properties-content");
+    const sel = state.elements.find(e => e.id === state.selectedId);
+
+    if (!sel) {
+      empty.style.display = "block";
+      content.style.display = "none";
+      return;
+    }
+    empty.style.display = "none";
+    content.style.display = "block";
+
+    // Show/hide relevant sections
+    $("#prop-text").style.display = sel.type === "text" ? "block" : "none";
+    $("#prop-image").style.display = sel.type === "image" ? "block" : "none";
+    $("#prop-emoji").style.display = sel.type === "emoji" ? "block" : "none";
+
+    if (sel.type === "text") {
+      $("#prop-text-content").value = sel.content || "";
+      // Populate font dropdown
+      const ff = $("#prop-font-family");
+      if (!ff.options.length) {
+        FONTS.forEach(f => {
+          const opt = document.createElement("option");
+          opt.value = f.name;
+          opt.textContent = f.name;
+          opt.style.fontFamily = f.stack;
+          ff.appendChild(opt);
+        });
+      }
+      ff.value = sel.fontFamily;
+      $("#prop-font-size").value = sel.fontSize || 18;
+      $("#prop-letter-spacing").value = sel.letterSpacing || 0;
+      $("#prop-line-height").value = sel.lineHeight || 1.2;
+      $("#prop-rotation").value = sel.rotation || 0;
+
+      // Style toggles
+      $("#prop-bold").classList.toggle("active", sel.fontWeight === "bold" || parseInt(sel.fontWeight) >= 600);
+      $("#prop-italic").classList.toggle("active", !!sel.italic);
+      $("#prop-underline").classList.toggle("active", !!sel.underline);
+
+      // Alignment
+      $$(".align-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.align === (sel.align || "center"));
+      });
+
+      $("#prop-text-color").value = sel.color || "#5a4a3a";
+      $("#prop-text-color-hex").value = sel.color || "#5a4a3a";
+    } else if (sel.type === "image") {
+      $("#prop-opacity").value = Math.round((sel.opacity != null ? sel.opacity : 1) * 100);
+      $("#prop-image-rotation").value = sel.rotation || 0;
+      $("#prop-image-width").value = sel.width || 120;
+      $("#prop-image-height").value = sel.height || 120;
+    } else if (sel.type === "emoji") {
+      $("#prop-emoji-size").value = sel.fontSize || 48;
+      $("#prop-emoji-rotation").value = sel.rotation || 0;
+    }
+  }
+
+  /* ====================================================================
+     11. ADD ELEMENTS
+     ==================================================================== */
+
+  function addTextElement(presetKey) {
+    const preset = presetKey ? TEXT_PRESETS[presetKey] : TEXT_PRESETS.title;
+    const el = {
+      id: uid(),
+      type: "text",
+      content: preset.content,
+      x: 80,
+      y: 300,
+      width: 340,
+      fontSize: preset.fontSize,
+      fontFamily: preset.fontFamily,
+      fontWeight: preset.fontWeight || "normal",
+      italic: false,
+      underline: false,
+      align: preset.align || "center",
+      color: "#5a4a3a",
+      rotation: 0,
+      letterSpacing: 0,
+      lineHeight: 1.2,
+    };
+    state.elements.push(el);
+    selectElement(el.id);
+    pushHistory();
+    showToast("Text added");
+  }
+
+  function addEmojiElement(emoji) {
+    const el = {
+      id: uid(),
+      type: "emoji",
+      content: emoji,
+      x: 200,
+      y: 300,
+      width: 60,
+      height: 60,
+      fontSize: 48,
+      rotation: 0,
+    };
+    state.elements.push(el);
+    selectElement(el.id);
+    pushHistory();
+    showToast(emoji + " added");
+  }
+
+  function addImageElement(src, width, height) {
+    const el = {
+      id: uid(),
+      type: "image",
+      src: src,
+      x: 150,
+      y: 280,
+      width: width || 200,
+      height: height || 200,
+      rotation: 0,
+      opacity: 1,
+    };
+    state.elements.push(el);
+    selectElement(el.id);
+    pushHistory();
+    showToast("Image added");
+  }
+
+  function deleteElement(id) {
+    state.elements = state.elements.filter(e => e.id !== id);
+    if (state.selectedId === id) state.selectedId = null;
+    renderCanvas();
+    updatePropertiesPanel();
+    pushHistory();
+    showToast("Element deleted");
+  }
+
+  function duplicateElement(id) {
+    const el = state.elements.find(e => e.id === id);
+    if (!el) return;
+    const copy = deepClone(el);
+    copy.id = uid();
+    copy.x = (el.x || 0) + 20;
+    copy.y = (el.y || 0) + 20;
+    state.elements.push(copy);
+    selectElement(copy.id);
+    pushHistory();
+    showToast("Duplicated");
+  }
+
+  function bringToFront(id) {
+    const idx = state.elements.findIndex(e => e.id === id);
+    if (idx === -1) return;
+    const [el] = state.elements.splice(idx, 1);
+    state.elements.push(el);
+    renderCanvas();
+    pushHistory();
+  }
+
+  function sendToBack(id) {
+    const idx = state.elements.findIndex(e => e.id === id);
+    if (idx === -1) return;
+    const [el] = state.elements.splice(idx, 1);
+    state.elements.unshift(el);
+    renderCanvas();
+    pushHistory();
+  }
+
+  /* ====================================================================
+     12. BACKGROUND
+     ==================================================================== */
+
+  function setBackground(type, value) {
+    state.background = { type, value };
+    renderCanvas();
+    pushHistory();
+  }
+
+  function handleBgUpload(file) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      setBackground("image", e.target.result);
+      showToast("Background image applied");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function handleImageUpload(file) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 280;
+        let w = img.naturalWidth, h = img.naturalHeight;
+        if (w > maxDim || h > maxDim) {
+          const r = Math.min(maxDim / w, maxDim / h);
+          w = Math.round(w * r);
+          h = Math.round(h * r);
+        }
+        addImageElement(e.target.result, w, h);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ====================================================================
+     13. UNDO / REDO
+     ==================================================================== */
+
+  function pushHistory() {
+    // Truncate forward history
+    if (historyIndex < history.length - 1) {
+      history = history.slice(0, historyIndex + 1);
+    }
+    history.push({
+      background: deepClone(state.background),
+      elements: deepClone(state.elements),
+    });
+    historyIndex = history.length - 1;
+    // Cap history at 50 entries
+    if (history.length > 50) {
+      history.shift();
+      historyIndex--;
+    }
+    updateUndoRedoButtons();
+  }
+
+  function undo() {
+    if (historyIndex <= 0) return;
+    historyIndex--;
+    const snap = history[historyIndex];
+    state.background = deepClone(snap.background);
+    state.elements = deepClone(snap.elements);
+    state.selectedId = null;
+    renderCanvas();
+    updatePropertiesPanel();
+    updateUndoRedoButtons();
+    showToast("Undo");
+  }
+
+  function redo() {
+    if (historyIndex >= history.length - 1) return;
+    historyIndex++;
+    const snap = history[historyIndex];
+    state.background = deepClone(snap.background);
+    state.elements = deepClone(snap.elements);
+    state.selectedId = null;
+    renderCanvas();
+    updatePropertiesPanel();
+    updateUndoRedoButtons();
+    showToast("Redo");
+  }
+
+  function updateUndoRedoButtons() {
+    $("#btn-undo").disabled = historyIndex <= 0;
+    $("#btn-redo").disabled = historyIndex >= history.length - 1;
+  }
+
+  /* ====================================================================
+     14. DOWNLOAD
+     ==================================================================== */
+
+  function downloadAsImage() {
+    deselect();
+    showToast("Generating image...");
+
+    const canvas = $("#invitation-canvas");
+
+    // Wait a tick for deselection to render
+    setTimeout(() => {
+      html2canvas(canvas, {
+        backgroundColor: null,
+        scale: 2,
+        useCORS: true,
+        logging: false,
+        width: CANVAS_W,
+        height: CANVAS_H,
+        windowWidth: CANVAS_W,
+        windowHeight: CANVAS_H,
+      }).then(out => {
+        const link = document.createElement("a");
+        link.download = "mayura-invitation-" + Date.now() + ".png";
+        link.href = out.toDataURL("image/png");
+        link.click();
+        showToast("Image downloaded", "success");
+      }).catch(err => {
+        console.error(err);
+        showToast("Failed to download image", "error");
+      });
+    }, 100);
+  }
+
+  function downloadAsPDF() {
+    deselect();
+    showToast("Generating PDF...");
+
+    const canvas = $("#invitation-canvas");
+
+    setTimeout(() => {
+      html2canvas(canvas, {
+        backgroundColor: null,
+        scale: 2,
+        useCORS: true,
+        logging: false,
+        width: CANVAS_W,
+        height: CANVAS_H,
+        windowWidth: CANVAS_W,
+        windowHeight: CANVAS_H,
+      }).then(out => {
+        const { jsPDF } = window.jspdf;
+        // Portrait PDF, dimensions matching 5x7" invitation
+        const pdf = new jsPDF({
+          orientation: "portrait",
+          unit: "px",
+          format: [CANVAS_W * 2, CANVAS_H * 2],
+        });
+        const imgData = out.toDataURL("image/png");
+        pdf.addImage(imgData, "PNG", 0, 0, CANVAS_W * 2, CANVAS_H * 2);
+        pdf.save("mayura-invitation-" + Date.now() + ".pdf");
+        showToast("PDF downloaded", "success");
+      }).catch(err => {
+        console.error(err);
+        showToast("Failed to download PDF", "error");
+      });
+    }, 100);
+  }
+
+  /* ====================================================================
+     15. SIDEBAR TABS & SWATCHES
+     ==================================================================== */
+
+  function switchSidebarTab(tab) {
+    $$(".sidebar-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
+    $$(".tab-panel").forEach(p => p.classList.toggle("active", p.dataset.panel === tab));
+  }
+
+  function populateColorSwatches(container, colors, activeColor, onClick) {
+    container.innerHTML = "";
+    colors.forEach(c => {
+      const s = document.createElement("div");
+      s.className = "swatch";
+      s.style.background = c;
+      if (activeColor && c.toLowerCase() === (activeColor || "").toLowerCase()) {
+        s.classList.add("active");
+      }
+      s.addEventListener("click", () => onClick(c));
+      container.appendChild(s);
+    });
+  }
+
+  function populateGradientSwatches(container, gradients, onClick) {
+    container.innerHTML = "";
+    gradients.forEach(g => {
+      const s = document.createElement("div");
+      s.className = "gradient-swatch";
+      s.style.background = g;
+      s.addEventListener("click", () => onClick(g));
+      container.appendChild(s);
+    });
+  }
+
+  function populatePatternSwatches(container, patterns, onClick) {
+    container.innerHTML = "";
+    patterns.forEach(p => {
+      const s = document.createElement("div");
+      s.className = "pattern-swatch";
+      s.style.background = `url("${p}")`;
+      s.style.backgroundColor = "#f8f3ec";
+      s.style.backgroundSize = "auto";
+      s.addEventListener("click", () => onClick(p));
+      container.appendChild(s);
+    });
+  }
+
+  function populateElementGrid(category) {
+    const grid = $("#elements-grid");
+    grid.innerHTML = "";
+    const items = ELEMENT_LIBRARY[category] || [];
+    items.forEach(emoji => {
+      const item = document.createElement("div");
+      item.className = "element-item";
+      item.textContent = emoji;
+      item.addEventListener("click", () => addEmojiElement(emoji));
+      grid.appendChild(item);
+    });
+  }
+
+  /* ====================================================================
+     16. EVENT BINDINGS
+     ==================================================================== */
+
+  function bindEvents() {
+    // Theme buttons (Screen 1)
+    $$(".theme-btn").forEach(btn => {
+      btn.addEventListener("click", () => openTheme(btn.dataset.theme));
+    });
+
+    // Back buttons
+    $$(".back-btn").forEach(btn => {
+      btn.addEventListener("click", () => showScreen(btn.dataset.target));
+    });
+
+    // Sidebar tabs
+    $$(".sidebar-tab").forEach(tab => {
+      tab.addEventListener("click", () => switchSidebarTab(tab.dataset.tab));
+    });
+
+    // Element categories
+    $$(".element-category").forEach(btn => {
+      btn.addEventListener("click", () => {
+        $$(".element-category").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        populateElementGrid(btn.dataset.cat);
+      });
+    });
+
+    // Add Text button
+    $("#btn-add-text").addEventListener("click", () => addTextElement(null));
+
+    // Text presets
+    $$(".text-preset").forEach(btn => {
+      btn.addEventListener("click", () => addTextElement(btn.dataset.preset));
+    });
+
+    // Background uploads
+    $("#bg-upload").addEventListener("change", e => {
+      if (e.target.files[0]) handleBgUpload(e.target.files[0]);
+    });
+    $("#bg-remove-image").addEventListener("click", () => {
+      setBackground("color", "#ffffff");
+      showToast("Background reset");
+    });
+
+    // Image upload
+    $("#image-upload").addEventListener("change", e => {
+      if (e.target.files[0]) handleImageUpload(e.target.files[0]);
+    });
+
+    // Toolbar buttons
+    $("#btn-undo").addEventListener("click", undo);
+    $("#btn-redo").addEventListener("click", redo);
+    $("#btn-delete").addEventListener("click", () => {
+      if (state.selectedId) deleteElement(state.selectedId);
+      else showToast("Select an element first");
+    });
+    $("#btn-download-image").addEventListener("click", downloadAsImage);
+    $("#btn-download-pdf").addEventListener("click", downloadAsPDF);
+
+    // Properties panel - text
+    $("#prop-text-content").addEventListener("input", e => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.content = e.target.value;
+        renderCanvas();
+      }
+    });
+    $("#prop-text-content").addEventListener("change", () => pushHistory());
+
+    $("#prop-font-family").addEventListener("change", e => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.fontFamily = e.target.value;
+        renderCanvas();
+        pushHistory();
+      }
+    });
+
+    $("#prop-font-size").addEventListener("input", e => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.fontSize = parseInt(e.target.value);
+        renderCanvas();
+      }
+    });
+    $("#prop-font-size").addEventListener("change", () => pushHistory());
+
+    $("#prop-letter-spacing").addEventListener("input", e => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.letterSpacing = parseInt(e.target.value);
+        renderCanvas();
+      }
+    });
+    $("#prop-letter-spacing").addEventListener("change", () => pushHistory());
+
+    $("#prop-line-height").addEventListener("input", e => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.lineHeight = parseFloat(e.target.value);
+        renderCanvas();
+      }
+    });
+    $("#prop-line-height").addEventListener("change", () => pushHistory());
+
+    $("#prop-rotation").addEventListener("input", e => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.rotation = parseInt(e.target.value);
+        renderCanvas();
+      }
+    });
+    $("#prop-rotation").addEventListener("change", () => pushHistory());
+
+    $("#prop-bold").addEventListener("click", () => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.fontWeight = sel.fontWeight === "bold" ? "normal" : "bold";
+        renderCanvas();
+        updatePropertiesPanel();
+        pushHistory();
+      }
+    });
+    $("#prop-italic").addEventListener("click", () => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.italic = !sel.italic;
+        renderCanvas();
+        updatePropertiesPanel();
+        pushHistory();
+      }
+    });
+    $("#prop-underline").addEventListener("click", () => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.underline = !sel.underline;
+        renderCanvas();
+        updatePropertiesPanel();
+        pushHistory();
+      }
+    });
+
+    $$(".align-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        const sel = state.elements.find(el => el.id === state.selectedId);
+        if (sel) {
+          sel.align = b.dataset.align;
+          renderCanvas();
+          updatePropertiesPanel();
+          pushHistory();
+        }
+      });
+    });
+
+    $("#prop-text-color").addEventListener("input", e => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.color = e.target.value;
+        $("#prop-text-color-hex").value = e.target.value;
+        renderCanvas();
+      }
+    });
+    $("#prop-text-color").addEventListener("change", () => pushHistory());
+
+    $("#prop-text-color-hex").addEventListener("change", e => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel && /^#[0-9a-fA-F]{6}$/.test(e.target.value)) {
+        sel.color = e.target.value;
+        $("#prop-text-color").value = e.target.value;
+        renderCanvas();
+        pushHistory();
+      }
+    });
+
+    // Image properties
+    $("#prop-opacity").addEventListener("input", e => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.opacity = parseInt(e.target.value) / 100;
+        renderCanvas();
+      }
+    });
+    $("#prop-opacity").addEventListener("change", () => pushHistory());
+
+    $("#prop-image-rotation").addEventListener("input", e => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.rotation = parseInt(e.target.value);
+        renderCanvas();
+      }
+    });
+    $("#prop-image-rotation").addEventListener("change", () => pushHistory());
+
+    $("#prop-image-width").addEventListener("input", e => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.width = parseInt(e.target.value);
+        renderCanvas();
+      }
+    });
+    $("#prop-image-width").addEventListener("change", () => pushHistory());
+
+    $("#prop-image-height").addEventListener("input", e => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.height = parseInt(e.target.value);
+        renderCanvas();
+      }
+    });
+    $("#prop-image-height").addEventListener("change", () => pushHistory());
+
+    $("#prop-replace-image").addEventListener("change", e => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel && e.target.files[0]) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          sel.src = ev.target.result;
+          renderCanvas();
+          pushHistory();
+          showToast("Image replaced");
+        };
+        reader.readAsDataURL(e.target.files[0]);
+      }
+    });
+
+    // Emoji properties
+    $("#prop-emoji-size").addEventListener("input", e => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.fontSize = parseInt(e.target.value);
+        sel.width = parseInt(e.target.value);
+        sel.height = parseInt(e.target.value);
+        renderCanvas();
+      }
+    });
+    $("#prop-emoji-size").addEventListener("change", () => pushHistory());
+
+    $("#prop-emoji-rotation").addEventListener("input", e => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.rotation = parseInt(e.target.value);
+        renderCanvas();
+      }
+    });
+    $("#prop-emoji-rotation").addEventListener("change", () => pushHistory());
+
+    // Action buttons
+    $("#prop-duplicate").addEventListener("click", () => {
+      if (state.selectedId) duplicateElement(state.selectedId);
+    });
+    $("#prop-front").addEventListener("click", () => {
+      if (state.selectedId) bringToFront(state.selectedId);
+    });
+    $("#prop-back").addEventListener("click", () => {
+      if (state.selectedId) sendToBack(state.selectedId);
+    });
+    $("#prop-delete").addEventListener("click", () => {
+      if (state.selectedId) deleteElement(state.selectedId);
+    });
+
+    // Click on canvas background = deselect
+    $("#invitation-canvas").addEventListener("pointerdown", e => {
+      if (e.target.id === "invitation-canvas") deselect();
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", e => {
+      // Skip if editing text inline
+      if (document.activeElement && (
+        document.activeElement.tagName === "INPUT" ||
+        document.activeElement.tagName === "TEXTAREA" ||
+        document.activeElement.tagName === "SELECT" ||
+        document.activeElement.getAttribute("contenteditable") === "true"
+      )) return;
+      // Skip if not in editor screen
+      if (!$("#screen-editor").classList.contains("active")) return;
+
+      if ((e.ctrlKey || e.metaKey) && e.key === "z" && !e.shiftKey) {
+        e.preventDefault();
+        undo();
+      } else if ((e.ctrlKey || e.metaKey) && (e.key === "y" || (e.key === "z" && e.shiftKey))) {
+        e.preventDefault();
+        redo();
+      } else if (e.key === "Delete" || e.key === "Backspace") {
+        if (state.selectedId) {
+          e.preventDefault();
+          deleteElement(state.selectedId);
+        }
+      } else if (e.key === "Escape") {
+        deselect();
+      }
+    });
+  }
+
+  /* ====================================================================
+     17. INIT
+     ==================================================================== */
+
+  function init() {
+    bindEvents();
+
+    // Populate swatches
+    populateColorSwatches($("#bg-color-swatches"), BG_COLORS, null, c => setBackground("color", c));
+    populateGradientSwatches($("#bg-gradient-swatches"), BG_GRADIENTS, g => setBackground("gradient", g));
+    populatePatternSwatches($("#bg-pattern-swatches"), BG_PATTERNS, p => setBackground("pattern", p));
+    populateColorSwatches($("#text-color-swatches"), COLOR_SWATCHES, null, c => {
+      const sel = state.elements.find(el => el.id === state.selectedId);
+      if (sel) {
+        sel.color = c;
+        $("#prop-text-color").value = c;
+        $("#prop-text-color-hex").value = c;
+        renderCanvas();
+        pushHistory();
+      }
+    });
+
+    // Populate elements grid with first category
+    populateElementGrid("flowers");
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+
+
+</script>
+
+</body>
+</html>

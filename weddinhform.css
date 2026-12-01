@@ -1,0 +1,210 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #FFF8F0;
+    font-family: "Zilla Slab", serif;
+    color: #3E3430;
+}
+
+.wedding-form-section {
+    padding: 55px 15px;
+}
+
+.wedding-form-container {
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(62, 52, 48, 0.10);
+}
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-heading span {
+    color: #C9A227;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.form-heading h1 {
+    font-family: "Arapey", serif;
+    font-size: 38px;
+    color: #3E3430;
+    margin: 12px 0;
+}
+
+.form-heading p {
+    color: #806B60;
+}
+
+.selected-design {
+    padding: 20px;
+    background: #FFF8F0;
+    border: 1px solid #E8C98A;
+    border-radius: 10px;
+    margin-bottom: 28px;
+}
+
+.selected-design h3 {
+    font-family: "Arapey", serif;
+    color: #9A7660;
+    font-size: 24px;
+    margin: 0 0 15px;
+}
+
+.selected-row {
+    margin-bottom: 12px;
+}
+
+.selected-row label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.selected-row input {
+    width: 100%;
+    padding: 11px;
+    background: white;
+    border: 1px solid #E8C98A;
+    border-radius: 6px;
+    color: #9A7660;
+    font-size: 16px;
+}
+
+.form-subheading {
+    font-family: "Arapey", serif;
+    font-size: 25px;
+    color: #9A7660;
+    margin-bottom: 18px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #3E3430;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #E8C98A;
+    border-radius: 6px;
+    outline: none;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #C58C9B;
+    box-shadow: 0 0 5px rgba(197, 140, 155, 0.2);
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.submit-wedding {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    background: #B77B8B;
+    color: white;
+    font-family: inherit;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-wedding:hover {
+    background: #9A7660;
+    transform: translateY(-2px);
+}
+
+.selected-invitation-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.selected-invitation-image {
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #FCEEF0;
+    border: 1px solid #E8C98A;
+}
+
+.selected-invitation-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.selected-invitation-details label {
+    display: block;
+    margin: 12px 0 6px;
+    color: #3E3430;
+    font-weight: bold;
+}
+
+.selected-invitation-details input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #E8C98A;
+    border-radius: 6px;
+    background: #FFF8F0;
+    color: #9A7660;
+    font-size: 16px;
+}
+
+@media(max-width: 600px) {
+    .selected-invitation-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .selected-invitation-image {
+        max-width: 250px;
+        margin: auto;
+    }
+}
+
+@media(max-width: 600px) {
+    .wedding-form-container {
+        padding: 22px 16px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-heading h1 {
+        font-size: 30px;
+    }
+}

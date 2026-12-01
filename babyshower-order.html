@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baby Shower Order | Mayura Invites</title>
+
+  <!-- Google Fonts: Arapey (headings) + Zilla Slab (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&family=Zilla+Slab:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="babyshower-order.css" />
+</head>
+<body>
+
+  <!-- ===================== SITE HEADER ===================== -->
+  <!-- <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <span class="brand-name">Mayura Invites</span>
+        <span class="brand-tag">Baby Shower Collection</span>
+      </a>
+      <nav class="site-nav">
+        <a href="#">Home</a>
+        <a href="#">Gallery</a>
+        <a href="#" class="active">Baby Shower</a>
+        <a href="#">Contact</a>
+      </nav>
+    </div>
+  </header> -->
+
+  <!-- ===================== ORDER SECTION ===================== -->
+  <main class="order-section" id="orderSection">
+    <div class="section-title">
+      <h1>Place Your Baby Shower Order</h1>
+      <p>Review your selected invitation on the left and fill in your details on the right.</p>
+    </div>
+
+    <div class="order-grid">
+
+      <!-- ---------- LEFT: Selected Invitation ---------- -->
+      <section class="selected-invitation" id="selectedInvitation">
+        <div class="invitation-card-large">
+          <div class="invitation-image-wrap">
+            <img id="selectedImage" src="" alt="Selected Baby Shower Invitation" />
+            <span class="ribbon">Selected</span>
+          </div>
+          <div class="invitation-meta">
+            <h2 id="selectedName">—</h2>
+            <div class="invitation-price-row">
+              <span class="price-label">Price per invitation</span>
+              <span class="price-value" id="selectedPrice">—</span>
+            </div>
+            <p class="invitation-note">
+              This invitation was chosen from our Baby Shower Gallery. You can keep it or pick a
+              different model in the order form.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- RIGHT: Order Form ---------- -->
+      <section class="order-form-wrap">
+        <h2 class="form-heading">Order Form</h2>
+        <form id="orderForm" novalidate>
+
+          <div class="field">
+            <label for="customerName">Customer Name <span class="req">*</span></label>
+            <input type="text" id="customerName" name="customerName" placeholder="Your full name" />
+            <small class="error-text" data-for="customerName"></small>
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" />
+            <small class="error-text" data-for="email"></small>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="mrName">Mr. Name <span class="req">*</span></label>
+              <input type="text" id="mrName" name="mrName" placeholder="Father's name" />
+              <small class="error-text" data-for="mrName"></small>
+            </div>
+            <div class="field">
+              <label for="mrsName">Mrs. Name <span class="req">*</span></label>
+              <input type="text" id="mrsName" name="mrsName" placeholder="Mother's name" />
+              <small class="error-text" data-for="mrsName"></small>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="invitationModel">Select Invitation Model <span class="req">*</span></label>
+            <select id="invitationModel" name="invitationModel">
+              <option value="" disabled selected>-- Choose a model --</option>
+            </select>
+            <small class="error-text" data-for="invitationModel"></small>
+          </div>
+
+          <div class="field">
+            <label for="invitationTheme">Select Invitation Theme <span class="req">*</span></label>
+            <select id="invitationTheme" name="invitationTheme">
+              <option value="" disabled selected>-- Choose a theme --</option>
+              <option value="Floral Garden">Floral Garden</option>
+              <option value="Cloud &amp; Stars">Cloud &amp; Stars</option>
+              <option value="Teddy &amp; Toys">Teddy &amp; Toys</option>
+              <option value="Royal Elegance">Royal Elegance</option>
+              <option value="Pastel Dream">Pastel Dream</option>
+              <option value="Rainbow Bliss">Rainbow Bliss</option>
+            </select>
+            <small class="error-text" data-for="invitationTheme"></small>
+          </div>
+
+          <div class="field">
+            <label for="quantity">Number of Invitations Required <span class="req">*</span></label>
+            <input type="number" id="quantity" name="quantity" min="1" placeholder="e.g. 50" />
+            <small class="error-text" data-for="quantity"></small>
+          </div>
+
+          <div class="field">
+            <label for="invitationColor">Select Invitation Color <span class="req">*</span></label>
+            <select id="invitationColor" name="invitationColor">
+              <option value="" disabled selected>-- Choose a color --</option>
+              <option value="Soft Pink">Soft Pink</option>
+              <option value="Cream Gold">Cream Gold</option>
+              <option value="Peach &amp; Mint">Peach &amp; Mint</option>
+              <option value="Lavender White">Lavender White</option>
+              <option value="Sky Blue">Sky Blue</option>
+              <option value="Rose Gold">Rose Gold</option>
+            </select>
+            <small class="error-text" data-for="invitationColor"></small>
+          </div>
+
+          <!-- Price summary -->
+          <div class="price-summary" id="priceSummary">
+            <div class="summary-row">
+              <span>Selected Model</span>
+              <span id="summaryModel">—</span>
+            </div>
+            <div class="summary-row">
+              <span>Price per Invitation</span>
+              <span id="summaryUnitPrice">—</span>
+            </div>
+            <div class="summary-row">
+              <span>Quantity</span>
+              <span id="summaryQuantity">—</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total Price</span>
+              <span id="summaryTotal">—</span>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">Submit Order</button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===================== THANK YOU SECTION ===================== -->
+  <section class="thankyou-section" id="thankyouSection" hidden>
+    <div class="thankyou-card">
+      <div class="logo-wrap">
+        <!-- Replace src with your own logo, e.g. images/logo.png -->
+        <img src="logo.png" alt="Mayura Invites Logo" class="logo" onerror="this.style.display='none'" />
+      </div>
+      <h1>Thank You for Visiting Mayura Invites!</h1>
+      <p class="thankyou-message">
+        Thank you for choosing Mayura Invites to make your baby shower celebration even more special.
+        We truly appreciate your interest and look forward to creating beautiful invitations for your
+        memorable occasion.
+      </p>
+      <div class="order-recap" id="orderRecap"></div>
+      <a href="#" class="home-btn" id="backHomeBtn">Back to Home</a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Mayura Invites &middot; Crafted with love for your little ones</p>
+  </footer>
+
+  <script>
+    /* =================================================================
+   Mayura Invites - Baby Shower Order Page
+   babyshower-order.js
+
+   Responsibilities:
+   1. Read the invitation passed from the Gallery page via URL query
+      params:  ?img=...&name=...&price=...
+   2. Show it on the left of the page.
+   3. Build the "Select Invitation Model" dropdown from a master list
+      (each model has its own price). Pre-select the model that matches
+      the gallery choice.
+   4. Live-calculate the total = pricePerInvitation * quantity whenever
+      the model or the quantity changes.
+   5. Validate the form on submit; if valid, hide the order form and
+      show the Thank You section.
+   ================================================================= */
+
+(function () {
+  "use strict";
+
+  /* ---------------------------------------------------------------
+     1. Master list of invitation models with their own prices.
+     These names should match the invitation names on your Gallery page
+     so the gallery-selected card auto-selects the right model here.
+     --------------------------------------------------------------- */
+  const INVITATION_MODELS = [
+    { name: "Blossom Joy",      price: 450 },
+    { name: "Little Star",      price: 500 },
+    { name: "Baby Bloom",       price: 550 },
+    { name: "Tiny Toes",        price: 400 },
+    { name: "Sweet Pea",        price: 600 },
+    { name: "Moonbeam",         price: 650 },
+    { name: "Cuddle Cloud",     price: 480 },
+    { name: "Precious Pearl",   price: 700 },
+    { name: "Angel Wings",      price: 520 },
+    { name: "Teddy Bear",       price: 420 },
+    { name: "Rainbow Wishes",   price: 580 },
+    { name: "Heavenly Bloom",   price: 750 }
+  ];
+
+  const CURRENCY = "\u20B9"; // Rupee symbol. Change to "$" if needed.
+
+  /* ---------------------------------------------------------------
+     2. DOM references
+     --------------------------------------------------------------- */
+  const elSelectedWrap   = document.getElementById("selectedInvitation");
+  const elSelectedImage  = document.getElementById("selectedImage");
+  const elSelectedName   = document.getElementById("selectedName");
+  const elSelectedPrice  = document.getElementById("selectedPrice");
+
+  const elModel          = document.getElementById("invitationModel");
+  const elTheme          = document.getElementById("invitationTheme");
+  const elQuantity       = document.getElementById("quantity");
+  const elColor          = document.getElementById("invitationColor");
+  const elCustomerName   = document.getElementById("customerName");
+  const elEmail          = document.getElementById("email");
+  const elMrName         = document.getElementById("mrName");
+  const elMrsName        = document.getElementById("mrsName");
+
+  const elSummaryModel       = document.getElementById("summaryModel");
+  const elSummaryUnitPrice   = document.getElementById("summaryUnitPrice");
+  const elSummaryQuantity    = document.getElementById("summaryQuantity");
+  const elSummaryTotal       = document.getElementById("summaryTotal");
+
+  const elForm           = document.getElementById("orderForm");
+  const elOrderSection   = document.getElementById("orderSection");
+  const elThankyou       = document.getElementById("thankyouSection");
+  const elOrderRecap     = document.getElementById("orderRecap");
+  const elBackHome       = document.getElementById("backHomeBtn");
+
+  /* ---------------------------------------------------------------
+     3. Helpers
+     --------------------------------------------------------------- */
+  function formatPrice(n) {
+    const num = Number(n) || 0;
+    return CURRENCY + num.toLocaleString("en-IN");
+  }
+
+  function getQueryParam(key) {
+    const params = new URLSearchParams(window.location.search);
+    return params.get(key);
+  }
+
+  function findModelByName(name) {
+    if (!name) return null;
+    const lower = name.trim().toLowerCase();
+    return INVITATION_MODELS.find(m => m.name.toLowerCase() === lower) || null;
+  }
+
+  /* ---------------------------------------------------------------
+     4. Populate the model dropdown with prices
+     --------------------------------------------------------------- */
+  function populateModelDropdown() {
+    INVITATION_MODELS.forEach(m => {
+      const opt = document.createElement("option");
+      opt.value = m.name;
+      opt.textContent = m.name + "  \u2014  " + formatPrice(m.price);
+      opt.dataset.price = m.price;
+      elModel.appendChild(opt);
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     5. Render the selected invitation (left side) from URL params
+     Gallery page should link to:
+     babyshower-order.html?img=images/blossom.jpg&name=Blossom Joy&price=450
+     --------------------------------------------------------------- */
+  function renderSelectedInvitation() {
+    const img   = getQueryParam("img");
+    const name  = getQueryParam("name");
+    const price = getQueryParam("price");
+
+    if (img) {
+      elSelectedImage.src = decodeURIComponent(img);
+      elSelectedImage.alt = name ? name + " invitation" : "Selected invitation";
+      elSelectedWrap.classList.remove("empty");
+    } else {
+      // No image passed - show a graceful placeholder state
+      elSelectedImage.style.display = "none";
+      elSelectedWrap.classList.add("empty");
+      const wrap = elSelectedImage.parentElement;
+      const placeholder = document.createElement("div");
+      placeholder.textContent = "Please choose an invitation from the Baby Shower Gallery.";
+      wrap.appendChild(placeholder);
+    }
+
+    if (name) {
+      elSelectedName.textContent = decodeURIComponent(name);
+    }
+
+    if (price) {
+      elSelectedPrice.textContent = formatPrice(price);
+    }
+
+    // Try to auto-select the matching model in the dropdown
+    const matched = findModelByName(name);
+    if (matched) {
+      elModel.value = matched.name;
+      updatePriceSummary();
+    }
+  }
+
+  /* ---------------------------------------------------------------
+     6. Live price calculation
+     total = pricePerInvitation * quantity
+     --------------------------------------------------------------- */
+  function updatePriceSummary() {
+    const selectedOpt = elModel.options[elModel.selectedIndex];
+    const unitPrice = selectedOpt && selectedOpt.dataset.price
+      ? Number(selectedOpt.dataset.price)
+      : 0;
+    const qty = Math.max(0, parseInt(elQuantity.value, 10) || 0);
+    const total = unitPrice * qty;
+
+    elSummaryModel.textContent     = elModel.value || "\u2014";
+    elSummaryUnitPrice.textContent = unitPrice ? formatPrice(unitPrice) : "\u2014";
+    elSummaryQuantity.textContent  = qty > 0 ? qty : "\u2014";
+    elSummaryTotal.textContent     = (unitPrice && qty > 0) ? formatPrice(total) : "\u2014";
+  }
+
+  /* ---------------------------------------------------------------
+     7. Validation
+     --------------------------------------------------------------- */
+  function setError(fieldId, message) {
+    const input = document.getElementById(fieldId);
+    const field = input ? input.closest(".field") : null;
+    const errEl = document.querySelector('.error-text[data-for="' + fieldId + '"]');
+    if (errEl) errEl.textContent = message;
+    if (field) field.classList.toggle("invalid", !!message);
+  }
+
+  function clearAllErrors() {
+    ["customerName", "email", "mrName", "mrsName",
+     "invitationModel", "invitationTheme", "quantity", "invitationColor"]
+      .forEach(id => setError(id, ""));
+  }
+
+  function validateForm() {
+    clearAllErrors();
+    let ok = true;
+    let firstBad = null;
+
+    function fail(id, msg) {
+      setError(id, msg);
+      ok = false;
+      if (!firstBad) firstBad = document.getElementById(id);
+    }
+
+    if (!elCustomerName.value.trim()) fail("customerName", "Please enter your name.");
+    if (!elEmail.value.trim()) {
+      fail("email", "Please enter your email address.");
+    } else {
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRe.test(elEmail.value.trim())) fail("email", "Please enter a valid email address.");
+    }
+    if (!elMrName.value.trim()) fail("mrName", "Please enter Mr. name.");
+    if (!elMrsName.value.trim()) fail("mrsName", "Please enter Mrs. name.");
+    if (!elModel.value) fail("invitationModel", "Please select an invitation model.");
+    if (!elTheme.value) fail("invitationTheme", "Please select a theme.");
+    if (!elQuantity.value || parseInt(elQuantity.value, 10) < 1) {
+      fail("quantity", "Please enter a quantity (1 or more).");
+    }
+    if (!elColor.value) fail("invitationColor", "Please select a color.");
+
+    if (firstBad) firstBad.focus();
+    return ok;
+  }
+
+  /* ---------------------------------------------------------------
+     8. Submit -> hide form, show Thank You
+     --------------------------------------------------------------- */
+  function buildRecap() {
+    const selectedOpt = elModel.options[elModel.selectedIndex];
+    const unitPrice = selectedOpt ? Number(selectedOpt.dataset.price) : 0;
+    const qty = parseInt(elQuantity.value, 10) || 0;
+    const total = unitPrice * qty;
+
+    const lines = [
+      { label: "Customer Name",        value: elCustomerName.value.trim() },
+      { label: "Email",                value: elEmail.value.trim() },
+      { label: "Mr. Name",             value: elMrName.value.trim() },
+      { label: "Mrs. Name",            value: elMrsName.value.trim() },
+      { label: "Invitation Model",     value: elModel.value },
+      { label: "Theme",                value: elTheme.value },
+      { label: "Color",                value: elColor.value },
+      { label: "Quantity",             value: String(qty) },
+      { label: "Price per Invitation", value: formatPrice(unitPrice) },
+      { label: "Total Price",          value: formatPrice(total) }
+    ];
+
+    elOrderRecap.innerHTML =
+      '<div class="recap-title">Your Order Details</div>' +
+      lines.map(l =>
+        '<div class="recap-line"><span>' + l.label + '</span><span>' + l.value + '</span></div>'
+      ).join("");
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (!validateForm()) return;
+
+    buildRecap();
+
+    // Hide the order section, show the thank-you section
+    elOrderSection.style.display = "none";
+    elThankyou.hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ---------------------------------------------------------------
+     9. Back to Home
+     --------------------------------------------------------------- */
+  function handleBackHome(e) {
+    e.preventDefault();
+    // Change "index.html" to your actual home page filename if different.
+    window.location.href = "index.html";
+  }
+
+  /* ---------------------------------------------------------------
+     10. Wire everything up
+     --------------------------------------------------------------- */
+  function init() {
+    populateModelDropdown();
+    renderSelectedInvitation();
+
+    elModel.addEventListener("change", updatePriceSummary);
+    elQuantity.addEventListener("input", updatePriceSummary);
+
+    // Clear a field's error as soon as the user starts fixing it
+    ["customerName", "email", "mrName", "mrsName",
+     "invitationModel", "invitationTheme", "quantity", "invitationColor"]
+      .forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("input", () => setError(id, ""));
+        el.addEventListener("change", () => setError(id, ""));
+      });
+
+    elForm.addEventListener("submit", handleSubmit);
+    elBackHome.addEventListener("click", handleBackHome);
+
+    // Initial summary paint
+    updatePriceSummary();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+  </script>
+
+
+</body>
+</html>

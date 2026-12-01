@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation Order | Mayura Invites</title>
+
+  <!-- Google Fonts: Arapey (headings) + Zilla Slab (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&family=Zilla+Slab:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="wedding-order.css" />
+</head>
+<body>
+
+  <!-- ============ TOP HEADER ============ -->
+  <!-- <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand" aria-label="Mayura Invites Home">
+        <span class="brand-mark">M</span>
+        <span class="brand-text">Mayura Invites</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="wedding-gallery.html">Wedding</a>
+      </nav>
+    </div>
+  </header> -->
+
+  <!-- ============ ORDER PAGE ============ -->
+  <main id="orderPage" class="order-page">
+    <div class="order-container">
+
+      <!-- LEFT SIDE: Selected invitation preview (sticky) -->
+      <aside class="invitation-preview" aria-label="Selected invitation preview">
+        <div class="preview-card">
+          <div class="preview-image-wrap">
+            <img id="selectedImage" src="" alt="Selected Wedding Invitation" />
+            <div class="preview-fallback" id="previewFallback" hidden>
+              <!-- <span>Your Selected<br/>Invitation</span> -->
+            </div>
+          </div>
+
+          <h2 id="selectedName" class="preview-name">—</h2>
+
+          <div class="preview-meta">
+            <div class="meta-row">
+              <span class="meta-label">Original Price</span>
+              <span id="originalPrice" class="meta-value">—</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Selected Model Price</span>
+              <span id="modelPrice" class="meta-value">—</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Quantity</span>
+              <span id="displayQty" class="meta-value">1</span>
+            </div>
+            <div class="meta-divider"></div>
+            <div class="meta-row total-row">
+              <span class="meta-label">Total Amount</span>
+              <span id="displayTotal" class="meta-value total">—</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT SIDE: Order Form -->
+      <section class="order-form-section" aria-label="Wedding invitation order form">
+        <h1 class="form-title">Place Your Wedding Invitation Order</h1>
+        <p class="form-subtitle">
+          Fill in the details below and we&rsquo;ll craft something beautiful for your big day.
+        </p>
+
+        <form id="orderForm" class="order-form" novalidate>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="customerName">Customer Name <span class="req">*</span></label>
+              <input type="text" id="customerName" name="customerName" placeholder="e.g. Ananya Sharma" required />
+              <small class="error-text" data-for="customerName"></small>
+            </div>
+
+            <div class="field">
+              <label for="emailAddress">Email Address <span class="req">*</span></label>
+              <input type="email" id="emailAddress" name="emailAddress" placeholder="e.g. you@example.com" required />
+              <small class="error-text" data-for="emailAddress"></small>
+            </div>
+
+            <div class="field">
+              <label for="brideName">Bride&rsquo;s Name <span class="req">*</span></label>
+              <input type="text" id="brideName" name="brideName" placeholder="Bride's full name" required />
+              <small class="error-text" data-for="brideName"></small>
+            </div>
+
+            <div class="field">
+              <label for="groomName">Groom&rsquo;s Name <span class="req">*</span></label>
+              <input type="text" id="groomName" name="groomName" placeholder="Groom's full name" required />
+              <small class="error-text" data-for="groomName"></small>
+            </div>
+
+            <div class="field">
+              <label for="invitationModel">Select Invitation Model <span class="req">*</span></label>
+              <select id="invitationModel" name="invitationModel" required>
+                <option value="" disabled selected>Choose a model…</option>
+              </select>
+              <small class="error-text" data-for="invitationModel"></small>
+            </div>
+
+            <div class="field">
+              <label for="invitationQty">Number of Invitations Required <span class="req">*</span></label>
+              <input type="number" id="invitationQty" name="invitationQty" min="1" step="1" value="1" placeholder="e.g. 100" required />
+              <small class="error-text" data-for="invitationQty"></small>
+            </div>
+
+            <div class="field field-full">
+              <label for="invitationColor">Select Invitation Color <span class="req">*</span></label>
+              <select id="invitationColor" name="invitationColor" required>
+                <option value="" disabled selected>Choose a color…</option>
+                <option value="Cream">Cream</option>
+                <option value="Soft Pink">Soft Pink</option>
+                <option value="Soft Brown">Soft Brown</option>
+                <option value="Gold">Gold</option>
+                <option value="Ivory White">Ivory White</option>
+                <option value="Rose Gold">Rose Gold</option>
+                <option value="Maroon">Maroon</option>
+                <option value="Emerald">Emerald</option>
+              </select>
+              <small class="error-text" data-for="invitationColor"></small>
+            </div>
+          </div>
+
+          <!-- Live price summary inside the form -->
+          <div class="form-summary">
+            <div class="summary-row">
+              <span>Unit Price</span>
+              <span id="summaryPrice">—</span>
+            </div>
+            <div class="summary-row">
+              <span>Quantity</span>
+              <span id="summaryQty">1</span>
+            </div>
+            <div class="summary-row summary-total">
+              <span>Total Payable</span>
+              <span id="summaryTotal">—</span>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">Submit Order</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============ THANK YOU PAGE (hidden until form submit) ============ -->
+  <section id="thankyouPage" class="thankyou-page" hidden>
+    <div class="thankyou-card">
+      <!--
+        ============================================================
+        HOW TO ADD YOUR MAYURA INVITES LOGO
+        ============================================================
+        1. Create a folder named "images" next to this HTML file.
+        2. Save your logo as "mayura-logo.png" inside that folder.
+           (Recommended: transparent PNG, width ~220-260px)
+        3. The logo will load automatically.
+        4. If the image is missing, the styled text "Mayura Invites"
+           below will be shown as a graceful fallback.
+
+        You can also edit the src path below if you prefer a
+        different filename or location.
+      -->
+      <img
+        src="images/mayura-logo.png"
+        alt="Mayura Invites Logo"
+        class="thankyou-logo"
+        onerror="this.style.display='none'; document.getElementById('logoText').style.display='inline-block';"
+      />
+      <span id="logoText" class="thankyou-logo-text" style="display:none;">Mayura Invites</span>
+
+      <h1 class="thankyou-heading">Thank You for Visiting Mayura Invites!</h1>
+
+      <p class="thankyou-message">
+        Thank you for choosing Mayura Invites for your special celebration.
+        We truly appreciate your interest and look forward to making your
+        wedding moments more beautiful with our invitations.
+      </p>
+
+      <a href="../index.html" class="thankyou-home-btn">Return to Home</a>
+    </div>
+  </section>
+
+  <script>
+
+/* ============================================================
+   Mayura Invites — Wedding Order Page JS
+   ------------------------------------------------------------
+   Handles:
+     1. Reading invitation details from the URL
+        (so the "Choose" button on each of your 12 wedding
+         cards passes image / name / price automatically).
+     2. Populating the Invitation Model dropdown.
+     3. Live total price calculation = modelPrice * quantity.
+     4. Form validation.
+     5. Showing the Thank You page after successful submit.
+   ============================================================ */
+
+/* ============================================================
+   1. INVITATION MODEL DATA
+   ------------------------------------------------------------
+   Each of the 12 wedding invitations has its own model
+   entry. Edit the names / prices here to match your own
+   catalog. The "id" must match the value you pass in the
+   URL "?model=" parameter from your gallery page.
+   ============================================================ */
+const INVITATION_MODELS = [
+  { id: 'royal-rose',      name: 'Royal Rose',         price: 250 },
+  { id: 'golden-elegance', name: 'Golden Elegance',    price: 320 },
+  { id: 'peacock-bliss',   name: 'Peacock Bliss',      price: 400 },
+  { id: 'marigold-marvel', name: 'Marigold Marvel',    price: 280 },
+  { id: 'ivory-cascade',   name: 'Ivory Cascade',      price: 350 },
+  { id: 'divine-lotus',    name: 'Divine Lotus',       price: 450 },
+  { id: 'crimson-vows',    name: 'Crimson Vows',       price: 300 },
+  { id: 'mughal-garden',   name: 'Mughal Garden',      price: 420 },
+  { id: 'paisley-romance', name: 'Paisley Romance',    price: 270 },
+  { id: 'velvet-aura',     name: 'Velvet Aura',        price: 380 },
+  { id: 'heritage-bloom',  name: 'Heritage Bloom',     price: 360 },
+  { id: 'celestial-bond',  name: 'Celestial Bond',     price: 500 }
+];
+
+/* Currency symbol used across the page. Change to "$", "₹",
+   "Rs. " etc. to match your store. */
+const CURRENCY = '₹';
+
+/* ============================================================
+   2. DOM REFERENCES
+   ============================================================ */
+const el = {
+  // Left-side preview
+  selectedImage:   document.getElementById('selectedImage'),
+  previewFallback: document.getElementById('previewFallback'),
+  selectedName:    document.getElementById('selectedName'),
+  originalPrice:   document.getElementById('originalPrice'),
+  modelPrice:      document.getElementById('modelPrice'),
+  displayQty:      document.getElementById('displayQty'),
+  displayTotal:    document.getElementById('displayTotal'),
+
+  // Form
+  form:            document.getElementById('orderForm'),
+  customerName:    document.getElementById('customerName'),
+  emailAddress:    document.getElementById('emailAddress'),
+  brideName:       document.getElementById('brideName'),
+  groomName:       document.getElementById('groomName'),
+  invitationModel: document.getElementById('invitationModel'),
+  invitationQty:   document.getElementById('invitationQty'),
+  invitationColor: document.getElementById('invitationColor'),
+
+  // In-form summary
+  summaryPrice:    document.getElementById('summaryPrice'),
+  summaryQty:      document.getElementById('summaryQty'),
+  summaryTotal:    document.getElementById('summaryTotal'),
+
+  // Pages
+  orderPage:       document.getElementById('orderPage'),
+  thankyouPage:    document.getElementById('thankyouPage')
+};
+
+/* ============================================================
+   3. HELPERS
+   ============================================================ */
+
+/* Read URL query params (?img=...&name=...&price=...&model=...) */
+function getUrlParams() {
+  return new URLSearchParams(window.location.search);
+}
+
+/* Extract a clean number from a value like "₹250", "Rs. 250", "250" */
+function parsePrice(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const num = parseFloat(String(value).replace(/[^0-9.]/g, ''));
+  return isNaN(num) ? null : num;
+}
+
+/* Format a number as a price string, e.g. 250 -> "₹250" */
+function formatPrice(num) {
+  if (num === null || isNaN(num)) return '—';
+  return CURRENCY + Number(num).toLocaleString('en-IN');
+}
+
+/* ============================================================
+   4. POPULATE THE MODEL DROPDOWN
+   ============================================================ */
+function populateModelDropdown() {
+  INVITATION_MODELS.forEach(m => {
+    const opt = document.createElement('option');
+    opt.value = m.id;
+    opt.textContent = `${m.name}  —  ${formatPrice(m.price)}`;
+    opt.dataset.price = m.price;
+    opt.dataset.name = m.name;
+    el.invitationModel.appendChild(opt);
+  });
+}
+
+/* Find a model by id OR by name (case-insensitive, trimmed) */
+function findModel(key) {
+  if (!key) return null;
+  const k = String(key).trim().toLowerCase();
+  return INVITATION_MODELS.find(m =>
+    m.id.toLowerCase() === k || m.name.toLowerCase() === k
+  ) || null;
+}
+
+/* ============================================================
+   5. LIVE PRICE CALCULATION
+   ============================================================ */
+function recalculate() {
+  const selectedOpt = el.invitationModel.options[el.invitationModel.selectedIndex];
+  const price = selectedOpt && selectedOpt.dataset.price
+    ? parseFloat(selectedOpt.dataset.price)
+    : null;
+  const qty = parseInt(el.invitationQty.value, 10);
+  const safeQty = (isNaN(qty) || qty < 1) ? 1 : qty;
+  const total = (price === null) ? null : price * safeQty;
+
+  // Left-side preview
+  el.modelPrice.textContent   = formatPrice(price);
+  el.displayQty.textContent   = safeQty;
+  el.displayTotal.textContent = formatPrice(total);
+
+  // In-form summary
+  el.summaryPrice.textContent = formatPrice(price);
+  el.summaryQty.textContent   = safeQty;
+  el.summaryTotal.textContent = formatPrice(total);
+}
+
+/* ============================================================
+   6. LOAD SELECTED INVITATION FROM URL
+   ------------------------------------------------------------
+   Expected URL pattern (set on each of your 12 "Choose"
+   buttons in the wedding gallery page):
+
+   wedding-order.html?img=images/royal-rose.jpg&name=Royal%20Rose&price=250&model=royal-rose
+
+   - img   : path to the invitation image
+   - name  : invitation name (shown on the left)
+   - price : invitation original price (shown as "Original Price")
+   - model : model id (so the dropdown auto-selects the right one)
+   ============================================================ */
+function loadSelectedInvitation() {
+  const params = getUrlParams();
+  const img   = params.get('img');
+  const name  = params.get('name');
+  const price = parsePrice(params.get('price'));
+  const model = params.get('model');
+
+  // Image
+  if (img) {
+    el.selectedImage.src = img;
+    el.selectedImage.alt = name ? `${name} Invitation` : 'Selected Wedding Invitation';
+    el.selectedImage.hidden = false;
+    el.previewFallback.hidden = true;
+  } else {
+    el.selectedImage.hidden = true;
+    el.previewFallback.hidden = false;
+  }
+
+  // Name
+  el.selectedName.textContent = name || 'Selected Invitation';
+
+  // Original price (kept as the price of the card the user clicked)
+  el.originalPrice.textContent = formatPrice(price);
+
+  // Try to auto-select the matching model in the dropdown.
+  // 1) Match by model id, 2) by name, 3) by price.
+  let matched = findModel(model) || findModel(name);
+  if (!matched && price !== null) {
+    matched = INVITATION_MODELS.find(m => m.price === price) || null;
+  }
+  if (matched) {
+    el.invitationModel.value = matched.id;
+  }
+
+  recalculate();
+}
+
+/* ============================================================
+   7. FORM VALIDATION
+   ============================================================ */
+function showError(fieldEl, message) {
+  const fieldWrap = fieldEl.closest('.field');
+  if (!fieldWrap) return;
+  fieldWrap.classList.add('has-error');
+  const err = fieldWrap.querySelector('.error-text');
+  if (err) err.textContent = message;
+}
+
+function clearError(fieldEl) {
+  const fieldWrap = fieldEl.closest('.field');
+  if (!fieldWrap) return;
+  fieldWrap.classList.remove('has-error');
+  const err = fieldWrap.querySelector('.error-text');
+  if (err) err.textContent = '';
+}
+
+function isValidEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function validateForm() {
+  let valid = true;
+  const fields = [
+    el.customerName,
+    el.emailAddress,
+    el.brideName,
+    el.groomName,
+    el.invitationModel,
+    el.invitationQty,
+    el.invitationColor
+  ];
+
+  fields.forEach(clearError);
+
+  if (!el.customerName.value.trim()) {
+    showError(el.customerName, 'Please enter your name.');
+    valid = false;
+  }
+
+  if (!el.emailAddress.value.trim()) {
+    showError(el.emailAddress, 'Please enter your email.');
+    valid = false;
+  } else if (!isValidEmail(el.emailAddress.value.trim())) {
+    showError(el.emailAddress, 'Please enter a valid email address.');
+    valid = false;
+  }
+
+  if (!el.brideName.value.trim()) {
+    showError(el.brideName, "Please enter the bride's name.");
+    valid = false;
+  }
+
+  if (!el.groomName.value.trim()) {
+    showError(el.groomName, "Please enter the groom's name.");
+    valid = false;
+  }
+
+  if (!el.invitationModel.value) {
+    showError(el.invitationModel, 'Please select an invitation model.');
+    valid = false;
+  }
+
+  const qty = parseInt(el.invitationQty.value, 10);
+  if (isNaN(qty) || qty < 1) {
+    showError(el.invitationQty, 'Please enter a quantity of 1 or more.');
+    valid = false;
+  }
+
+  if (!el.invitationColor.value) {
+    showError(el.invitationColor, 'Please select an invitation color.');
+    valid = false;
+  }
+
+  return valid;
+}
+
+/* ============================================================
+   8. FORM SUBMIT -> SHOW THANK YOU PAGE
+   ============================================================ */
+function handleSubmit(e) {
+  e.preventDefault();
+  if (!validateForm()) {
+    // Scroll to first error for nicer UX
+    const firstError = document.querySelector('.has-error');
+    if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  // (Optional) hook to send order data to your server / email here.
+  // For now we just hide the order page and reveal the Thank You page.
+  el.orderPage.hidden = true;
+  el.thankyouPage.hidden = false;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================
+   9. INIT
+   ============================================================ */
+function init() {
+  populateModelDropdown();
+  loadSelectedInvitation();
+
+  // Live recalculation
+  el.invitationModel.addEventListener('change', recalculate);
+  el.invitationQty.addEventListener('input', recalculate);
+
+  // Clear field error as the user types/changes
+  [
+    el.customerName, el.emailAddress, el.brideName, el.groomName,
+    el.invitationModel, el.invitationQty, el.invitationColor
+  ].forEach(field => {
+    field.addEventListener('input',  () => clearError(field));
+    field.addEventListener('change', () => clearError(field));
+  });
+
+  // Submit
+  el.form.addEventListener('submit', handleSubmit);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+
+
+  </script>
+
+
+</body>
+</html>

@@ -1,0 +1,1670 @@
+@import url("https://fonts.googleapis.com/css2?family=Arapey&family=Zilla+Slab:wght@400;500;600;700&display=swap");
+
+/* navbar */
+.nav-contain{
+    display: flex;
+    background-color: #3B2925;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  
+    
+}
+#navbarNav{
+    display: flex;
+    flex-direction: row;
+    color: #FFF9F0;
+    justify-content: center;
+    margin-left: 68px;
+}
+.nav-list{
+    color: #FFF9F0;
+    justify-content: center;
+    font-family: "Arapey", serif;
+     font-size: 19px;
+}
+
+
+
+.jer {
+    height: 300px;
+    background-image: url("breacramb.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Light pink overlay */
+.jer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 248, 240, 0.45);
+}
+
+/* Breadcrumb center alignment */
+.jer nav {
+    position: relative;
+    z-index: 1;
+}
+
+.breadcrumb {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Home - White */
+.breadcrumb-link {
+    color: #D0A15F;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* About - Logo brown */
+.breadcrumb-link.active {
+    color: #9A7660;
+    font-weight: 600;
+    font-family: "Arapey", serif;
+     font-size: 19px;
+}
+
+/* Breadcrumb divider */
+.breadcrumb-divider::before {
+    content: "/";
+    color: #D0A15F;
+  font-family: "Arapey", serif;
+     font-size: 19px;
+}
+
+
+
+/* Dropdown Parent */
+.invitation-dropdown {
+    position: relative;
+}
+
+/* Dropdown Menu */
+.invitation-dropdown .invitation-menu {
+    display: none;
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+
+    min-width: 230px;
+    padding: 8px 0;
+    margin: 0;
+
+    list-style: none;
+    background: #FFF8F0;
+
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+    z-index: 9999;
+}
+
+/* Show Dropdown on Hover */
+.invitation-dropdown:hover .invitation-menu {
+    display: block;
+}
+
+/* Dropdown Links */
+.invitation-dropdown .invitation-menu li a {
+    display: block;
+    padding: 12px 18px;
+
+    color: #3B2925;
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap;
+
+    transition: 0.3s ease;
+}
+
+/* Hover Effect */
+.invitation-dropdown .invitation-menu li a:hover {
+    background: #D0A15F;
+    color: #3B2925;
+    padding-left: 25px;
+}
+
+/* Arrow */
+.dropdown-arrow {
+    font-size: 10px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.invitation-dropdown:hover .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.nav-btn{
+    width: 120px;
+    height: 50px;
+background-color: #D0A15F;
+border-color: #D0A15F;
+border-radius: 50px;
+margin-left: 110px;
+}
+
+/* categories */
+
+/* ===================================
+   MAYURA INVITES - CATEGORY SECTION
+=================================== */
+
+.mayura-category-section {
+    position: relative;
+    padding: 100px 7%;
+    background: #FFF8F0;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+.mayura-category-container {
+    max-width: 1250px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+
+/* Soft background decorations */
+
+.mayura-category-section::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    top: -120px;
+    left: -100px;
+    border-radius: 50%;
+    background: rgba(201, 154, 69, 0.10);
+}
+
+.mayura-category-section::after {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    right: -150px;
+    bottom: -150px;
+    border-radius: 50%;
+    background: rgba(197, 140, 155, 0.12);
+}
+
+
+/* ===================================
+   HEADING
+=================================== */
+
+.mayura-category-heading {
+    max-width: 750px;
+    text-align: center;
+    margin: 0 auto 60px;
+}
+
+.mayura-category-eyebrow {
+    display: inline-block;
+    color: #A87535;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.mayura-category-heading h2 {
+    color: #3E3430;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 0 0 18px;
+}
+
+.mayura-category-heading h2 span {
+    color: #A87535;
+    font-style: italic;
+}
+
+.mayura-category-heading p {
+    color: #806B57;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 650px;
+    margin: auto;
+}
+
+
+/* Decorative heading flourish */
+
+.mayura-heading-flourish {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.mayura-heading-flourish span {
+    width: 45px;
+    height: 1px;
+    background: #C99A45;
+}
+
+.mayura-heading-flourish i {
+    color: #C99A45;
+    font-size: 13px;
+    font-style: normal;
+    animation: mayuraFlourish 3s ease-in-out infinite;
+}
+
+@keyframes mayuraFlourish {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(45deg) scale(1.2);
+    }
+}
+
+
+/* ===================================
+   CATEGORY GRID
+=================================== */
+
+.mayura-category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+}
+
+
+/* ===================================
+   CATEGORY CARD
+=================================== */
+
+.mayura-category-card {
+    position: relative;
+    background: #FFFCF8;
+    border: 1px solid rgba(201, 154, 69, 0.35);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(118, 80, 45, 0.07);
+
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+/* JS adds this class when card appears */
+.mayura-category-card.mayura-category-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hover card */
+.mayura-category-card:hover {
+    transform: translateY(-10px);
+    border-color: #C99A45;
+    box-shadow: 0 18px 35px rgba(118, 80, 45, 0.15);
+}
+
+
+/* ===================================
+   IMAGE
+=================================== */
+
+.mayura-category-image-wrap {
+    position: relative;
+    height: 210px;
+    overflow: hidden;
+    background: #F1E1C7;
+}
+
+.mayura-category-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+
+    transition:
+        transform 0.7s ease,
+        filter 0.5s ease;
+}
+.mayura-category-image1 {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+opacity: 0.7;
+    transition:
+        transform 0.7s ease,
+        filter 0.5s ease;
+}
+
+.mayura-category-card:hover .mayura-category-image {
+    transform: scale(1.08);
+    filter: saturate(1.08);
+}
+.mayura-category-card:hover .mayura-category-image1 {
+    transform: scale(1.08);
+    filter: saturate(1.08);
+}
+
+/* Image number badge */
+
+.mayura-category-number {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #76502D;
+    background: rgba(255, 248, 240, 0.92);
+    border: 1px solid #DCC49B;
+    border-radius: 50%;
+
+    font-family: Georgia, serif;
+    font-size: 12px;
+
+    transition: all 0.4s ease;
+}
+
+.mayura-category-card:hover .mayura-category-number {
+    color: #FFF8F0;
+    background: #A87535;
+    transform: rotate(10deg);
+}
+
+
+/* Heart decoration */
+
+.mayura-category-heart {
+    position: absolute;
+    right: 15px;
+    top: 13px;
+    color: #FFF8F0;
+    font-size: 25px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    transition:
+        transform 0.4s ease,
+        color 0.4s ease;
+}
+
+.mayura-category-card:hover .mayura-category-heart {
+    color: #F8DDE3;
+    transform: scale(1.25) rotate(-12deg);
+}
+
+
+/* ===================================
+   CARD CONTENT
+=================================== */
+
+.mayura-category-content {
+    position: relative;
+    padding: 24px 22px 25px;
+}
+
+.mayura-category-label {
+    display: block;
+    color: #A87535;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.mayura-category-content h3 {
+    color: #3E3430;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 500;
+    margin: 0 0 12px;
+
+    transition: color 0.3s ease;
+}
+
+.mayura-category-card:hover .mayura-category-content h3 {
+    color: #A87535;
+}
+
+.mayura-category-content p {
+    min-height: 65px;
+    color: #806B57;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0 0 18px;
+}
+
+
+/* ===================================
+   VIEW COLLECTION LINK
+=================================== */
+
+.mayura-category-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #76502D;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+
+    border-bottom: 1px solid #C99A45;
+    padding-bottom: 5px;
+
+    transition:
+        color 0.3s ease,
+        gap 0.3s ease;
+}
+
+.mayura-category-link span {
+    color: #C99A45;
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.mayura-category-card:hover .mayura-category-link {
+    color: #A87535;
+    gap: 14px;
+}
+
+.mayura-category-card:hover .mayura-category-link span {
+    transform: translate(3px, -3px);
+}
+
+
+/* ===================================
+   BOTTOM CTA
+=================================== */
+
+.mayura-category-bottom {
+    text-align: center;
+    margin-top: 65px;
+}
+
+.mayura-category-bottom p {
+    color: #806B57;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.mayura-category-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 14px 28px;
+    border-radius: 30px;
+
+    color: #FFF8F0;
+    background: #A87535;
+    border: 1px solid #A87535;
+
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+
+    box-shadow: 0 8px 18px rgba(118, 80, 45, 0.15);
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.mayura-category-cta span {
+    font-size: 17px;
+}
+
+.mayura-category-cta:hover {
+    background: #76502D;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(118, 80, 45, 0.2);
+}
+
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media (max-width: 1050px) {
+    .mayura-category-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .mayura-category-section {
+        padding: 75px 5%;
+    }
+
+    .mayura-category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .mayura-category-image-wrap {
+        height: 180px;
+    }
+
+    .mayura-category-content {
+        padding: 20px 16px;
+    }
+
+    .mayura-category-content h3 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mayura-category-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .mayura-category-image-wrap {
+        height: 230px;
+    }
+
+    .mayura-category-content {
+        padding: 23px;
+    }
+
+    .mayura-category-content p {
+        min-height: auto;
+    }
+}
+
+
+/* Respect reduced motion settings */
+@media (prefers-reduced-motion: reduce) {
+    .mayura-category-card,
+    .mayura-category-image,
+    .mayura-category-image1,
+    .mayura-category-link,
+    .mayura-category-cta {
+        transition: none;
+    }
+
+    .mayura-heading-flourish i {
+        animation: none;
+    }
+}
+
+/* features */
+
+/* ===============================
+   MAYURA FEATURES SECTION
+================================ */
+
+.mayura-features-section {
+    position: relative;
+    overflow: hidden;
+    padding: 85px 6%;
+    background: linear-gradient(135deg, #FFF8F0, #FCEEF0, #FFF9F3);
+}
+
+.mayura-features-container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* Heading */
+
+.mayura-features-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.mayura-features-label {
+    display: inline-block;
+    padding: 9px 22px;
+    margin-bottom: 18px;
+    border-radius: 30px;
+    background: #F8E2E8;
+    color: #A66B7B;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.mayura-features-heading h2 {
+    color: #3E3430;
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 43px);
+    margin: 0 0 18px;
+}
+
+.mayura-features-heading h2 span {
+    color: #B77B8B;
+    font-style: italic;
+}
+
+.mayura-features-heading p {
+    color: #806B57;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* Card Grid */
+
+.mayura-features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+}
+
+/* Feature Card */
+
+.mayura-feature-card {
+    --card-color: #C58C9B;
+
+    position: relative;
+    min-height: 245px;
+    padding: 35px 25px 28px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(197, 140, 155, 0.25);
+    border-radius: 24px;
+
+    box-shadow: 0 10px 30px rgba(118, 80, 45, 0.06);
+    backdrop-filter: blur(12px);
+
+    /* opacity: 0; */
+    transform: translateY(45px) scale(0.94);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.9s cubic-bezier(.2, .8, .2, 1),
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+/* Different accent colors */
+
+.mayura-feature-card:nth-child(4n + 1) {
+    --card-color: #C58C9B;
+}
+
+.mayura-feature-card:nth-child(4n + 2) {
+    --card-color: #C99A45;
+}
+
+.mayura-feature-card:nth-child(4n + 3) {
+    --card-color: #A98AB5;
+}
+
+.mayura-feature-card:nth-child(4n + 4) {
+    --card-color: #B98B68;
+}
+
+/* Scroll reveal */
+
+.mayura-feature-card.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Floating icon */
+
+.mayura-feature-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 30px;
+    background: #FFF8F0;
+    border: 1px solid rgba(201, 154, 69, 0.25);
+    border-radius: 22px;
+
+    box-shadow: 0 8px 18px rgba(118, 80, 45, 0.08);
+
+    animation: mayuraIconFloat 4s ease-in-out infinite;
+}
+
+.mayura-feature-card:nth-child(even) .mayura-feature-icon {
+    animation-delay: -2s;
+}
+
+@keyframes mayuraIconFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(3deg);
+    }
+}
+
+/* Number */
+
+.mayura-feature-number {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+
+    color: var(--card-color);
+    opacity: 0.55;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* Card text */
+
+.mayura-feature-card h3 {
+    color: #4A3930;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    margin: 0 0 12px;
+}
+
+.mayura-feature-card p {
+    color: #806B57;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* Decorative line */
+
+.mayura-feature-line {
+    display: block;
+    width: 35px;
+    height: 2px;
+    margin: 22px auto 0;
+
+    background: var(--card-color);
+    border-radius: 5px;
+
+    transition: width 0.4s ease;
+}
+
+/* Hover effect: card tilts + glow */
+
+.mayura-feature-card:hover {
+    transform: translateY(-10px) rotate(1.5deg) scale(1.025);
+    border-color: var(--card-color);
+
+    box-shadow:
+        0 20px 40px rgba(118, 80, 45, 0.13),
+        0 0 25px rgba(197, 140, 155, 0.12);
+}
+
+.mayura-feature-card:hover .mayura-feature-line {
+    width: 75px;
+}
+
+/* Soft glow behind card */
+
+.mayura-feature-card::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    top: -65px;
+    right: -65px;
+
+    background: var(--card-color);
+    opacity: 0.08;
+    border-radius: 50%;
+
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    pointer-events: none;
+}
+
+.mayura-feature-card:hover::before {
+    transform: scale(2.2);
+    opacity: 0.13;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .mayura-features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .mayura-features-section {
+        padding: 60px 5%;
+    }
+
+    .mayura-features-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .mayura-feature-card {
+        min-height: auto;
+        padding: 30px 22px;
+    }
+
+    .mayura-features-heading {
+        margin-bottom: 40px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .mayura-feature-card,
+    .mayura-feature-icon,
+    .mayura-feature-line {
+        animation: none;
+        transition: none;
+    }
+}
+
+
+
+/* footer */
+
+
+/* footer */
+
+/* ==============================
+   MAYURA INVITES FOOTER
+================================ */
+
+.mayura-footer {
+    background: #17120E;
+    color: #FFF8F0;
+    padding: 31px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Logo */
+.mayura-footer .mayura-footer-logo {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 600;
+    color: #E8C98A;
+    margin-bottom: 18px;
+}
+
+.mayura-footer .mayura-footer-logo span {
+    color: #C99A52;
+}
+
+/* Paragraph */
+.mayura-footer .mayura-footer-about,
+.mayura-footer .mayura-footer-location {
+    color: #D8C8B4;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* Column headings */
+.mayura-footer .mayura-footer-title {
+    color: #E8C98A;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.mayura-footer .mayura-footer-title::after {
+    content: "";
+    display: block;
+    width: 35px;
+    height: 2px;
+    /* background: #C99A52; */
+    margin-top: 9px;
+}
+
+/* Quick links */
+.mayura-footer .mayura-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mayura-footer .mayura-footer-links li {
+    margin-bottom: 11px;
+}
+
+.mayura-footer .mayura-footer-links a {
+    color: #D8C8B4;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.mayura-footer .mayura-footer-links a:hover {
+    color: #E8C98A;
+    padding-left: 5px;
+}
+
+/* Contact details */
+.mayura-footer .mayura-footer-contact p {
+    color: #D8C8B4;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.mayura-footer .mayura-footer-label {
+    display: block;
+    color: #C99A52;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.mayura-footer .mayura-footer-contact a {
+    color: #D8C8B4;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.mayura-footer .mayura-footer-contact a:hover {
+    color: #E8C98A;
+}
+
+/* Social links */
+.mayura-footer-social {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 22px;
+}
+
+.mayura-footer-social a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #C9A227;
+    font-size: 19px;
+
+    border: 1px solid #C9A227;
+    border-radius: 50%;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.mayura-footer-social a:hover {
+    background: #C9A227;
+    color: #ffffff;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(201, 162, 39, 0.3);
+}
+/* Footer Social Icons */
+.mayura-footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mayura-footer-social i {
+    font-family: "Font Awesome 6 Brands" !important;
+    font-weight: 400 !important;
+    font-style: normal;
+    font-size: 22px;
+}
+
+/* Google map */
+.mayura-footer .mayura-footer-map {
+    width: 100%;
+     height: 300px;
+    width: 300px;
+    border: 1px solid #765333;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mayura-footer .mayura-footer-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* Bottom section */
+.mayura-footer .mayura-footer-bottom {
+    border-top: 1px solid #4B3827;
+    margin-top: 40px;
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.mayura-footer .mayura-footer-bottom p {
+    color: #B9A58E;
+    font-size: 15px;
+    margin-top: 10px;
+    margin: 0;
+}
+
+/* Keep all 4 footer items in one horizontal row */
+.mayura-footer .mayura-footer-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+}
+
+/* Each item takes 25% width */
+.mayura-footer .mayura-footer-item {
+    flex: 0 0 25%;
+    max-width: 25%;
+}
+
+
+/* QUICK LINKS */
+
+.mayura-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mayura-footer-links li {
+    margin-bottom: 13px;
+}
+
+.mayura-footer-links li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #FFF8F0;
+    text-decoration: none;
+
+    font-family: "Zilla Slab", serif;
+    font-size: 16px;
+
+    transition: all 0.3s ease;
+}
+
+/* Quick Link Icons */
+
+.mayura-footer-links li a i {
+    width: 18px;
+    color: #C9A227;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+/* Quick Links Hover */
+
+.mayura-footer-links li a:hover {
+    color: #E8C98A;
+    padding-left: 5px;
+}
+
+.mayura-footer-links li a:hover i {
+    color: #E8C98A;
+    transform: scale(1.15);
+}
+
+
+/* CONTACT DETAILS */
+
+.mayura-footer-contact {
+    color: #FFF8F0;
+    font-family: "Zilla Slab", serif;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* Contact Heading + Icons */
+
+.mayura-footer-contact span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #E8C98A;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* Contact Icons */
+
+.mayura-footer-contact span i {
+    width: 18px;
+    color: #C9A227;
+    font-size: 15px;
+}
+
+/* Contact Links */
+
+.mayura-footer-contact a {
+    color: #FFF8F0;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.mayura-footer-contact a:hover {
+    color: #E8C98A;
+    padding-left: 3px;
+}
+
+/* Quick Links Icons */
+.mayura-footer-links li a i {
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    font-style: normal;
+    color: #C9A227 !important;
+    font-size: 16px;
+    width: 20px;
+    display: inline-block;
+}
+
+/* Contact Icons */
+.mayura-footer-contact span i {
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    font-style: normal;
+    color: #C9A227 !important;
+    font-size: 16px;
+    width: 20px;
+    display: inline-block;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .mayura-footer-item {
+        margin-bottom: 30px;
+    }
+
+    .mayura-footer-links li a {
+        font-size: 15px;
+    }
+
+    .mayura-footer-contact {
+        font-size: 14px;
+    }
+
+}
+
+
+/* Responsive: 2 items per row on tablet */
+@media (max-width: 991px) {
+    .mayura-footer .mayura-footer-row {
+        flex-wrap: wrap;
+    }
+
+    .mayura-footer .mayura-footer-item {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+/* Responsive: 1 item per row on mobile */
+@media (max-width: 575px) {
+    .mayura-footer .mayura-footer-item {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+/* Responsive */
+@media (max-width: 767px) {
+    .mayura-footer {
+        padding: 40px 0 20px;
+    }
+
+    .mayura-footer .mayura-footer-bottom {
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+/* popup */
+
+
+/* ==================================
+   MAYURA EXPLORE POPUP
+================================== */
+
+.mayura-explore-overlay,
+.mayura-explore-overlay * {
+    box-sizing: border-box;
+}
+
+/* OVERLAY */
+
+.mayura-explore-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(62, 43, 31, 0.48);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    z-index: 99999;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.4s ease,
+                visibility 0.4s ease;
+}
+
+.mayura-explore-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* POPUP BOX */
+
+.mayura-explore-box {
+    position: relative;
+
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 40px;
+
+    background: #FFFDF9;
+
+    border: 1px solid #E5C58F;
+    border-radius: 22px;
+
+    box-shadow: 0 25px 70px rgba(62, 43, 31, 0.22);
+
+    transform: translateY(35px) scale(0.94);
+
+    transition: transform 0.4s ease;
+}
+
+.mayura-explore-overlay.active .mayura-explore-box {
+    transform: translateY(0) scale(1);
+}
+
+
+/* TOP GOLD LINE */
+
+.mayura-explore-box::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #C58C9B,
+        #C9A227,
+        #9A7660,
+        #C58C9B
+    );
+
+    border-radius: 22px 22px 0 0;
+}
+
+
+/* CLOSE BUTTON */
+
+.mayura-explore-close {
+    position: absolute;
+
+    top: 17px;
+    right: 18px;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #F8EBDD;
+    color: #76502D;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.mayura-explore-close:hover {
+    background: #A87535;
+    color: white;
+    transform: rotate(90deg);
+}
+
+
+/* HEADER */
+
+.mayura-explore-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.mayura-explore-tag {
+    color: #A87535;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.mayura-explore-header h2 {
+    margin: 12px 0;
+
+    color: #76502D;
+
+    font-family: Georgia, serif;
+    font-size: 35px;
+    font-weight: normal;
+    line-height: 1.3;
+}
+
+.mayura-explore-header h2 span {
+    display: block;
+
+    color: #B77B8B;
+    font-style: italic;
+}
+
+.mayura-explore-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin: 17px 0;
+
+    color: #C9A227;
+}
+
+.mayura-explore-divider span {
+    width: 40px;
+    height: 1px;
+    background: #C9A227;
+}
+
+.mayura-explore-header p {
+    margin: 0;
+
+    color: #806B57;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* FORM GROUP */
+
+.mayura-explore-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-bottom: 18px;
+}
+
+.mayura-explore-group label {
+    color: #76502D;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* INPUT */
+
+.mayura-explore-group input,
+.mayura-explore-group textarea {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid #E2CFB4;
+    border-radius: 8px;
+
+    background: #FFFCF7;
+    color: #3E2B1F;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+
+.mayura-explore-group input {
+    min-height: 46px;
+}
+
+.mayura-explore-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.mayura-explore-group input::placeholder,
+.mayura-explore-group textarea::placeholder {
+    color: #B5A18D;
+}
+
+
+/* INPUT FOCUS */
+
+.mayura-explore-group input:focus,
+.mayura-explore-group textarea:focus {
+    border-color: #B77B8B;
+
+    background: #FFFFFF;
+
+    box-shadow: 0 0 0 3px rgba(197, 140, 155, 0.14);
+}
+
+
+/* BUTTONS */
+
+.mayura-explore-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.mayura-explore-buttons button {
+    flex: 1;
+
+    min-height: 47px;
+    padding: 12px 18px;
+
+    border-radius: 30px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+/* CANCEL */
+
+.mayura-explore-cancel {
+    border: 1px solid #D8C4AC;
+
+    background: transparent;
+    color: #806B57;
+}
+
+.mayura-explore-cancel:hover {
+    background: #F8EBDD;
+    border-color: #A87535;
+}
+
+
+/* SEND */
+
+.mayura-explore-send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: 1px solid #A87535;
+
+    background: #A87535;
+    color: #FFF8F0;
+}
+
+.mayura-explore-send span {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.mayura-explore-send:hover {
+    background: #76502D;
+    border-color: #76502D;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 18px rgba(118, 80, 45, 0.2);
+}
+
+.mayura-explore-send:hover span {
+    transform: translateX(4px);
+}
+
+
+/* SUCCESS MESSAGE */
+
+.mayura-explore-success {
+    display: none;
+
+    margin-top: 18px;
+    padding: 14px;
+
+    border: 1px solid #D7BC81;
+    border-radius: 8px;
+
+    background: #FFF6E6;
+    color: #76502D;
+
+    text-align: center;
+    font-size: 13px;
+}
+
+.mayura-explore-success.show {
+    display: block;
+    animation: mayuraExploreSuccess 0.4s ease;
+}
+
+@keyframes mayuraExploreSuccess {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+
+    .mayura-explore-overlay {
+        padding: 14px;
+    }
+
+    .mayura-explore-box {
+        padding: 35px 22px 25px;
+        border-radius: 16px;
+    }
+
+    .mayura-explore-header h2 {
+        font-size: 29px;
+    }
+
+    .mayura-explore-buttons {
+        flex-direction: column;
+    }
+
+    .mayura-explore-buttons button {
+        width: 100%;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mayura-explore-overlay,
+    .mayura-explore-box,
+    .mayura-explore-overlay * {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}

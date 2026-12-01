@@ -1,0 +1,4806 @@
+@import url("https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&family=Pacifico&family=Zilla+Slab:wght@400;500;600;700&display=swap");
+
+/* navbar */
+.nav-contain{
+    display: flex;
+    background-color: #3B2925;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  
+    
+}
+#navbarNav{
+    display: flex;
+    flex-direction: row;
+    color: #FFF9F0;
+    justify-content: center;
+    margin-left: 60px;
+}
+.nav-list{
+    color: #FFF9F0;
+    justify-content: center;
+     font-family: "Arapey", serif;
+     font-size: 21px;
+}
+/* Invitations Dropdown */
+.invitation-dropdown {
+    position: relative;
+}
+
+/* Dropdown menu */
+.invitation-menu {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    min-width: 230px;
+    padding: 8px 0;
+    margin: 0;
+
+    list-style: none;
+    background: #fff8f0;
+    border-radius: 8px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+    z-index: 9999;
+}
+
+/* Show dropdown on hover */
+.invitation-dropdown:hover .invitation-menu {
+    display: block;
+}
+
+/* Dropdown links */
+.invitation-menu li a {
+    display: block;
+    padding: 12px 18px;
+
+    color: #3e3430;
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap;
+
+    transition: 0.3s ease;
+     font-family: "Arapey", serif;
+     font-size: 19px;
+}
+
+/* Hover effect */
+.invitation-menu li a:hover {
+    background: #D0A15F;
+    color: #3B2925;
+    padding-left: 25px;
+}
+.nav-btn{
+    width: 120px;
+    height: 50px;
+background-color: #D0A15F;
+border-color: #D0A15F;
+border-radius: 50px;
+margin-left: 110px;
+ font-family: "Arapey", serif;
+     font-size: 20px;
+}
+
+
+/* NAVBAR */
+.nav-contain {
+    display: flex;
+    align-items: center;
+    background-color: #3B2925;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.nav-contain .container-fluid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* MENU BUTTON */
+.navbar-toggler {
+    display: none;
+}
+
+/* NAV LINKS */
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    list-style: none;
+    margin-left: 150px;
+    padding: 0;
+}
+
+.nav-list {
+    color: #FFF9F0;
+    font-family: "Arapey", serif;
+    font-size: 21px;
+    text-decoration: none;
+}
+
+/* GALLERY DROPDOWN */
+.invitation-dropdown {
+    position: relative;
+}
+
+.invitation-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 230px;
+    padding: 8px 0;
+    margin: 0;
+    list-style: none;
+    background: #FFF9F0;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    z-index: 1001;
+}
+
+.invitation-dropdown:hover .invitation-menu,
+.invitation-dropdown:focus-within .invitation-menu {
+    display: block;
+}
+
+.invitation-menu li a {
+    display: block;
+    padding: 12px 18px;
+    color: #3B2925;
+    font-family: "Arapey", serif;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.invitation-menu li a:hover {
+    background: #D0A15F;
+}
+
+/* EXPLORE BUTTON */
+.nav-btn {
+    width: 120px;
+    height: 50px;
+    background-color: #D0A15F;
+    border: 1px solid #D0A15F;
+    border-radius: 50px;
+    margin: 20px 0 0 10px;
+    font-family: "Arapey", serif;
+    font-size: 20px;
+    color: #3B2925;
+    cursor: pointer;
+}
+
+/* MOBILE RESPONSIVE */
+@media screen and (max-width: 767px) {
+
+    .nav-contain {
+        padding: 10px 0;
+    }
+
+    /* MENU ICON */
+    .nav-contain .navbar-toggler {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+
+        width: 48px;
+        height: 42px;
+
+        margin-left: auto;
+        margin-right: 10px;
+
+        background: transparent;
+        border: 2px solid #D0A15F;
+        border-radius: 8px;
+
+        cursor: pointer;
+        z-index: 1002;
+        position: relative;
+    }
+
+    /* HAMBURGER ICON */
+    .navbar-toggler-icon {
+        display: block;
+        position: relative;
+        width: 24px;
+        height: 18px;
+
+        background: none;
+        border-top: 2px solid #FFF9F0;
+        border-bottom: 2px solid #FFF9F0;
+    }
+
+    .navbar-toggler-icon::before {
+        content: "";
+        position: absolute;
+        top: 7px;
+        left: 0;
+        width: 24px;
+        border-top: 2px solid #FFF9F0;
+    }
+
+    /* MOBILE DRAWER */
+    .mobile-drawer {
+        display: none;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        background: rgba(0,0,0,0.6);
+        z-index: 1001;
+    }
+
+    .mobile-drawer.active {
+        display: block;
+    }
+
+    /* DRAWER BODY */
+    .drawer-body {
+        position: absolute;
+        top: 0;
+        right: 0;
+
+        width: min(85%, 340px);
+        height: 100%;
+        overflow-y: auto;
+
+        display: flex;
+        flex-direction: column;
+
+        padding: 30px 20px;
+        background-color: #3B2925;
+        color: #FFF9F0;
+
+        box-sizing: border-box;
+    }
+
+    /* MOBILE MENU LIST */
+    .drawer-body .navbar-nav {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .drawer-body .nav-list {
+        display: block;
+        padding: 12px 10px;
+        color: #FFF9F0;
+        font-size: 21px;
+    }
+
+    .drawer-body .nav-list:hover {
+        color: #D0A15F;
+    }
+
+    /* MOBILE GALLERY DROPDOWN */
+    .invitation-dropdown {
+        width: 100%;
+    }
+
+    .drawer-body .invitation-menu {
+        display: none;
+        position: static;
+
+        width: 100%;
+        min-width: 100%;
+
+        margin-top: 5px;
+        padding: 5px 0;
+
+        background-color: #FFF9F0;
+        box-shadow: none;
+        border-radius: 8px;
+    }
+
+    .drawer-body .invitation-dropdown:hover .invitation-menu,
+    .drawer-body .invitation-dropdown:focus-within .invitation-menu {
+        display: block;
+    }
+
+    .drawer-body .invitation-menu li a {
+        font-size: 17px;
+    }
+
+    /* EXPLORE BUTTON */
+    .drawer-body .nav-btn {
+        margin: 20px 0 0 10px;
+    }
+}
+
+
+/* carousal */
+
+
+/* Aurora Horizontal Carousel */
+.aurora-carousel {
+  --accent: #4de7d7;
+  --track-dur: 1100ms;
+  --progress: 0;
+
+  position: relative;
+  width: 100%;
+  height: min(800px, 90vh);
+  min-height: 540px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #111;
+  color: #fff;
+  font-family: "Arapey", serif;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  
+}
+
+.aurora-carousel.is-ready {
+  opacity: 1;
+}
+
+.aurora-carousel *,
+.aurora-carousel *::before,
+.aurora-carousel *::after {
+  box-sizing: border-box;
+}
+
+.aurora-carousel .carousel__track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--track-dur) cubic-bezier(.22, .75, .25, 1);
+  will-change: transform;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.aurora-carousel.is-dragging .carousel__track {
+  cursor: grabbing;
+  transition: none;
+}
+
+.aurora-carousel .carousel__track.no-transition {
+  transition: none !important;
+}
+
+.aurora-carousel .slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #222;
+}
+
+.aurora-carousel .slide__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  animation: aurora-image-in 1.2s ease both;
+}
+
+.aurora-carousel .slide__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .72), rgba(0, 0, 0, .25) 65%, rgba(0, 0, 0, .1)),
+    linear-gradient(0deg, rgba(0, 0, 0, .38), transparent 40%);
+}
+
+.aurora-carousel .slide__content {
+  position: absolute;
+  top: 50%;
+  left: clamp(28px, 10vw, 150px);
+  width: min(650px, 75%);
+  transform: translateY(-42%);
+}
+
+.aurora-carousel .slide__eyebrow {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.aurora-carousel .slide__title {
+  margin: 0 0 24px;
+  font-size: clamp(38px, 6.2vw, 82px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -2px;
+       font-family: "Arapey", serif;
+}
+
+.aurora-carousel .slide__title .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.aurora-carousel .slide__title .c {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(110%);
+}
+
+.aurora-carousel.is-ready .slide.is-active .slide__title .c {
+  animation: aurora-letter-in .7s cubic-bezier(.2, .7, .2, 1) forwards;
+  animation-delay: calc(var(--d) * 22ms + 100ms);
+}
+
+.aurora-carousel .slide__text {
+  max-width: 480px;
+  margin: 0 0 32px;
+  color: rgba(255, 255, 255, .82);
+  font-size: 16px;
+  line-height: 1.8;
+  opacity: 0;
+  transform: translateY(20px);
+  font-family: "Zilla Slab", serif; 
+    
+}
+
+.aurora-carousel.is-ready .slide.is-active .slide__text {
+  animation: aurora-content-in .7s .35s ease forwards;
+}
+
+.aurora-carousel .slide__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.aurora-carousel.is-ready .slide.is-active .slide__link {
+  animation: aurora-content-in .7s .5s ease forwards;
+}
+
+.aurora-carousel .slide__link span {
+  color: var(--accent);
+  font-size: 20px;
+  transition: transform .3s ease;
+}
+
+.aurora-carousel .slide__link:hover span {
+  transform: translate(4px, -4px);
+}
+
+.aurora-carousel .carousel__topline {
+  position: absolute;
+  top: 30px;
+  left: 35px;
+  right: 35px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: rgba(255, 255, 255, .8);
+  font-size: 10px;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+.aurora-carousel .carousel__controls {
+  position: absolute;
+  bottom: 38px;
+  left: 35px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  z-index: 4;
+}
+
+.aurora-carousel .arrow {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  transition: background .3s, color .3s, border-color .3s;
+}
+
+.aurora-carousel .arrow:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #111;
+}
+
+.aurora-carousel .carousel__dots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.aurora-carousel .dot-btn {
+  display: grid;
+  width: 26px;
+  height: 30px;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.aurora-carousel .dot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .5);
+  transition: width .3s, background .3s, border-radius .3s;
+}
+
+.aurora-carousel .dot-btn.is-active .dot {
+  width: 25px;
+  border-radius: 5px;
+  background: var(--accent);
+}
+
+.aurora-carousel .carousel__counter {
+  position: absolute;
+  right: 38px;
+  bottom: 40px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.aurora-carousel .counter-divider {
+  color: var(--accent);
+  font-size: 19px;
+}
+
+.aurora-carousel #counterTotal {
+  color: rgba(255, 255, 255, .55);
+  font-size: 17px;
+}
+
+.aurora-carousel #counterCurrent.is-tick {
+  animation: aurora-counter-tick .3s ease;
+}
+
+.aurora-carousel .carousel__progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, .15);
+}
+
+.aurora-carousel .carousel__progress span {
+  display: block;
+  width: calc(var(--progress) * 100%);
+  height: 100%;
+  background: var(--accent);
+}
+
+.aurora-carousel .carousel__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.travel-details {
+  padding: 100px 25px;
+  text-align: center;
+  background: #f3f0e9;
+  color: #222;
+}
+
+.travel-details p {
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.travel-details h2 {
+  font-size: clamp(30px, 5vw, 55px);
+}
+
+@keyframes aurora-image-in {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
+@keyframes aurora-letter-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aurora-content-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aurora-counter-tick {
+  from { opacity: .2; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .aurora-carousel {
+    height: 214px;
+    min-height: 100px;
+  }
+.navbar-toggler-icon {
+    width: var(--bs-navbar-toggler-icon-size);
+    height: var(--bs-navbar-toggler-icon-size);
+    mask-image: var(--bs-navbar-toggler-icon);
+    background-color: gold;
+    display: inline-block;
+    mask-position: 50%;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+}
+.aurora-carousel .slide__title {
+        font-size: clamp(36px, 10vw, 55px);
+        letter-spacing: -1px;
+        display: none;
+    }
+  .aurora-carousel .carousel__topline {
+    top: 20px;
+    left: 18px;
+    right: 18px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .aurora-carousel .slide__content {
+    left: 25px;
+    width: calc(100% - 50px);
+  }
+
+  .aurora-carousel .slide__title {
+    font-size: clamp(36px, 10vw, 55px);
+    letter-spacing: -1px;
+  }
+
+  .aurora-carousel .slide__text {
+    font-size: 14px;
+  }
+
+  .aurora-carousel .carousel__controls {
+    bottom: 28px;
+    left: 18px;
+    gap: 10px;
+  }
+
+  .aurora-carousel .arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .aurora-carousel .carousel__counter {
+    right: 18px;
+    bottom: 31px;
+    gap: 6px;
+    font-size: 22px;
+  }
+
+  .aurora-carousel #counterTotal {
+    font-size: 14px;
+  }
+
+  .aurora-carousel .carousel__dots {
+    gap: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-carousel,
+  .aurora-carousel *,
+  .aurora-carousel *::before,
+  .aurora-carousel *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+    .navbar-toggler {
+        transition: var(--bs-navbar-toggler-transition);
+        color: white;
+    }
+
+}
+
+/* about */
+
+/* =========================================
+   MAYURA INVITES - LOGO THEME
+   3D CAROUSEL + ABOUT SECTION
+========================================= */
+
+/* MAIN CONTAINER */
+
+.mayura-main-container {
+    --mayura-black: #17120E;
+    --mayura-gold: #C99A52;
+    --mayura-light-gold: #E8C98A;
+    --mayura-brown: #765333;
+    --mayura-cream: #FFF8F0;
+    --mayura-text: #35271D;
+
+    width: 100%;
+    min-height: 550px;
+    padding: 40px 5%;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(201, 154, 82, 0.12),
+            transparent 35%
+        ),
+        var(--mayura-cream);
+}
+
+/* TWO SECTIONS */
+
+.mayura-main-container .mayura-section {
+    width: 50%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   SECTION 1 - 3D CAROUSEL
+========================================= */
+
+.mayura-main-container .mayura-carousel-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mayura-main-container #invitation-3d {
+    width: 100%;
+    min-height: 450px;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    perspective: 1000px;
+    background: transparent;
+    touch-action: pan-y;
+}
+
+.mayura-main-container #invitation-3d #drag-container,
+.mayura-main-container #invitation-3d #spin-container {
+    position: relative;
+    display: flex;
+    transform-style: preserve-3d;
+}
+
+.mayura-main-container #invitation-3d #drag-container {
+    width: 100%;
+    height: 400px;
+
+    justify-content: center;
+    align-items: center;
+
+    cursor: grab;
+}
+
+.mayura-main-container #invitation-3d #drag-container:active {
+    cursor: grabbing;
+}
+
+.mayura-main-container #invitation-3d #spin-container {
+    width: 140px;
+    height: 190px;
+}
+
+/* CAROUSEL IMAGES */
+
+.mayura-main-container #invitation-3d #spin-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 140px;
+    height: 190px;
+
+    object-fit: cover;
+    border-radius: 12px;
+
+    border: 2px solid var(--mayura-gold);
+
+    background: var(--mayura-black);
+
+    box-shadow:
+        0 8px 25px rgba(23, 18, 14, 0.3),
+        0 0 12px rgba(201, 154, 82, 0.15);
+
+    -webkit-box-reflect: below 8px
+        linear-gradient(
+            transparent,
+            transparent,
+            rgba(23, 18, 14, 0.18)
+        );
+
+    transition:
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.mayura-main-container #invitation-3d #spin-container img:hover {
+    border-color: var(--mayura-light-gold);
+
+    box-shadow:
+        0 12px 32px rgba(23, 18, 14, 0.4),
+        0 0 18px rgba(201, 154, 82, 0.3);
+}
+
+/* CAROUSEL TITLE */
+
+.mayura-main-container #invitation-3d #spin-container p {
+    position: absolute;
+    top: 110%;
+    left: 50%;
+
+    width: 300px;
+
+    text-align: center;
+
+    transform: translate(-50%, -50%) rotateX(90deg);
+
+    color: var(--mayura-brown);
+
+    font-size: 25px;
+    font-family: "Zilla Slab", serif;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    text-shadow: 0 2px 8px rgba(201, 154, 82, 0.2);
+}
+
+/* CAROUSEL SPIN ANIMATION */
+
+@keyframes invitationSpin {
+    from {
+        transform: rotateY(0deg);
+    }
+
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+/* GROUND SHADOW */
+
+.mayura-main-container #invitation-3d #ground {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) rotateX(90deg);
+
+    background: radial-gradient(
+        circle,
+        rgba(201, 154, 82, 0.22),
+        rgba(118, 83, 51, 0.08) 45%,
+        transparent 70%
+    );
+}
+
+/* =========================================
+   SECTION 2 - ABOUT
+========================================= */
+
+.mayura-main-container .mayura-about-section {
+    position: relative;
+    padding: 30px 35px;
+
+    border: 1px solid rgba(201, 154, 82, 0.3);
+    border-radius: 18px;
+
+    background: rgba(255, 253, 248, 0.7);
+
+    box-shadow:
+        0 12px 35px rgba(23, 18, 14, 0.06),
+        inset 0 0 25px rgba(201, 154, 82, 0.04);
+
+    animation: mayuraAboutReveal 1s ease both;
+         font-family: "Arapey", serif;
+}
+
+/* SMALL GOLD DECORATIVE LINE */
+
+.mayura-main-container .about-line {
+    width: 75px;
+    height: 3px;
+
+    margin: 20px 0;
+
+    border-radius: 5px;
+
+    background: linear-gradient(
+        90deg,
+        var(--mayura-brown),
+        var(--mayura-gold),
+        var(--mayura-light-gold)
+    );
+
+    box-shadow: 0 2px 8px rgba(201, 154, 82, 0.2);
+}
+
+/* ABOUT HEADING */
+
+.mayura-main-container .mayura-about-section h2 {
+    color: var(--mayura-black);
+
+    font-family: "Zilla Slab", serif;
+    font-size: 36px;
+    line-height: 1.4;
+
+    margin: 15px 0;
+
+    position: relative;
+}
+
+/* ABOUT QUOTE */
+
+.mayura-main-container .mayura-about-section h4 {
+    color: var(--mayura-brown);
+
+    font-family: "Zilla Slab", serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.7;
+
+    margin: 12px 0;
+}
+
+/* ABOUT PARAGRAPHS */
+
+.mayura-main-container .mayura-about-section p {
+    color: #75645B;
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* ABOUT BUTTON */
+
+.mayura-main-container .about-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 15px;
+    padding: 13px 25px;
+
+    border: 1px solid var(--mayura-gold);
+    border-radius: 30px;
+
+    background: var(--mayura-black);
+    color: var(--mayura-light-gold);
+
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+
+    text-decoration: none;
+
+    box-shadow: 0 6px 18px rgba(23, 18, 14, 0.12);
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+             font-family: "Arapey", serif;
+}
+
+.mayura-main-container .about-btn:hover {
+    background: var(--mayura-gold);
+    color: var(--mayura-black);
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 22px rgba(201, 154, 82, 0.25);
+}
+
+/* ABOUT SECTION REVEAL */
+
+@keyframes mayuraAboutReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .mayura-main-container {
+        flex-direction: column;
+        padding: 25px 4%;
+        gap: 10px;
+    }
+
+    .mayura-main-container .mayura-section {
+        width: 100%;
+    }
+
+    .mayura-main-container .mayura-about-section {
+        padding: 25px 20px;
+        text-align: center;
+    }
+
+    .mayura-main-container .mayura-about-section h2 {
+        font-size: 29px;
+    }
+
+    .mayura-main-container .about-line {
+        margin: 20px auto;
+    }
+
+    .mayura-main-container .mayura-about-section p {
+        text-align: center;
+    }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .mayura-main-container #invitation-3d {
+        min-height: 350px;
+    }
+
+    .mayura-main-container #invitation-3d #drag-container {
+        height: 300px;
+    }
+
+    .mayura-main-container #invitation-3d #spin-container {
+        width: 80px;
+        height: 120px;
+    }
+
+    .mayura-main-container #invitation-3d #spin-container img {
+        width: 80px;
+        height: 120px;
+    }
+
+    .mayura-main-container #invitation-3d #spin-container p {
+        font-size: 21px;
+    }
+
+    .mayura-main-container .mayura-about-section {
+        padding: 22px 15px;
+    }
+
+    .mayura-main-container .mayura-about-section h2 {
+        font-size: 27px;
+    }
+
+    .mayura-main-container .mayura-about-section h4 {
+        font-size: 15px;
+    }
+
+    .mayura-main-container .mayura-about-section p {
+        font-size: 13px;
+    }
+
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .mayura-main-container *,
+    .mayura-main-container *::before,
+    .mayura-main-container *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* invitation */
+
+/* ==============================
+   MAYURA INVITATION COLLECTIONS
+   LOGO COLOR THEME
+============================== */
+
+.mayura-invitations {
+    --mi-black: #17120E;
+    --mi-gold: #C99A52;
+    --mi-light-gold: #E8C98A;
+    --mi-brown: #765333;
+    --mi-cream: #FFF8F0;
+    --mi-text: #35271D;
+    --mi-muted: #81736B;
+
+    width: 100%;
+    padding: 75px 6%;
+    box-sizing: border-box;
+    background: var(--mi-cream);
+    overflow: hidden;
+  
+}
+
+/* HEADING */
+
+.mayura-invitations .mi-heading {
+    text-align: center;
+    margin-bottom: 50px;
+         font-family: "Arapey", serif;
+}
+
+.mayura-invitations .mi-subtitle {
+    color: var(--mi-gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.mayura-invitations .mi-heading h2 {
+    font-family: "Zilla Slab", serif;
+    font-size: 40px;
+    color: var(--mi-black);
+    margin: 15px 0;
+}
+
+.mayura-invitations .mi-heading p {
+    color: var(--mi-brown);
+    font-size: 15px;
+    letter-spacing: 0.5px;
+     font-family: "Zilla Slab", serif;
+}
+
+.mayura-invitations .mi-heading-line {
+    width: 65px;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        var(--mi-brown),
+        var(--mi-gold),
+        var(--mi-light-gold)
+    );
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+/* CARD GRID */
+
+.mayura-invitations .mi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* CARD */
+
+.mayura-invitations .mi-card {
+    position: relative;
+    background: #FFFEFA;
+    border-radius: 18px;
+    overflow: hidden;
+
+    border: 1px solid rgba(201, 154, 82, 0.25);
+
+    box-shadow: 0 8px 25px rgba(23, 18, 14, 0.07);
+
+    transition:
+        transform 0.45s ease,
+        box-shadow 0.45s ease,
+        border-color 0.45s ease;
+}
+
+/* IMAGE */
+
+.mayura-invitations .mi-image {
+    height: 240px;
+    position: relative;
+    overflow: hidden;
+}
+
+.mayura-invitations .mi-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    transition:
+        transform 0.8s cubic-bezier(.2, .8, .2, 1),
+        filter 0.5s ease;
+}
+
+.mayura-invitations .mi-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(23, 18, 14, 0.32),
+        transparent 60%
+    );
+
+    pointer-events: none;
+}
+
+/* NUMBER */
+
+.mayura-invitations .mi-number {
+    position: absolute;
+    z-index: 2;
+    top: 15px;
+    right: 15px;
+
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: var(--mi-black);
+    border: 1px solid var(--mi-gold);
+
+    color: var(--mi-light-gold);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* CONTENT */
+
+.mayura-invitations .mi-content {
+    padding: 25px 23px 28px;
+}
+
+.mayura-invitations .mi-category {
+    color: var(--mi-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.mayura-invitations .mi-content h3 {
+    color: var(--mi-black);
+    font-family: "Zilla Slab", serif;
+    font-size: 23px;
+    margin: 12px 0;
+
+    transition: color 0.3s ease;
+}
+
+.mayura-invitations .mi-content p {
+    color: var(--mi-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* LINK */
+
+.mayura-invitations .mi-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--mi-brown);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+
+    border-bottom: 1px solid var(--mi-gold);
+    padding-bottom: 6px;
+
+    transition: all 0.3s ease;
+}
+
+.mayura-invitations .mi-link span {
+    color: #C99A45;
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+/* COMMON HOVER */
+
+.mayura-invitations .mi-card:hover {
+    box-shadow: 0 20px 40px rgba(23, 18, 14, 0.15);
+    border-color: var(--mi-gold);
+}
+
+.mayura-invitations .mi-card:hover .mi-image img {
+    transform: scale(1.1);
+}
+
+.mayura-invitations .mi-card:hover .mi-content h3 {
+    color: var(--mi-brown);
+}
+
+.mayura-invitations .mi-card:hover .mi-link {
+    color: var(--mi-black);
+}
+
+.mayura-invitations .mi-card:hover .mi-link span {
+    transform: translate(5px, -3px);
+}
+
+/* DIFFERENT CARD ANIMATIONS */
+
+.mayura-invitations .mi-wedding:hover {
+    transform: translateY(-12px) rotate(-1deg);
+}
+
+.mayura-invitations .mi-birthday:hover {
+    transform: translateY(-12px) scale(1.025);
+}
+
+.mayura-invitations .mi-engagement:hover {
+    transform: translateY(-12px) rotate(1deg);
+}
+
+.mayura-invitations .mi-baby:hover {
+    transform: translateY(-12px) scale(1.02);
+}
+
+.mayura-invitations .mi-housewarming:hover {
+    transform: translateY(-12px) rotate(-0.7deg);
+}
+
+.mayura-invitations .mi-anniversary:hover {
+    transform: translateY(-12px) scale(1.025);
+}
+
+.mayura-invitations .mi-baptism:hover {
+    transform: translateY(-12px) rotate(0.7deg);
+}
+
+/* IMAGE SHINE EFFECT */
+
+.mayura-invitations .mi-image::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: -120%;
+
+    width: 55%;
+    height: 100%;
+
+    background: linear-gradient(
+        100deg,
+        transparent,
+        rgba(255, 248, 240, 0.4),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    transition: left 0.8s ease;
+    pointer-events: none;
+}
+
+.mayura-invitations .mi-card:hover .mi-image::before {
+    left: 150%;
+}
+
+/* SCROLL REVEAL */
+
+.mayura-invitations .mi-card.mi-hidden {
+    opacity: 0;
+    transform: translateY(45px);
+}
+
+.mayura-invitations .mi-card.mi-show {
+    opacity: 1;
+    transform: translateY(0);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease,
+        box-shadow 0.45s ease;
+}
+
+/* TABLET */
+
+@media (max-width: 992px) {
+    .mayura-invitations .mi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .mayura-invitations .mi-heading h2 {
+        font-size: 34px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+    .mayura-invitations {
+        padding: 50px 18px;
+    }
+
+    .mayura-invitations .mi-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .mayura-invitations .mi-heading h2 {
+        font-size: 29px;
+    }
+
+    .mayura-invitations .mi-heading p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .mayura-invitations .mi-image {
+        height: 230px;
+    }
+
+    .mayura-invitations .mi-content h3 {
+        font-size: 21px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .mayura-invitations .mi-card,
+    .mayura-invitations .mi-card *,
+    .mayura-invitations .mi-image::before {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* gallery */
+
+
+
+/* ==============================
+   MAYURA INVITATION CAROUSEL
+================================ */
+
+.mayura-invitation-section,
+.mayura-invitation-section * {
+    box-sizing: border-box;
+}
+
+.mayura-invitation-section {
+    width: 100%;
+    padding: 50px 20px 60px;
+    background: #FFF8F0;
+    overflow: hidden;
+}
+
+
+/* ==============================
+   SECTION HEADING
+================================ */
+
+.invitation-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.invitation-subtitle {
+    display: block;
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #9A7660;
+    margin-bottom: 10px;
+}
+
+.invitation-heading h2 {
+    font-family: "Zilla Slab", serif;
+    font-size: clamp(24px, 3vw, 36px);
+    color: #3E3430;
+    font-weight: 500;
+    margin: 0 0 10px;
+}
+
+.invitation-heading p {
+    font-family: "Arapey", serif;
+    font-size: 18px;
+    color: #8B7466;
+    margin: 0;
+}
+
+
+/* ==============================
+   CAROUSEL
+================================ */
+
+.invitation-carousel {
+    position: relative;
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 15px 0 45px;
+}
+
+.invitation-stage {
+    position: relative;
+    width: 100%;
+    height: 450px;
+}
+
+
+/* ==============================
+   INVITATION SLIDES
+================================ */
+
+.invitation-slide {
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    width: 23%;
+    height: 100%;
+
+    transform: translateX(-50%);
+
+    transition:
+        left 700ms cubic-bezier(.22, .61, .36, 1),
+        width 700ms cubic-bezier(.22, .61, .36, 1),
+        height 700ms cubic-bezier(.22, .61, .36, 1),
+        top 700ms cubic-bezier(.22, .61, .36, 1),
+        opacity 500ms ease;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* ==============================
+   INVITATION CARD
+================================ */
+
+.invitation-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    border-radius: 150px 150px 12px 12px;
+
+    background: #FCEEF0;
+
+    border: 4px solid #FFFFFF;
+
+    box-shadow:
+        0 10px 30px rgba(62, 52, 48, 0.15);
+}
+
+.invitation-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 800ms ease;
+}
+
+.invitation-card:hover img {
+    transform: scale(1.05);
+}
+
+
+/* ==============================
+   CARD OVERLAY
+================================ */
+
+.invitation-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    padding: 20px 12px 22px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        to bottom,
+        transparent 45%,
+        rgba(45, 28, 25, 0.2) 65%,
+        rgba(45, 28, 25, 0.8) 100%
+    );
+}
+
+.invitation-category {
+    font-family: "Poppins", sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    color: #FCE8D9;
+
+    margin-bottom: 6px;
+}
+
+.invitation-overlay h3 {
+    font-family: "Zilla Slab", serif;
+    font-size: clamp(15px, 1.5vw, 21px);
+    font-weight: 500;
+
+    color: #FFFFFF;
+
+    margin: 0 0 14px;
+}
+
+
+/* ==============================
+   CIRCULAR ENVELOPE BUTTON
+================================ */
+
+.envelope-button {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid #FFFFFF;
+    border-radius: 50%;
+
+    background: #F8E4E4;
+    color: #A64F5D;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px #0003;
+
+    transition:
+        transform 300ms ease,
+        background 300ms ease;
+}
+
+.envelope-button:hover {
+    background: #E8C98A;
+    transform: scale(1.12) rotate(-8deg);
+}
+
+
+/* ==============================
+   CENTER CARD
+================================ */
+
+.invitation-slide.pos-0 {
+    left: 50%;
+
+    width: 23%;
+    height: 100%;
+
+    top: 0;
+
+    z-index: 10;
+
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+/* ==============================
+   FIRST LEVEL SIDE CARDS
+================================ */
+
+.invitation-slide.pos-neg-1,
+.invitation-slide.pos-1 {
+    width: 19%;
+    height: 80%;
+
+    top: 10%;
+
+    z-index: 8;
+
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.invitation-slide.pos-neg-1 {
+    left: 29%;
+}
+
+.invitation-slide.pos-1 {
+    left: 71%;
+}
+
+
+/* ==============================
+   SECOND LEVEL SIDE CARDS
+================================ */
+
+.invitation-slide.pos-neg-2,
+.invitation-slide.pos-2 {
+    width: 16%;
+    height: 65%;
+
+    top: 17.5%;
+
+    z-index: 6;
+
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.invitation-slide.pos-neg-2 {
+    left: 15%;
+}
+
+.invitation-slide.pos-2 {
+    left: 85%;
+}
+
+
+/* ==============================
+   THIRD LEVEL SIDE CARDS
+   Smaller Last Cards
+================================ */
+
+.invitation-slide.pos-neg-3,
+.invitation-slide.pos-3 {
+    width: 11%;
+    height: 42%;
+
+    top: 29%;
+
+    z-index: 4;
+
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.invitation-slide.pos-neg-3 {
+    left: 3%;
+}
+
+.invitation-slide.pos-3 {
+    left: 97%;
+}
+
+
+/* ==============================
+   HIDDEN SLIDES
+================================ */
+
+.invitation-slide.hidden {
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+/* ==============================
+   NAVIGATION BUTTONS
+================================ */
+
+.inv-nav {
+    position: absolute;
+    top: 45%;
+
+    z-index: 20;
+
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid #C58C9B;
+    border-radius: 50%;
+
+    background: #FFF8F0;
+    color: #9A7660;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition: all 300ms ease;
+}
+
+.inv-nav:hover {
+    background: #C58C9B;
+    color: #FFFFFF;
+
+    transform: scale(1.08);
+}
+
+.inv-prev {
+    left: 8px;
+}
+
+.inv-next {
+    right: 8px;
+}
+
+
+/* ==============================
+   SLIDE COUNTER
+================================ */
+
+.invitation-counter {
+    position: absolute;
+    bottom: 10px;
+
+    left: 0;
+    right: 0;
+
+    text-align: center;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    color: #9A7660;
+}
+
+
+/* ==============================
+   ENVELOPE MODAL
+================================ */
+
+.invitation-modal {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.invitation-modal.active {
+    display: flex;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(42, 29, 25, 0.65);
+
+    backdrop-filter: blur(5px);
+}
+
+
+/* ==============================
+   ENVELOPE CONTAINER
+================================ */
+
+.envelope-container {
+    position: relative;
+    z-index: 2;
+
+    width: min(400px, 95vw);
+    min-height: 300px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+
+/* ==============================
+   MODAL CLOSE BUTTON
+================================ */
+
+.modal-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 32px;
+    height: 32px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #FFF8F0;
+    color: #9A7660;
+
+    font-size: 23px;
+
+    cursor: pointer;
+
+    z-index: 20;
+}
+
+
+/* ==============================
+   ENVELOPE DESIGN
+================================ */
+
+.envelope {
+    position: relative;
+
+    width: 100%;
+    max-width: 320px;
+
+    height: 210px;
+
+    perspective: 1000px;
+
+    transition: opacity 500ms ease;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+
+    background: #C4A484;
+
+    border-radius: 5px;
+
+    box-shadow: 0 12px 30px #0003;
+}
+
+
+/* Envelope Letter */
+
+.envelope-letter {
+    position: absolute;
+
+    left: 8%;
+    right: 8%;
+
+    bottom: 5%;
+
+    height: 85%;
+
+    background: #FFF8F0;
+
+    border: 1px solid #E8C98A;
+
+    border-radius: 3px;
+
+    transition: transform 800ms ease;
+
+    z-index: 2;
+}
+
+
+/* Envelope Flap */
+
+.envelope-flap {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 110px solid #D6B899;
+
+    transform-origin: top center;
+
+    transition:
+        transform 800ms ease,
+        z-index 100ms ease;
+
+    z-index: 5;
+}
+
+
+/* Envelope Front */
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+
+    background: #C4A484;
+
+    clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    padding-bottom: 22px;
+
+    z-index: 6;
+}
+
+.envelope-text {
+    font-family: "Arapey", serif;
+    font-size: 20px;
+
+    color: #FFF8F0;
+
+    margin: 0 0 10px;
+}
+
+
+/* ==============================
+   HEART BUTTON
+================================ */
+
+.heart-button {
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    border: 2px solid #FFF8F0;
+    border-radius: 50%;
+
+    background: #FFF8F0;
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 12px #0002;
+
+    transition:
+        transform 300ms ease,
+        box-shadow 300ms ease;
+}
+
+.heart-button:hover {
+    transform: scale(1.15);
+
+    box-shadow: 0 5px 18px #0004;
+}
+
+
+/* ==============================
+   ENVELOPE OPEN ANIMATION
+================================ */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .envelope-letter {
+    transform: translateY(-100px);
+}
+
+
+/* ==============================
+   REVEALED INVITATION
+================================ */
+
+.revealed-invitation {
+    display: none;
+
+    width: 100%;
+    max-width: 320px;
+
+    text-align: center;
+
+    background: #FFF8F0;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 15px 35px #0004;
+
+    animation: invitationReveal 800ms ease forwards;
+}
+
+.revealed-invitation.active {
+    display: block;
+}
+
+
+/* Revealed Image */
+
+.revealed-invitation img {
+    display: block;
+
+    width: 100%;
+    height: 340px;
+
+    object-fit: cover;
+}
+
+
+/* Revealed Text */
+
+.revealed-text {
+    padding: 22px 18px 24px;
+}
+
+.reveal-label {
+    font-family: "Poppins", sans-serif;
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    color: #B77B8B;
+}
+
+.revealed-text h2 {
+    font-family: "Zilla Slab", serif;
+    font-size: 24px;
+
+    font-weight: 500;
+
+    color: #3E3430;
+
+    margin: 10px 0;
+}
+
+.revealed-text p {
+    font-family: "Arapey", serif;
+    font-size: 17px;
+
+    line-height: 1.5;
+
+    color: #8B7466;
+
+    margin: 0 0 18px;
+}
+
+
+/* Close Invitation Button */
+
+.reveal-close {
+    padding: 9px 22px;
+
+    border: 1px solid #C58C9B;
+    border-radius: 30px;
+
+    background: #FCEEF0;
+    color: #9A7660;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: all 300ms ease;
+}
+
+.reveal-close:hover {
+    background: #C58C9B;
+    color: #FFFFFF;
+}
+
+
+/* ==============================
+   REVEAL ANIMATION
+================================ */
+
+@keyframes invitationReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* ==============================
+   TABLET RESPONSIVE
+================================ */
+
+@media (max-width: 768px) {
+
+    .mayura-invitation-section {
+        padding: 40px 12px 45px;
+    }
+
+    .invitation-heading {
+        margin-bottom: 25px;
+    }
+
+    .invitation-heading p {
+        font-size: 16px;
+    }
+
+    .invitation-stage {
+        height: 350px;
+    }
+
+
+    /* Center Card */
+
+    .invitation-slide.pos-0 {
+        width: 40%;
+    }
+
+
+    /* First Side Cards */
+
+    .invitation-slide.pos-neg-1,
+    .invitation-slide.pos-1 {
+        width: 32%;
+        height: 80%;
+        top: 10%;
+    }
+
+    .invitation-slide.pos-neg-1 {
+        left: 26%;
+    }
+
+    .invitation-slide.pos-1 {
+        left: 74%;
+    }
+
+
+    /* Second Side Cards */
+
+    .invitation-slide.pos-neg-2,
+    .invitation-slide.pos-2 {
+        width: 26%;
+        height: 65%;
+        top: 17.5%;
+    }
+
+    .invitation-slide.pos-neg-2 {
+        left: 9%;
+    }
+
+    .invitation-slide.pos-2 {
+        left: 91%;
+    }
+
+
+    /* Third Level Cards */
+
+    .invitation-slide.pos-neg-3,
+    .invitation-slide.pos-3 {
+        width: 10%;
+        height: 40%;
+        top: 30%;
+    }
+
+
+    /* Card Styling */
+
+    .invitation-card {
+        border-radius: 100px 100px 10px 10px;
+        border-width: 3px;
+    }
+
+    .invitation-overlay {
+        padding: 12px 7px 16px;
+    }
+
+    .invitation-category {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .invitation-overlay h3 {
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+
+    .envelope-button {
+        width: 34px;
+        height: 34px;
+        font-size: 21px;
+    }
+
+
+    /* Navigation */
+
+    .inv-nav {
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+    }
+
+    .inv-prev {
+        left: 2px;
+    }
+
+    .inv-next {
+        right: 2px;
+    }
+
+
+    /* Reveal */
+
+    .revealed-invitation img {
+        height: 280px;
+    }
+
+    .revealed-text h2 {
+        font-size: 22px;
+    }
+
+}
+
+
+/* ==============================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 480px) {
+
+    .invitation-stage {
+        height: 310px;
+    }
+
+
+    /* Center Card */
+
+    .invitation-slide.pos-0 {
+        width: 45%;
+    }
+
+
+    /* First Side Cards */
+
+    .invitation-slide.pos-neg-1,
+    .invitation-slide.pos-1 {
+        width: 36%;
+        height: 80%;
+    }
+
+    .invitation-slide.pos-neg-1 {
+        left: 24%;
+    }
+
+    .invitation-slide.pos-1 {
+        left: 76%;
+    }
+
+
+    /* Second Side Cards */
+
+    .invitation-slide.pos-neg-2,
+    .invitation-slide.pos-2 {
+        width: 28%;
+        height: 65%;
+    }
+
+    .invitation-slide.pos-neg-2 {
+        left: 7%;
+    }
+
+    .invitation-slide.pos-2 {
+        left: 93%;
+    }
+
+
+    /* Third Level Cards */
+
+    .invitation-slide.pos-neg-3,
+    .invitation-slide.pos-3 {
+        width: 9%;
+        height: 35%;
+        top: 32.5%;
+    }
+
+
+    /* Card Text */
+
+    .invitation-overlay h3 {
+        font-size: 13px;
+    }
+
+    .invitation-category {
+        font-size: 7px;
+    }
+
+
+    /* Envelope */
+
+    .envelope-container {
+        padding: 12px;
+    }
+
+    .envelope {
+        height: 190px;
+    }
+
+    .envelope-flap {
+        border-left-width: 145px;
+        border-right-width: 145px;
+        border-top-width: 100px;
+    }
+
+
+    /* Reveal */
+
+    .revealed-invitation img {
+        height: 250px;
+    }
+
+    .revealed-text {
+        padding: 18px 14px 20px;
+    }
+
+    .revealed-text h2 {
+        font-size: 20px;
+    }
+
+    .revealed-text p {
+        font-size: 16px;
+    }
+
+}
+
+
+/* ==============================
+   REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .invitation-slide,
+    .invitation-card img,
+    .envelope,
+    .envelope-flap,
+    .envelope-letter {
+        transition: none;
+    }
+
+    .revealed-invitation {
+        animation: none;
+    }
+
+}
+
+
+/* create invitation */
+
+
+/* MAIN SECTION */
+
+.mayura-create-section,
+.mayura-create-section * {
+    box-sizing: border-box;
+  
+}
+
+.mayura-create-section {
+    width: 100%;
+    padding: 75px 6%;
+    background: linear-gradient(
+        135deg,
+        #FFF8F0,
+        #FCEEF0,
+        #FFF8F0
+    );
+    color: #3E3430;
+    font-family: "Arapey", serif;
+    overflow: hidden;
+}
+
+/* HEADING */
+
+.mayura-create-section .create-heading {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 55px;
+    animation: headingReveal 1s ease both;
+}
+
+.mayura-create-section .heading-small {
+    display: inline-block;
+    color: #9A7660;
+    font-size: 13px;
+    letter-spacing: 5px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.mayura-create-section .create-heading h1 {
+    font-family: "Zilla Slab", serif;
+    font-size: clamp(40px, 6vw, 68px);
+    font-weight: 500;
+    color: #3E3430;
+    margin: 0;
+}
+
+.mayura-create-section .create-heading h1 span {
+    color: #C58C9B;
+    font-style: italic;
+}
+
+.mayura-create-section .create-heading p {
+    max-width: 650px;
+    margin: 18px auto;
+    color: #806B60;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.mayura-create-section .heading-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #C9A227;
+    margin-top: 20px;
+}
+
+.mayura-create-section .heading-decoration span {
+    width: 55px;
+    height: 1px;
+    background: #C9A227;
+}
+
+/* CARD GRID */
+
+.mayura-create-section .invitation-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    max-width: 1350px;
+    margin: auto;
+}
+
+/* CARD DESIGN */
+
+.mayura-create-section .invite-card {
+    position: relative;
+    text-align: center;
+    padding: 22px 16px 25px;
+    border-radius: 22px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid rgba(201, 162, 39, 0.15);
+    box-shadow: 0 8px 25px rgba(91, 63, 54, 0.07);
+    transition:
+        transform 0.5s ease,
+        box-shadow 0.5s ease,
+        border-color 0.4s ease;
+    opacity: 0;
+    animation: cardAppear 0.8s ease forwards;
+}
+
+/* DIFFERENT CARD ANIMATIONS */
+
+.mayura-create-section .invite-card:nth-child(1) {
+    background: #F8E4E4;
+    animation: cardAppear 0.8s ease 0.1s forwards;
+}
+
+.mayura-create-section .invite-card:nth-child(2) {
+    background: #FCE8D9;
+    animation: cardFloat 0.9s ease 0.2s forwards;
+}
+
+.mayura-create-section .invite-card:nth-child(3) {
+    background: #F2E7F4;
+    animation: cardAppear 0.8s ease 0.3s forwards;
+}
+
+.mayura-create-section .invite-card:nth-child(4) {
+    background: #E8F0E6;
+    animation: cardFloat 0.9s ease 0.4s forwards;
+}
+
+.mayura-create-section .invite-card:nth-child(5) {
+    background: #F5EBD9;
+    animation: cardAppear 0.8s ease 0.5s forwards;
+}
+
+.mayura-create-section .invite-card:nth-child(6) {
+    background: #F8E5EC;
+    animation: cardFloat 0.9s ease 0.6s forwards;
+}
+
+.mayura-create-section .invite-card:nth-child(7) {
+    background: #E7EFF5;
+    animation: cardAppear 0.8s ease 0.7s forwards;
+}
+
+/* HOVER EFFECT */
+
+.mayura-create-section .invite-card:hover {
+    transform: translateY(-13px) scale(1.025);
+    box-shadow: 0 20px 40px rgba(91, 63, 54, 0.16);
+    border-color: #C9A227;
+}
+
+/* IMAGE AREA */
+
+.mayura-create-section .invite-image {
+    height: 225px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.45);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+/* MINI INVITATION */
+
+.mayura-create-section .mini-invite {
+    width: 155px;
+    height: 200px;
+    padding: 20px 10px;
+    border: 5px double rgba(154, 118, 96, 0.45);
+    background: #FFF8F0;
+    box-shadow: 0 8px 20px rgba(62, 52, 48, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: transform 0.6s ease;
+}
+
+.mayura-create-section .invite-card:hover .mini-invite {
+    transform: rotate(-3deg) scale(1.08);
+}
+
+.mayura-create-section .mini-invite small {
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #9A7660;
+}
+
+.mayura-create-section .mini-invite h2 {
+    font-family: "Zilla Slab", serif;
+    font-size: 23px;
+    color: #9A7660;
+    margin: 13px 0;
+    font-weight: 500;
+}
+
+.mayura-create-section .mini-invite p {
+    font-size: 9px;
+    color: #806B60;
+    text-align: center;
+    margin: 10px 0;
+}
+
+.mayura-create-section .mini-line {
+    width: 50px;
+    height: 1px;
+    background: #C9A227;
+}
+
+.mayura-create-section .mini-icon {
+    font-size: 24px;
+    margin: 5px 0;
+}
+
+.mayura-create-section .mini-flower {
+    font-size: 22px;
+    color: #C58C9B;
+}
+
+.mayura-create-section .bottom-flower {
+    margin-top: 5px;
+}
+
+/* INDIVIDUAL INVITATION DESIGNS */
+
+.mayura-create-section .wedding-design {
+    border-color: #C9A227;
+    background: #FFF9EE;
+}
+
+.mayura-create-section .birthday-design {
+    background: #FFF0E8;
+    border-color: #DFA58E;
+}
+
+.mayura-create-section .engagement-design {
+    background: #F9EFF7;
+    border-color: #C99BB7;
+}
+
+.mayura-create-section .baby-design {
+    background: #F1F7ED;
+    border-color: #9BB98C;
+}
+
+.mayura-create-section .house-design {
+    background: #FFF6E7;
+    border-color: #C9A227;
+}
+
+.mayura-create-section .anniversary-design {
+    background: #FFF0F2;
+    border-color: #D59AA5;
+}
+
+.mayura-create-section .baptism-design {
+    background: #F1F7FC;
+    border-color: #A2B9CE;
+}
+
+
+/* CARD TEXT */
+
+.mayura-create-section .invite-card h3 {
+    color: #3E3430;
+    font-family: "Zilla Slab", serif;
+    font-size: 23px;
+    margin: 8px 0;
+}
+
+.mayura-create-section .invite-card > p {
+    color: #806B60;
+    font-size: 12px;
+    min-height: 20px;
+    margin: 8px 0 18px;
+}
+
+/* BUTTON */
+
+.mayura-create-section .choose-btn {
+    padding: 11px 20px;
+    border: 1px solid #9A7660;
+    border-radius: 30px;
+    background: transparent;
+    color: #6B4D40;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.mayura-create-section .choose-btn span {
+    margin-left: 8px;
+    transition: margin 0.3s ease;
+}
+
+.mayura-create-section .choose-btn:hover {
+    background: #9A7660;
+    color: white;
+}
+
+.mayura-create-section .choose-btn:hover span {
+    margin-left: 15px;
+}
+
+/* SELECTED CARD */
+
+.mayura-create-section .invite-card.selected {
+    border: 2px solid #C9A227;
+    box-shadow: 0 15px 35px rgba(154, 118, 96, 0.2);
+    transform: translateY(-8px);
+}
+
+/* MESSAGE */
+
+.mayura-create-section .selected-message {
+    text-align: center;
+    margin: 40px auto 0;
+    padding: 15px 25px;
+    max-width: 450px;
+    color: #9A7660;
+    background: #F8E8E8;
+    border-radius: 30px;
+    font-size: 14px;
+    transition: all 0.4s ease;
+}
+
+/* ANIMATIONS */
+
+@keyframes headingReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(45px) scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes cardFloat {
+    from {
+        opacity: 0;
+        transform: translateY(60px) rotate(4deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .mayura-create-section .invitation-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mayura-create-section {
+        padding: 60px 5%;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+    .mayura-create-section {
+        padding: 45px 18px;
+    }
+
+    .mayura-create-section .create-heading {
+        margin-bottom: 35px;
+    }
+
+    .mayura-create-section .create-heading p {
+        font-size: 13px;
+    }
+
+    .mayura-create-section .invitation-cards {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .mayura-create-section .invite-image {
+        height: 230px;
+    }
+
+    .mayura-create-section .invite-card h3 {
+        font-size: 22px;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .mayura-create-section .invite-card,
+    .mayura-create-section .create-heading {
+        animation: none;
+        opacity: 1;
+    }
+
+    .mayura-create-section .invite-card,
+    .mayura-create-section .mini-invite,
+    .mayura-create-section .choose-btn {
+        transition: none;
+    }
+}
+
+/* whychoose us */
+
+/* WHY CHOOSE US SECTION */
+.mayura-why,
+.mayura-why * {
+    box-sizing: border-box;
+   
+}
+
+.mayura-why {
+    width: 100%;
+    padding: 80px 6%;
+    background: linear-gradient(
+        135deg,
+        #FFF8F0,
+        #FFF8F0,
+        #FFF8F0
+    );
+    color: #3E3430;
+    font-family: "Arapey", serif;
+    overflow: hidden;
+}
+
+/* HEADING */
+.mayura-why-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 55px;
+}
+
+.mayura-why-subtitle {
+    display: inline-block;
+    color: #B77B8B;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.mayura-why-heading h2 {
+    margin: 0 0 15px;
+    color: #9A7660;
+    font-family: "Zilla Slab", serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: normal;
+}
+
+.mayura-why-heading p {
+    margin: 0;
+    color: #806D64;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.mayura-why-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 28px;
+    color: #C9A227;
+}
+
+.mayura-why-divider span {
+    width: 48px;
+    height: 1px;
+    background: #C9A227;
+}
+
+/* FOUR CARDS */
+.mayura-why-grid {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* CARD */
+.mayura-why-card {
+    position: relative;
+    min-height: 250px;
+    padding: 35px 22px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(201, 162, 39, 0.4);
+    border-radius: 45px 45px 18px 18px;
+
+    box-shadow: 0 12px 30px rgba(154, 118, 96, 0.09);
+
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+/* Different cute card shapes */
+.mayura-why-card:nth-child(2) {
+    border-radius: 18px 45px 18px 45px;
+}
+
+.mayura-why-card:nth-child(3) {
+    border-radius: 45px 18px 45px 18px;
+}
+
+.mayura-why-card:nth-child(4) {
+    border-radius: 18px 18px 45px 45px;
+}
+
+/* ICON */
+.mayura-why-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #F4D5DD;
+    color: #9A7660;
+    border: 1px solid #E8A7B5;
+
+    font-size: 30px;
+    box-shadow: 0 5px 15px rgba(183, 123, 139, 0.15);
+
+    animation: mayuraWhyFloat 3s ease-in-out infinite;
+}
+
+.mayura-why-card:nth-child(2) .mayura-why-icon {
+    animation-delay: 0.3s;
+}
+
+.mayura-why-card:nth-child(3) .mayura-why-icon {
+    animation-delay: 0.6s;
+}
+
+.mayura-why-card:nth-child(4) .mayura-why-icon {
+    animation-delay: 0.9s;
+}
+
+/* TEXT */
+.mayura-why-card h3 {
+    margin: 0 0 12px;
+    color: #9A7660;
+    font-family: "Zilla Slab", serif;
+    font-size: 21px;
+    font-weight: normal;
+}
+
+.mayura-why-card p {
+    margin: 0;
+    color: #806D64;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* HOVER */
+.mayura-why-card:hover {
+    transform: translateY(-10px);
+    background: #FFFFFF;
+    box-shadow: 0 18px 35px rgba(154, 118, 96, 0.16);
+}
+
+/* ANIMATION */
+@keyframes mayuraWhyFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .mayura-why-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 550px) {
+    .mayura-why {
+        padding: 60px 5%;
+    }
+
+    .mayura-why-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .mayura-why-card {
+        min-height: auto;
+        padding: 30px 22px;
+    }
+}
+
+/* review */
+
+
+/* REVIEW SECTION */
+
+.mi-review-section {
+    width: 100%;
+    padding: 80px 0;
+    background: #FFF8F0;
+    overflow: hidden;
+}
+
+/* Heading */
+
+.mi-review-heading {
+    text-align: center;
+    margin-bottom: 45px;
+    padding: 0 15px;
+}
+
+.mi-review-label {
+    color: #C9A227;
+    font-family: "Zilla Slab", serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.mi-review-heading h2 {
+    font-family: "Arapey", serif;
+    font-size: 42px;
+    color: #3E3430;
+    margin: 12px 0;
+}
+
+.mi-review-heading h2 span {
+    color: #9A7660;
+}
+
+.mi-review-heading p {
+    font-family: "Zilla Slab", serif;
+    font-size: 17px;
+    color: #806B60;
+}
+
+
+/* Review Window */
+
+.mi-review-window {
+    width: 100%;
+    overflow: hidden;
+    padding: 15px 0 30px;
+}
+
+/* Moving Track */
+
+.mi-review-track {
+    display: flex;
+    width: max-content;
+    animation: miReviewScroll 45s linear infinite;
+}
+
+/* Pause on Hover */
+
+.mi-review-window:hover .mi-review-track,
+.mi-review-window:focus-within .mi-review-track {
+    animation-play-state: paused;
+}
+
+/* Review Group */
+
+.mi-review-group {
+    display: flex;
+    align-items: stretch;
+    gap: 22px;
+    padding-right: 22px;
+}
+
+
+/* Individual Card */
+
+.mi-review-card {
+    width: 280px;
+    min-height: 310px;
+    flex-shrink: 0;
+
+    padding: 28px 22px;
+    text-align: center;
+
+    background: #FCEEF0;
+    border: 1px solid rgba(201, 162, 39, 0.45);
+    border-radius: 18px;
+
+    box-shadow: 0 5px 18px rgba(62, 52, 48, 0.08);
+
+    transition: all 0.3s ease;
+}
+
+/* Card Hover */
+
+.mi-review-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(154, 118, 96, 0.18);
+    border-color: #C9A227;
+    background: #FFF8F0;
+}
+
+
+/* Customer Image */
+
+.mi-review-image {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    border: 3px solid #C9A227;
+    padding: 3px;
+    background: #FFF8F0;
+}
+
+.mi-review-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+
+/* Customer Name */
+
+.mi-review-card h3 {
+    font-family: "Arapey", serif;
+    font-size: 23px;
+    color: #3E3430;
+    margin-bottom: 12px;
+}
+
+
+/* Customer Review */
+
+.mi-review-text {
+    font-family: "Zilla Slab", serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #806B60;
+    min-height: 76px;
+    margin-bottom: 15px;
+}
+
+
+/* Five Stars */
+
+.mi-review-stars {
+    color: #C9A227;
+    font-size: 23px;
+    letter-spacing: 4px;
+}
+
+
+/* Auto Scroll Animation */
+
+@keyframes miReviewScroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+
+/* Tablet */
+
+@media (max-width: 768px) {
+
+    .mi-review-section {
+        padding: 60px 0;
+    }
+
+    .mi-review-heading h2 {
+        font-size: 34px;
+    }
+
+    .mi-review-card {
+        width: 255px;
+        min-height: 300px;
+    }
+
+    .mi-review-track {
+        animation-duration: 38s;
+    }
+}
+
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+    .mi-review-heading h2 {
+        font-size: 29px;
+    }
+
+    .mi-review-heading p {
+        font-size: 15px;
+    }
+
+    .mi-review-card {
+        width: 240px;
+        min-height: 290px;
+        padding: 24px 18px;
+    }
+
+    .mi-review-group {
+        gap: 15px;
+        padding-right: 15px;
+    }
+
+    .mi-review-track {
+        animation-duration: 32s;
+    }
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .mi-review-track {
+        animation: none;
+    }
+}
+
+
+/* contact */
+
+/* MAYURA CONTACT FORM */
+.mayura-contact-section,
+.mayura-contact-section * {
+    box-sizing: border-box;
+}
+
+.mayura-contact-section {
+    width: 100%;
+    padding: 80px 6%;
+    background: linear-gradient(
+        135deg,
+        #FFF8F0,
+        #FFF8F0,
+        #FFF8F0
+    );
+    color: #17120E;
+    font-family: "Arapey", serif;
+}
+
+.mayura-contact-container {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* HEADING */
+.mayura-contact-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 50px;
+}
+
+.mayura-contact-subtitle {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #C99A52;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.mayura-contact-heading h2 {
+    margin: 0 0 15px;
+    color: #765333;
+    font-family: "Zilla Slab", serif;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: normal;
+}
+
+.mayura-contact-heading p {
+    margin: 0;
+    color: #765333;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.mayura-contact-divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 25px;
+    color: #C99A52;
+}
+
+.mayura-contact-divider span {
+    width: 45px;
+    height: 1px;
+    background: #C99A52;
+}
+
+/* FORM WRAPPER */
+.mayura-form-wrapper {
+    display: grid;
+    grid-template-columns: 0.8fr 1.4fr;
+    max-width: 1050px;
+    margin: 0 auto;
+
+    background: rgba(255, 248, 240, 0.9);
+    border: 1px solid rgba(201, 154, 82, 0.4);
+    border-radius: 25px;
+    overflow: hidden;
+
+    box-shadow: 0 18px 45px rgba(23, 18, 14, 0.10);
+}
+
+/* LEFT SIDE */
+.mayura-form-side {
+    position: relative;
+    padding: 45px 35px;
+    background: linear-gradient(
+        160deg,
+        #17120E,
+        #3E2B1B,
+        #765333
+    );
+    color: #FFF8F0;
+    overflow: hidden;
+}
+
+.mayura-form-decoration {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 30px;
+    border: 1px solid rgba(232, 201, 138, 0.7);
+    border-radius: 50%;
+
+    color: #E8C98A;
+    font-size: 38px;
+
+    animation: mayuraHeartFloat 3s ease-in-out infinite;
+}
+
+.mayura-form-side h3 {
+    margin: 0 0 18px;
+    font-family: "Zilla Slab", serif;
+    font-size: 30px;
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+.mayura-form-side p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.9;
+    color: rgba(255, 248, 240, 0.95);
+}
+
+.mayura-form-side-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 35px;
+    font-size: 13px;
+}
+
+/* RIGHT SIDE FORM */
+.mayura-contact-form {
+    padding: 45px;
+}
+
+.mayura-form-title {
+    margin-bottom: 30px;
+}
+
+.mayura-form-title h3 {
+    margin: 0 0 8px;
+    color: #765333;
+    font-family: "Zilla Slab", serif;
+    font-size: 27px;
+    font-weight: normal;
+}
+
+.mayura-form-title p {
+    margin: 0;
+    color: #9A7650;
+    font-size: 13px;
+}
+
+/* INPUT GROUPS */
+.mayura-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.mayura-form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.mayura-form-group label {
+    margin-bottom: 9px;
+    color: #3E2B1B;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mayura-form-group label span {
+    color: #C99A52;
+}
+
+/* TEXT BOXES */
+.mayura-form-group input,
+.mayura-form-group select,
+.mayura-form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+
+    border: 1px solid #E2CFB5;
+    border-radius: 10px;
+    outline: none;
+
+    background: #FFFCF6;
+    color: #17120E;
+    font-family: "Arapey", serif;
+    font-size: 13px;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.mayura-form-group input,
+.mayura-form-group select {
+    min-height: 47px;
+}
+
+.mayura-form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.mayura-form-group input::placeholder,
+.mayura-form-group textarea::placeholder {
+    color: #A99780;
+    font-size: 12px;
+}
+
+/* FOCUS EFFECT */
+.mayura-form-group input:focus,
+.mayura-form-group select:focus,
+.mayura-form-group textarea:focus {
+    border-color: #C99A52;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(201, 154, 82, 0.18);
+}
+
+/* SUBMIT BUTTON */
+.mayura-form-submit {
+    width: 100%;
+    padding: 15px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #765333,
+        #C99A52
+    );
+
+    color: #FFF8F0;
+    font-family: "Arapey", serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mayura-form-submit span {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.mayura-form-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(23, 18, 14, 0.20);
+}
+
+.mayura-form-submit:hover span {
+    transform: translateX(5px);
+}
+
+.mayura-form-note {
+    margin: 18px 0 0;
+    text-align: center;
+    color: #9A7650;
+    font-size: 11px;
+}
+
+/* SUCCESS MESSAGE */
+.mayura-form-success {
+    display: none;
+    margin-top: 20px;
+    padding: 13px;
+    border: 1px solid #C99A52;
+    border-radius: 10px;
+    background: #F8F0E5;
+    color: #765333;
+    text-align: center;
+    font-size: 13px;
+}
+
+.mayura-form-success.show {
+    display: block;
+    animation: mayuraSuccessFade 0.5s ease;
+}
+
+/* ANIMATIONS */
+@keyframes mayuraHeartFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes mayuraSuccessFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+@media (max-width: 850px) {
+    .mayura-form-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .mayura-form-side {
+        padding: 35px;
+    }
+
+    .mayura-form-decoration {
+        margin-bottom: 20px;
+    }
+
+    .mayura-form-side-details {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 550px) {
+    .mayura-contact-section {
+        padding: 55px 5%;
+    }
+
+    .mayura-contact-heading {
+        margin-bottom: 35px;
+    }
+
+    .mayura-form-side {
+        padding: 30px 25px;
+    }
+
+    .mayura-contact-form {
+        padding: 28px 22px;
+    }
+
+    .mayura-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .mayura-form-side h3 {
+        font-size: 26px;
+    }
+
+    .mayura-form-title h3 {
+        font-size: 24px;
+    }
+}
+
+/* footer */
+
+/* ==============================
+   MAYURA INVITES FOOTER
+================================ */
+
+.mayura-footer {
+    background: #17120E;
+    color: #FFF8F0;
+    padding: 31px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Logo */
+.mayura-footer .mayura-footer-logo {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 600;
+    color: #E8C98A;
+    margin-bottom: 18px;
+}
+
+.mayura-footer .mayura-footer-logo span {
+    color: #C99A52;
+}
+
+/* Paragraph */
+.mayura-footer .mayura-footer-about,
+.mayura-footer .mayura-footer-location {
+    color: #D8C8B4;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* Column headings */
+.mayura-footer .mayura-footer-title {
+    color: #E8C98A;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.mayura-footer .mayura-footer-title::after {
+    content: "";
+    display: block;
+    width: 35px;
+    height: 2px;
+    /* background: #C99A52; */
+    margin-top: 9px;
+}
+
+/* Quick links */
+.mayura-footer .mayura-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mayura-footer .mayura-footer-links li {
+    margin-bottom: 11px;
+}
+
+.mayura-footer .mayura-footer-links a {
+    color: #D8C8B4;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.mayura-footer .mayura-footer-links a:hover {
+    color: #E8C98A;
+    padding-left: 5px;
+}
+
+/* Contact details */
+.mayura-footer .mayura-footer-contact p {
+    color: #D8C8B4;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.mayura-footer .mayura-footer-label {
+    display: block;
+    color: #C99A52;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.mayura-footer .mayura-footer-contact a {
+    color: #D8C8B4;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.mayura-footer .mayura-footer-contact a:hover {
+    color: #E8C98A;
+}
+
+/* Social links */
+.mayura-footer-social {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 22px;
+}
+
+.mayura-footer-social a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #C9A227;
+    font-size: 19px;
+
+    border: 1px solid #C9A227;
+    border-radius: 50%;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.mayura-footer-social a:hover {
+    background: #C9A227;
+    color: #ffffff;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(201, 162, 39, 0.3);
+}
+/* Footer Social Icons */
+.mayura-footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mayura-footer-social i {
+    font-family: "Font Awesome 6 Brands" !important;
+    font-weight: 400 !important;
+    font-style: normal;
+    font-size: 22px;
+}
+
+/* Google map */
+.mayura-footer .mayura-footer-map {
+    width: 100%;
+     height: 300px;
+    width: 300px;
+    border: 1px solid #765333;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mayura-footer .mayura-footer-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* Bottom section */
+.mayura-footer .mayura-footer-bottom {
+    border-top: 1px solid #4B3827;
+    margin-top: 40px;
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.mayura-footer .mayura-footer-bottom p {
+    color: #B9A58E;
+    font-size: 15px;
+    margin-top: 10px;
+    margin: 0;
+}
+
+/* Keep all 4 footer items in one horizontal row */
+.mayura-footer .mayura-footer-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+}
+
+/* Each item takes 25% width */
+.mayura-footer .mayura-footer-item {
+    flex: 0 0 25%;
+    max-width: 25%;
+}
+
+
+/* QUICK LINKS */
+
+.mayura-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mayura-footer-links li {
+    margin-bottom: 13px;
+}
+
+.mayura-footer-links li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #FFF8F0;
+    text-decoration: none;
+
+    font-family: "Zilla Slab", serif;
+    font-size: 16px;
+
+    transition: all 0.3s ease;
+}
+
+/* Quick Link Icons */
+
+.mayura-footer-links li a i {
+    width: 18px;
+    color: #C9A227;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+/* Quick Links Hover */
+
+.mayura-footer-links li a:hover {
+    color: #E8C98A;
+    padding-left: 5px;
+}
+
+.mayura-footer-links li a:hover i {
+    color: #E8C98A;
+    transform: scale(1.15);
+}
+
+
+/* CONTACT DETAILS */
+
+.mayura-footer-contact {
+    color: #FFF8F0;
+    font-family: "Zilla Slab", serif;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* Contact Heading + Icons */
+
+.mayura-footer-contact span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #E8C98A;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* Contact Icons */
+
+.mayura-footer-contact span i {
+    width: 18px;
+    color: #C9A227;
+    font-size: 15px;
+}
+
+/* Contact Links */
+
+.mayura-footer-contact a {
+    color: #FFF8F0;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.mayura-footer-contact a:hover {
+    color: #E8C98A;
+    padding-left: 3px;
+}
+
+/* Quick Links Icons */
+.mayura-footer-links li a i {
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    font-style: normal;
+    color: #C9A227 !important;
+    font-size: 16px;
+    width: 20px;
+    display: inline-block;
+}
+
+/* Contact Icons */
+.mayura-footer-contact span i {
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    font-style: normal;
+    color: #C9A227 !important;
+    font-size: 16px;
+    width: 20px;
+    display: inline-block;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .mayura-footer-item {
+        margin-bottom: 30px;
+    }
+
+    .mayura-footer-links li a {
+        font-size: 15px;
+    }
+
+    .mayura-footer-contact {
+        font-size: 14px;
+    }
+
+}
+
+
+/* Responsive: 2 items per row on tablet */
+@media (max-width: 991px) {
+    .mayura-footer .mayura-footer-row {
+        flex-wrap: wrap;
+    }
+
+    .mayura-footer .mayura-footer-item {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+/* Responsive: 1 item per row on mobile */
+@media (max-width: 575px) {
+    .mayura-footer .mayura-footer-item {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+/* Responsive */
+@media (max-width: 767px) {
+    .mayura-footer {
+        padding: 40px 0 20px;
+    }
+
+    .mayura-footer .mayura-footer-bottom {
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+
+/* popup */
+
+
+/* ===== MAYURA POPUP ===== */
+
+.mayura-modal-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(20, 15, 10, 0.75);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    z-index: 99999;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: 0.3s ease;
+}
+
+.mayura-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* POPUP BOX */
+
+.mayura-modal-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 40px;
+    background: #fffdf8;
+
+    border: 1px solid #c99a45;
+    border-radius: 14px;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+
+    transform: translateY(30px);
+    transition: 0.3s ease;
+}
+
+.mayura-modal-overlay.active .mayura-modal-content {
+    transform: translateY(0);
+}
+
+/* CLOSE BUTTON */
+
+.mayura-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f1e5d0;
+    color: #8b652d;
+
+    font-size: 27px;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.mayura-modal-close:hover {
+    background: #b58a45;
+    color: white;
+}
+
+/* HEADER */
+
+.mayura-modal-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.mayura-modal-header > span {
+    color: #b58a45;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.mayura-modal-header h2 {
+    color: #49351f;
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.mayura-modal-header p {
+    color: #80715f;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* FORM GRID */
+
+.mayura-modal-content .mayura-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.mayura-modal-content .mayura-form-full {
+    grid-column: 1 / -1;
+}
+
+/* FORM LABEL */
+
+.mayura-modal-content .mayura-form-group label {
+    display: block;
+    margin-bottom: 9px;
+
+    color: #49351f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mayura-modal-content .mayura-form-group label span,
+.mayura-modal-content .mayura-form-footer p span {
+    color: #bd8c3d;
+}
+
+/* INPUTS */
+
+.mayura-modal-content .mayura-form-group input,
+.mayura-modal-content .mayura-form-group select,
+.mayura-modal-content .mayura-form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+
+    border: 1px solid #e2d6c2;
+    border-radius: 6px;
+
+    background: #ffffff;
+    color: #49351f;
+
+    font-size: 13px;
+    outline: none;
+
+    transition: 0.3s ease;
+}
+
+.mayura-modal-content .mayura-form-group input:focus,
+.mayura-modal-content .mayura-form-group select:focus,
+.mayura-modal-content .mayura-form-group textarea:focus {
+    border-color: #b58a45;
+    box-shadow: 0 0 0 3px rgba(181,138,69,0.12);
+}
+
+.mayura-modal-content .mayura-form-group textarea {
+    resize: vertical;
+}
+
+/* FOOTER */
+
+.mayura-modal-content .mayura-form-footer {
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.mayura-modal-content .mayura-form-footer p {
+    color: #80715f;
+    font-size: 12px;
+}
+
+/* SUBMIT BUTTON */
+
+.mayura-modal-content .mayura-form-submit {
+    background: #9b7438;
+    color: #ffffff;
+
+    border: none;
+    padding: 14px 28px;
+
+    border-radius: 5px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.mayura-modal-content .mayura-form-submit:hover {
+    background: #725126;
+}
+
+.mayura-modal-content .mayura-form-submit span {
+    margin-left: 10px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .mayura-modal-overlay {
+        padding: 10px;
+    }
+
+    .mayura-modal-content {
+        padding: 35px 18px 25px;
+        max-height: 94vh;
+    }
+
+    .mayura-modal-header h2 {
+        font-size: 22px;
+    }
+
+    .mayura-modal-content .mayura-form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .mayura-modal-content .mayura-form-full {
+        grid-column: auto;
+    }
+
+    .mayura-modal-content .mayura-form-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mayura-modal-content .mayura-form-submit {
+        width: 100%;
+    }
+}
+   /* popup2 */
+
+
+/* ==================================
+   MAYURA EXPLORE POPUP
+================================== */
+
+.mayura-explore-overlay,
+.mayura-explore-overlay * {
+    box-sizing: border-box;
+}
+
+/* OVERLAY */
+
+.mayura-explore-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(62, 43, 31, 0.48);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    z-index: 99999;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.4s ease,
+                visibility 0.4s ease;
+}
+
+.mayura-explore-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* POPUP BOX */
+
+.mayura-explore-box {
+    position: relative;
+
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 40px;
+
+    background: #FFFDF9;
+
+    border: 1px solid #E5C58F;
+    border-radius: 22px;
+
+    box-shadow: 0 25px 70px rgba(62, 43, 31, 0.22);
+
+    transform: translateY(35px) scale(0.94);
+
+    transition: transform 0.4s ease;
+}
+
+.mayura-explore-overlay.active .mayura-explore-box {
+    transform: translateY(0) scale(1);
+}
+
+
+/* TOP GOLD LINE */
+
+.mayura-explore-box::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #C58C9B,
+        #C9A227,
+        #9A7660,
+        #C58C9B
+    );
+
+    border-radius: 22px 22px 0 0;
+}
+
+
+/* CLOSE BUTTON */
+
+.mayura-explore-close {
+    position: absolute;
+
+    top: 17px;
+    right: 18px;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #F8EBDD;
+    color: #76502D;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.mayura-explore-close:hover {
+    background: #A87535;
+    color: white;
+    transform: rotate(90deg);
+}
+
+
+/* HEADER */
+
+.mayura-explore-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.mayura-explore-tag {
+    color: #A87535;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.mayura-explore-header h2 {
+    margin: 12px 0;
+
+    color: #76502D;
+
+    font-family: Georgia, serif;
+    font-size: 35px;
+    font-weight: normal;
+    line-height: 1.3;
+}
+
+.mayura-explore-header h2 span {
+    display: block;
+
+    color: #B77B8B;
+    font-style: italic;
+}
+
+.mayura-explore-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin: 17px 0;
+
+    color: #C9A227;
+}
+
+.mayura-explore-divider span {
+    width: 40px;
+    height: 1px;
+    background: #C9A227;
+}
+
+.mayura-explore-header p {
+    margin: 0;
+
+    color: #806B57;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* FORM GROUP */
+
+.mayura-explore-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-bottom: 18px;
+}
+
+.mayura-explore-group label {
+    color: #76502D;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* INPUT */
+
+.mayura-explore-group input,
+.mayura-explore-group textarea {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid #E2CFB4;
+    border-radius: 8px;
+
+    background: #FFFCF7;
+    color: #3E2B1F;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+
+.mayura-explore-group input {
+    min-height: 46px;
+}
+
+.mayura-explore-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.mayura-explore-group input::placeholder,
+.mayura-explore-group textarea::placeholder {
+    color: #B5A18D;
+}
+
+
+/* INPUT FOCUS */
+
+.mayura-explore-group input:focus,
+.mayura-explore-group textarea:focus {
+    border-color: #B77B8B;
+
+    background: #FFFFFF;
+
+    box-shadow: 0 0 0 3px rgba(197, 140, 155, 0.14);
+}
+
+
+/* BUTTONS */
+
+.mayura-explore-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.mayura-explore-buttons button {
+    flex: 1;
+
+    min-height: 47px;
+    padding: 12px 18px;
+
+    border-radius: 30px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+/* CANCEL */
+
+.mayura-explore-cancel {
+    border: 1px solid #D8C4AC;
+
+    background: transparent;
+    color: #806B57;
+}
+
+.mayura-explore-cancel:hover {
+    background: #F8EBDD;
+    border-color: #A87535;
+}
+
+
+/* SEND */
+
+.mayura-explore-send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: 1px solid #A87535;
+
+    background: #A87535;
+    color: #FFF8F0;
+}
+
+.mayura-explore-send span {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.mayura-explore-send:hover {
+    background: #76502D;
+    border-color: #76502D;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 18px rgba(118, 80, 45, 0.2);
+}
+
+.mayura-explore-send:hover span {
+    transform: translateX(4px);
+}
+
+
+/* SUCCESS MESSAGE */
+
+.mayura-explore-success {
+    display: none;
+
+    margin-top: 18px;
+    padding: 14px;
+
+    border: 1px solid #D7BC81;
+    border-radius: 8px;
+
+    background: #FFF6E6;
+    color: #76502D;
+
+    text-align: center;
+    font-size: 13px;
+}
+
+.mayura-explore-success.show {
+    display: block;
+    animation: mayuraExploreSuccess 0.4s ease;
+}
+
+@keyframes mayuraExploreSuccess {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+
+    .mayura-explore-overlay {
+        padding: 14px;
+    }
+
+    .mayura-explore-box {
+        padding: 35px 22px 25px;
+        border-radius: 16px;
+    }
+
+    .mayura-explore-header h2 {
+        font-size: 29px;
+    }
+
+    .mayura-explore-buttons {
+        flex-direction: column;
+    }
+
+    .mayura-explore-buttons button {
+        width: 100%;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mayura-explore-overlay,
+    .mayura-explore-box,
+    .mayura-explore-overlay * {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}

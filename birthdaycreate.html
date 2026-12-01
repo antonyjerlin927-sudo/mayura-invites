@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayura Invites - Create Invitation</title>
+    <link rel="stylesheet" href="birthdaycreate.css">
+
+    <script src="birthdaycreate.js "></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Great+Vibes&family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600&family=Cormorant+Garamond:wght@400;600&family=Parisienne&family=Sacramento&family=Pacifico&family=Caveat:wght@400;700&family=Lobster&family=Tangerine:wght@700&family=Cinzel:wght@400;700&family=Bebas+Neue&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ============================= -->
+    <!-- VIEW 1: CREATE INVITATION     -->
+    <!-- ============================= -->
+    <section id="view-create" class="view active">
+        <header class="site-header">
+            <!-- <div class="header-inner">
+                <a href="#" class="brand">
+                    <span class="brand-mark">M</span>
+                    <span class="brand-name">Mayura Invites</span>
+                </a>
+                <nav class="site-nav">
+                    <a href="#">Home</a>
+                    <a href="#" class="active">Create</a>
+                    <a href="#">Templates</a>
+                    <a href="#">About</a>
+                </nav>
+            </div> -->
+
+
+        </header>
+
+        <div class="hero-banner">
+            <div class="hero-content">
+                <h1 class="hero-title">Create Your Perfect Invitation</h1>
+                <p class="hero-subtitle">Choose a style, pick a template, and personalize every detail to craft an invitation that's uniquely yours.</p>
+            </div>
+            <a href="createinvitation.html">
+            <button class="back-btn" id="back-to-create">
+               <span class="back-arrow">←</span> Back
+            </button></a>
+        </div>
+
+        <main class="create-container">
+
+            <!-- Invitation Style Buttons -->
+            <div class="theme-group">
+                <div class="group-header">
+                    <h2>Invitation Style</h2>
+                    <p>Curated designs for every special occasion</p>
+                </div>
+                <div class="theme-buttons style-buttons">
+                    <button class="theme-btn style-btn golden-style" data-theme="golden-celebration">
+                        <span class="btn-symbol">✦</span>
+                        <span class="btn-label">Golden Celebration</span>
+                    </button>
+                    <button class="theme-btn style-btn princess-style" data-theme="princess-party">
+                        <span class="btn-symbol">♕</span>
+                        <span class="btn-label">Princess Party</span>
+                    </button>
+                    <button class="theme-btn style-btn floral-style" data-theme="floral-birthday">
+                        <span class="btn-symbol">❀</span>
+                        <span class="btn-label">Floral Birthday</span>
+                    </button>
+                    <button class="theme-btn style-btn cute-style" data-theme="cute-party">
+                        <span class="btn-symbol">★</span>
+                        <span class="btn-label">Cute Party</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- General Theme Buttons -->
+            <div class="theme-group">
+                <div class="group-header">
+                    <h2>General Theme</h2>
+                    <p>Browse by mood and color palette</p>
+                </div>
+                <div class="theme-buttons general-buttons">
+                    <button class="theme-btn general-btn gen-princess" data-theme="princess">
+                        <span class="btn-label">Princess</span>
+                    </button>
+                    <button class="theme-btn general-btn gen-rainbow" data-theme="rainbow">
+                        <span class="btn-label">Rainbow</span>
+                    </button>
+                    <button class="theme-btn general-btn gen-floral" data-theme="floral">
+                        <span class="btn-label">Floral</span>
+                    </button>
+                    <button class="theme-btn general-btn gen-gold" data-theme="gold">
+                        <span class="btn-label">Gold</span>
+                    </button>
+                    <button class="theme-btn general-btn gen-cute" data-theme="cute">
+                        <span class="btn-label">Cute</span>
+                    </button>
+                    <button class="theme-btn general-btn gen-party" data-theme="party">
+                        <span class="btn-label">Party</span>
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Mayura Invites. Crafted with care.</p>
+        </footer>
+    </section>
+
+
+    <!-- ============================= -->
+    <!-- VIEW 2: TEMPLATE SELECTION    -->
+    <!-- ============================= -->
+    <section id="view-templates" class="view">
+        <header class="site-header">
+            <!-- <div class="header-inner">
+                <a href="#" class="brand">
+                    <span class="brand-mark">M</span>
+                    <span class="brand-name">Mayura Invites</span>
+                </a>
+                <nav class="site-nav">
+                    <a href="#">Home</a>
+                    <a href="#" class="active">Create</a>
+                    <a href="#">Templates</a>
+                    <a href="#">About</a>
+                </nav>
+            </div> -->
+        </header>
+
+        <div class="templates-header">
+            <button class="back-btn" id="back-to-create">
+                <span class="back-arrow">←</span> Back to Themes
+            </button>
+            <h1 id="theme-title">Templates</h1>
+            <p id="theme-subtitle" class="theme-subtitle">Pick a template to start customizing</p>
+        </div>
+
+        <main class="templates-grid" id="templates-grid">
+            <!-- Templates populated by JS -->
+        </main>
+    </section>
+
+
+    <!-- ============================= -->
+    <!-- VIEW 3: EDITOR                -->
+    <!-- ============================= -->
+    <section id="view-editor" class="view">
+        <header class="editor-topbar">
+            <div class="topbar-left">
+                <button class="back-btn" id="back-to-templates">
+                    <span class="back-arrow">←</span> Templates
+                </button>
+                <span class="editor-title" id="editor-template-name">Editor</span>
+            </div>
+            <div class="topbar-center">
+                <button class="topbar-btn" id="undo-btn" title="Undo (Ctrl+Z)">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg>
+                    <span>Undo</span>
+                </button>
+                <button class="topbar-btn" id="redo-btn" title="Redo (Ctrl+Y)">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M18.4 10.6C16.55 8.99 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16c1.05-3.19 4.06-5.5 7.6-5.5 1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z"/></svg>
+                    <span>Redo</span>
+                </button>
+                <button class="topbar-btn danger" id="delete-btn" title="Delete selected (Del)">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                    <span>Delete</span>
+                </button>
+            </div>
+            <div class="topbar-right">
+                <button class="topbar-btn primary" id="download-image">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                    <span>Image</span>
+                </button>
+                <button class="topbar-btn primary" id="download-pdf">
+                    <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                    <span>PDF</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="editor-body">
+
+            <!-- LEFT TOOL PANEL -->
+            <aside class="tool-panel" id="tool-panel">
+                <div class="tool-group">
+                    <h3>Add Elements</h3>
+                    <button class="tool-btn" data-action="add-text">
+                        <span class="tool-icon">T</span>
+                        <span>Add Text</span>
+                    </button>
+                    <button class="tool-btn" data-action="add-heading">
+                        <span class="tool-icon">H</span>
+                        <span>Add Heading</span>
+                    </button>
+                    <button class="tool-btn" data-action="add-name">
+                        <span class="tool-icon">N</span>
+                        <span>Add Name</span>
+                    </button>
+                    <button class="tool-btn" data-action="add-date">
+                        <span class="tool-icon">D</span>
+                        <span>Add Date</span>
+                    </button>
+                    <button class="tool-btn" data-action="add-venue">
+                        <span class="tool-icon">V</span>
+                        <span>Add Venue</span>
+                    </button>
+                </div>
+
+                <div class="tool-group">
+                    <h3>Images</h3>
+                    <button class="tool-btn" data-action="upload-image">
+                        <span class="tool-icon">🖼</span>
+                        <span>Upload Image</span>
+                    </button>
+                </div>
+
+                <div class="tool-group">
+                    <h3>Stickers</h3>
+                    <div class="sticker-grid" id="sticker-grid">
+                        <!-- Stickers populated by JS -->
+                    </div>
+                </div>
+
+                <div class="tool-group">
+                    <h3>Background</h3>
+                    <button class="tool-btn" data-action="bg-solid">
+                        <span class="tool-icon">■</span>
+                        <span>Solid Color</span>
+                    </button>
+                    <button class="tool-btn" data-action="bg-gradient">
+                        <span class="tool-icon">▰</span>
+                        <span>Gradient</span>
+                    </button>
+                    <button class="tool-btn" data-action="bg-image">
+                        <span class="tool-icon">▦</span>
+                        <span>BG Image</span>
+                    </button>
+                    <div class="bg-palette" id="bg-palette"></div>
+                </div>
+            </aside>
+
+            <!-- CANVAS AREA -->
+            <div class="canvas-area">
+                <div class="canvas-wrapper">
+                    <div class="invitation-canvas" id="invitation-canvas">
+                        <!-- Invitation elements rendered here -->
+                    </div>
+                </div>
+                <div class="canvas-info">
+                    <span id="canvas-status">Click any element to edit. Drag to move, use handles to resize & rotate.</span>
+                </div>
+            </div>
+
+            <!-- RIGHT PROPERTIES PANEL -->
+            <aside class="props-panel" id="props-panel">
+                <div class="props-empty" id="props-empty">
+                    <div class="props-empty-icon">✎</div>
+                    <p>Select an element to edit its properties</p>
+                </div>
+
+                <div class="props-content" id="props-content" style="display:none;">
+
+                    <!-- Text Properties -->
+                    <div class="prop-section" id="text-props">
+                        <h3>Text Content</h3>
+                        <textarea id="prop-text-content" rows="3" placeholder="Enter text..."></textarea>
+
+                        <h4>Font Family</h4>
+                        <select id="prop-font-family">
+                            <option value="Montserrat">Montserrat</option>
+                            <option value="Playfair Display">Playfair Display</option>
+                            <option value="Great Vibes">Great Vibes</option>
+                            <option value="Dancing Script">Dancing Script</option>
+                            <option value="Cormorant Garamond">Cormorant Garamond</option>
+                            <option value="Parisienne">Parisienne</option>
+                            <option value="Sacramento">Sacramento</option>
+                            <option value="Pacifico">Pacifico</option>
+                            <option value="Caveat">Caveat</option>
+                            <option value="Lobster">Lobster</option>
+                            <option value="Tangerine">Tangerine</option>
+                            <option value="Cinzel">Cinzel</option>
+                            <option value="Bebas Neue">Bebas Neue</option>
+                            <option value="Quicksand">Quicksand</option>
+                        </select>
+
+                        <h4>Font Size</h4>
+                        <div class="prop-row">
+                            <input type="range" id="prop-font-size" min="8" max="120" value="24">
+                            <span id="prop-font-size-val" class="val-label">24</span>
+                        </div>
+
+                        <h4>Text Style</h4>
+                        <div class="prop-btn-row">
+                            <button class="prop-toggle" id="prop-bold" title="Bold"><b>B</b></button>
+                            <button class="prop-toggle" id="prop-italic" title="Italic"><i>I</i></button>
+                            <button class="prop-toggle" id="prop-underline" title="Underline"><u>U</u></button>
+                        </div>
+
+                        <h4>Alignment</h4>
+                        <div class="prop-btn-row">
+                            <button class="prop-align" data-align="left">⟸</button>
+                            <button class="prop-align" data-align="center">≡</button>
+                            <button class="prop-align" data-align="right">⟹</button>
+                        </div>
+
+                        <h4>Text Color</h4>
+                        <div class="prop-row">
+                            <input type="color" id="prop-text-color" value="#000000">
+                            <div class="color-swatches" id="text-color-swatches"></div>
+                        </div>
+                    </div>
+
+                    <!-- Element Transform -->
+                    <div class="prop-section">
+                        <h3>Transform</h3>
+                        <h4>Rotation</h4>
+                        <div class="prop-row">
+                            <input type="range" id="prop-rotation" min="-180" max="180" value="0">
+                            <span id="prop-rotation-val" class="val-label">0°</span>
+                        </div>
+
+                        <h4>Size</h4>
+                        <div class="prop-row">
+                            <label>W</label>
+                            <input type="number" id="prop-width" min="20" max="800">
+                            <label>H</label>
+                            <input type="number" id="prop-height" min="20" max="1200">
+                        </div>
+
+                        <h4>Opacity</h4>
+                        <div class="prop-row">
+                            <input type="range" id="prop-opacity" min="0" max="100" value="100">
+                            <span id="prop-opacity-val" class="val-label">100%</span>
+                        </div>
+
+                        <h4>Layer</h4>
+                        <div class="prop-btn-row">
+                            <button class="prop-layer" data-layer="front">Bring Front</button>
+                            <button class="prop-layer" data-layer="back">Send Back</button>
+                        </div>
+                    </div>
+
+                    <!-- Image Properties -->
+                    <div class="prop-section" id="image-props" style="display:none;">
+                        <h3>Image</h3>
+                        <button class="prop-btn-full" id="prop-replace-image">Replace Image</button>
+                        <div class="prop-btn-row">
+                            <button class="prop-toggle" id="prop-img-circle">Circle</button>
+                            <button class="prop-toggle" id="prop-img-border">Border</button>
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Hidden file inputs -->
+    <input type="file" id="image-upload-input" accept="image/*" style="display:none;">
+    <input type="file" id="bg-upload-input" accept="image/*" style="display:none;">
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Main script -->
+<script>
+    
+
+(function () {
+'use strict';
+
+/* ============================================================
+   1. CONSTANTS & DATA
+   ============================================================ */
+
+// SVG sticker library — each returns SVG string given a color
+const STICKERS = {
+    flower: (c) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g fill="${c}"><circle cx="50" cy="18" r="15"/><circle cx="82" cy="42" r="15"/><circle cx="70" cy="80" r="15"/><circle cx="30" cy="80" r="15"/><circle cx="18" cy="42" r="15"/></g><circle cx="50" cy="50" r="12" fill="#fff3a0"/><circle cx="50" cy="50" r="6" fill="${c}"/></svg>`,
+    heart: (c) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 88 C 18 62, 8 36, 28 20 C 38 12, 47 22, 50 32 C 53 22, 62 12, 72 20 C 92 36, 82 62, 50 88 Z" fill="${c}"/></svg>`,
+    star: (c) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 4 L61 37 L96 37 L68 58 L79 92 L50 72 L21 92 L32 58 L4 37 L39 37 Z" fill="${c}"/></svg>`,
+    crown: (c) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M14 38 L24 70 L76 70 L86 38 L66 52 L50 28 L34 52 Z" fill="${c}"/><circle cx="14" cy="38" r="5" fill="${c}"/><circle cx="50" cy="28" r="5" fill="${c}"/><circle cx="86" cy="38" r="5" fill="${c}"/><rect x="20" y="73" width="60" height="7" fill="${c}"/><rect x="20" y="73" width="60" height="2" fill="rgba(255,255,255,0.4)"/></svg>`,
+    ring: (c) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="62" r="26" fill="none" stroke="${c}" stroke-width="7"/><path d="M34 36 L50 18 L66 36" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="18" r="7" fill="${c}"/><circle cx="42" cy="26" r="4" fill="rgba(255,255,255,0.7)"/><circle cx="58" cy="26" r="4" fill="rgba(255,255,255,0.7)"/></svg>`,
+    leaf: (c) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 92 Q 8 50, 50 8 Q 92 50, 50 92 Z" fill="${c}"/><path d="M50 88 L 50 14" stroke="rgba(0,0,0,0.18)" stroke-width="2" fill="none"/><path d="M50 50 Q 35 45, 28 38 M 50 60 Q 65 55, 72 48" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" fill="none"/></svg>`,
+    butterfly: (c) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="32" cy="38" rx="24" ry="20" fill="${c}"/><ellipse cx="68" cy="38" rx="24" ry="20" fill="${c}"/><ellipse cx="34" cy="66" rx="18" ry="14" fill="${c}" opacity="0.78"/><ellipse cx="66" cy="66" rx="18" ry="14" fill="${c}" opacity="0.78"/><rect x="48" y="22" width="4" height="58" fill="#3a3a3a" rx="2"/><circle cx="50" cy="20" r="4" fill="#3a3a3a"/></svg>`,
+    balloon: (c) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="34" rx="22" ry="28" fill="${c}"/><ellipse cx="42" cy="24" rx="6" ry="9" fill="rgba(255,255,255,0.4)"/><path d="M46 62 L46 68 L54 68 L54 62 Z" fill="${c}"/><path d="M50 68 Q 44 78, 50 88 Q 56 96, 50 100" stroke="${c}" stroke-width="1.5" fill="none"/></svg>`,
+    gift: (c) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="40" width="64" height="50" fill="${c}"/><rect x="18" y="30" width="64" height="14" fill="${c}"/><rect x="42" y="30" width="16" height="60" fill="rgba(255,255,255,0.55)"/><path d="M42 30 Q 32 8, 50 18 Q 68 8, 58 30 Z" fill="rgba(255,255,255,0.7)"/><circle cx="50" cy="32" r="6" fill="${c}"/></svg>`,
+    ribbon: (c) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 50 Q 18 18, 12 44 Q 18 70, 50 56 Z" fill="${c}"/><path d="M50 50 Q 82 18, 88 44 Q 82 70, 50 56 Z" fill="${c}"/><circle cx="50" cy="52" r="9" fill="${c}"/><circle cx="50" cy="52" r="4" fill="rgba(255,255,255,0.5)"/></svg>`,
+    diamond: (c) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 8 L 82 36 L 50 92 L 18 36 Z" fill="${c}"/><path d="M18 36 L 82 36" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/><path d="M50 8 L 34 36 L 50 92 M 50 8 L 66 36 L 50 92" stroke="rgba(255,255,255,0.3)" stroke-width="1" fill="none"/></svg>`,
+    confetti: (c) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g fill="${c}"><rect x="10" y="20" width="8" height="8" transform="rotate(20 14 24)"/><rect x="30" y="50" width="7" height="7" transform="rotate(45 33 53)"/><rect x="60" y="15" width="9" height="9" transform="rotate(60 64 19)"/><rect x="80" y="60" width="7" height="7" transform="rotate(30 83 63)"/><rect x="20" y="80" width="8" height="8" transform="rotate(70 24 84)"/><rect x="70" y="85" width="7" height="7" transform="rotate(15 73 88)"/><circle cx="50" cy="40" r="4"/><circle cx="15" cy="55" r="3"/><circle cx="85" cy="30" r="4"/><circle cx="45" cy="75" r="3"/><circle cx="90" cy="80" r="3"/></g></svg>`,
+    sparkle: (c) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 5 Q 55 40, 95 50 Q 55 60, 50 95 Q 45 60, 5 50 Q 45 40, 50 5 Z" fill="${c}"/></svg>`,
+    divider: (c) => `<svg viewBox="0 0 200 30" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><line x1="0" y1="15" x2="78" y2="15" stroke="${c}" stroke-width="1"/><line x1="122" y1="15" x2="200" y2="15" stroke="${c}" stroke-width="1"/><path d="M100 3 L 105 12 L 114 15 L 105 18 L 100 27 L 95 18 L 86 15 L 95 12 Z" fill="${c}"/><circle cx="78" cy="15" r="2" fill="${c}"/><circle cx="122" cy="15" r="2" fill="${c}"/></svg>`,
+    frame: (c) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><rect x="3" y="3" width="94" height="94" fill="none" stroke="${c}" stroke-width="2"/><rect x="8" y="8" width="84" height="84" fill="none" stroke="${c}" stroke-width="0.6"/><path d="M8 8 L 25 8 M 8 8 L 8 25 M 92 8 L 75 8 M 92 8 L 92 25 M 8 92 L 25 92 M 8 92 L 8 75 M 92 92 L 75 92 M 92 92 L 92 75" stroke="${c}" stroke-width="3"/></svg>`,
+    cherry: (c) => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="35" cy="65" r="14" fill="${c}"/><circle cx="62" cy="70" r="12" fill="${c}"/><path d="M35 52 Q 45 30, 55 35 Q 60 28, 62 58" stroke="#5a4a2a" stroke-width="2" fill="none"/><path d="M50 32 Q 60 22, 70 26" stroke="#5a8b3a" stroke-width="3" fill="none"/><ellipse cx="65" cy="22" rx="6" ry="3" fill="#5a8b3a" transform="rotate(30 65 22)"/></svg>`,
+};
+
+// Sticker buttons shown in the tool panel
+const STICKER_BUTTONS = ['flower','heart','star','crown','ring','leaf','butterfly','balloon','gift','ribbon','diamond','confetti','sparkle','cherry'];
+
+// Color swatches for text
+const TEXT_SWATCHES = ['#000000','#ffffff','#b8860b','#d4af37','#e91e8c','#7b3ff2','#2e7d32','#c2185b','#ff5722','#1976d2','#5d4037','#fdd835'];
+
+// Background swatches (solid + gradient) per theme
+function getBgSwatches(theme) {
+    const t = THEME_STYLES[theme] || THEME_STYLES['gold'];
+    const p = t.palette;
+    return [
+        p.bg,
+        `linear-gradient(135deg, ${p.primary}, ${p.accent})`,
+        `linear-gradient(180deg, #ffffff, ${p.secondary}33)`,
+        `radial-gradient(circle at 50% 30%, ${p.accent}33, #ffffff)`,
+        p.primary,
+        p.accent,
+        '#ffffff',
+        '#fff8e7',
+        `linear-gradient(135deg, ${p.secondary}, ${p.primary})`,
+        `linear-gradient(135deg, ${p.accent}, ${p.secondary})`,
+        `linear-gradient(180deg, ${p.accent}22, ${p.primary}22)`,
+        `linear-gradient(135deg, #fff, ${p.accent}44, #fff)`,
+    ];
+}
+
+/* ---------- Theme Style Definitions ---------- */
+const THEME_STYLES = {
+    'golden-celebration': {
+        label: 'Golden Celebration',
+        subtitle: 'Opulent gold designs for weddings, anniversaries & milestones',
+        palette: { bg: 'linear-gradient(135deg, #fff8dc 0%, #f5e6c8 100%)', primary: '#8b6914', accent: '#d4af37', secondary: '#b8860b', text: '#4a3a14' },
+        fonts: { heading: 'Cinzel', script: 'Great Vibes', body: 'Cormorant Garamond' },
+        stickerSet: ['sparkle','ring','crown','flower','diamond','divider'],
+    },
+    'princess-party': {
+        label: 'Princess Party',
+        subtitle: 'Enchanted royal designs for your little princess',
+        palette: { bg: 'linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%)', primary: '#ad1457', accent: '#e91e8c', secondary: '#c2185b', text: '#880e4f' },
+        fonts: { heading: 'Parisienne', script: 'Great Vibes', body: 'Montserrat' },
+        stickerSet: ['crown','heart','star','flower','sparkle','ribbon'],
+    },
+    'floral-birthday': {
+        label: 'Floral Birthday',
+        subtitle: 'Blooming botanical designs for birthday celebrations',
+        palette: { bg: 'linear-gradient(135deg, #f1f8e9 0%, #fce4ec 100%)', primary: '#4a8b3a', accent: '#e85d8d', secondary: '#7cb342', text: '#2e5d1f' },
+        fonts: { heading: 'Cormorant Garamond', script: 'Sacramento', body: 'Montserrat' },
+        stickerSet: ['flower','leaf','butterfly','heart','ribbon','divider'],
+    },
+    'cute-party': {
+        label: 'Cute Party',
+        subtitle: 'Adorable pastel designs for sweet celebrations',
+        palette: { bg: 'linear-gradient(135deg, #fff3e0 0%, #ffe0e0 100%)', primary: '#ff8a65', accent: '#ffb74d', secondary: '#f48fb1', text: '#bf360c' },
+        fonts: { heading: 'Pacifico', script: 'Caveat', body: 'Quicksand' },
+        stickerSet: ['heart','star','gift','balloon','flower','confetti'],
+    },
+    'princess': {
+        label: 'Princess',
+        subtitle: 'Royal princess-themed invitation templates',
+        palette: { bg: 'linear-gradient(135deg, #f3e5f5 0%, #fce4ec 100%)', primary: '#7b3ff2', accent: '#e91e8c', secondary: '#c2185b', text: '#4a148c' },
+        fonts: { heading: 'Parisienne', script: 'Great Vibes', body: 'Montserrat' },
+        stickerSet: ['crown','heart','flower','star','sparkle','diamond'],
+    },
+    'rainbow': {
+        label: 'Rainbow',
+        subtitle: 'Colorful rainbow designs for vibrant celebrations',
+        palette: { bg: 'linear-gradient(135deg, #ffe0b2 0%, #fff9c4 50%, #b2dfdb 100%)', primary: '#e91e8c', accent: '#7b3ff2', secondary: '#1976d2', text: '#37474f' },
+        fonts: { heading: 'Pacifico', script: 'Caveat', body: 'Quicksand' },
+        stickerSet: ['star','heart','confetti','balloon','sparkle','rainbow'],
+    },
+    'floral': {
+        label: 'Floral',
+        subtitle: 'Elegant floral designs for any celebration',
+        palette: { bg: 'linear-gradient(135deg, #f1f8e9 0%, #fff3e0 100%)', primary: '#4a8b3a', accent: '#e85d8d', secondary: '#8bc34a', text: '#33691e' },
+        fonts: { heading: 'Cormorant Garamond', script: 'Sacramento', body: 'Montserrat' },
+        stickerSet: ['flower','leaf','butterfly','ribbon','heart','divider'],
+    },
+    'gold': {
+        label: 'Gold',
+        subtitle: 'Luxurious gold-themed invitation templates',
+        palette: { bg: 'linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%)', primary: '#8b6914', accent: '#d4af37', secondary: '#b8860b', text: '#5d4037' },
+        fonts: { heading: 'Cinzel', script: 'Great Vibes', body: 'Cormorant Garamond' },
+        stickerSet: ['sparkle','diamond','ring','crown','star','divider'],
+    },
+    'cute': {
+        label: 'Cute',
+        subtitle: 'Sweet and adorable designs for playful parties',
+        palette: { bg: 'linear-gradient(135deg, #fff4e6 0%, #ffe6f0 100%)', primary: '#ff8a80', accent: '#ffb74d', secondary: '#f48fb1', text: '#bf360c' },
+        fonts: { heading: 'Pacifico', script: 'Caveat', body: 'Quicksand' },
+        stickerSet: ['heart','star','gift','balloon','flower','butterfly'],
+    },
+    'party': {
+        label: 'Party',
+        subtitle: 'Festive designs for every kind of celebration',
+        palette: { bg: 'linear-gradient(135deg, #e1bee7 0%, #fff9c4 100%)', primary: '#6a1b9a', accent: '#ec407a', secondary: '#7b3ff2', text: '#4a148c' },
+        fonts: { heading: 'Bebas Neue', script: 'Dancing Script', body: 'Montserrat' },
+        stickerSet: ['confetti','balloon','star','gift','heart','sparkle'],
+    },
+};
+
+// Rainbow sticker special-case
+STICKERS.rainbow = () => `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M10 85 A 40 40 0 0 1 90 85" fill="none" stroke="#ff5b5b" stroke-width="8"/><path d="M18 85 A 32 32 0 0 1 82 85" fill="none" stroke="#ffa552" stroke-width="8"/><path d="M26 85 A 24 24 0 0 1 74 85" fill="none" stroke="#ffe24d" stroke-width="8"/><path d="M34 85 A 16 16 0 0 1 66 85" fill="none" stroke="#5bd66c" stroke-width="8"/><path d="M42 85 A 8 8 0 0 1 58 85" fill="none" stroke="#4db5ff" stroke-width="8"/></svg>`;
+
+/* ============================================================
+   2. TEMPLATE GENERATORS
+   Each layout takes a theme style and returns a template.
+   ============================================================ */
+
+function layoutWedding(s) {
+    const p = s.palette, f = s.fonts;
+    return {
+        name: `${s.label} Wedding`,
+        meta: 'Wedding Invitation',
+        background: { type: 'gradient', value: p.bg },
+        elements: [
+            { type: 'sticker', sticker: 'frame', color: p.accent, x: 20, y: 20, width: 460, height: 660, rotation: 0 },
+            { type: 'sticker', sticker: 'divider', color: p.accent, x: 150, y: 70, width: 200, height: 30, rotation: 0 },
+            { type: 'text', content: 'Together with their families', x: 60, y: 110, width: 380, height: 30, rotation: 0, fontFamily: f.body, fontSize: 16, color: p.primary, bold: false, italic: true, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'Bride Name', x: 50, y: 155, width: 400, height: 70, rotation: 0, fontFamily: f.script, fontSize: 52, color: p.primary, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: '&', x: 50, y: 235, width: 400, height: 40, rotation: 0, fontFamily: f.heading, fontSize: 28, color: p.accent, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'Groom Name', x: 50, y: 280, width: 400, height: 70, rotation: 0, fontFamily: f.script, fontSize: 52, color: p.primary, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'sticker', sticker: 'divider', color: p.accent, x: 150, y: 365, width: 200, height: 30, rotation: 0 },
+            { type: 'text', content: 'request the pleasure of your company', x: 60, y: 405, width: 380, height: 25, rotation: 0, fontFamily: f.body, fontSize: 14, color: p.text, bold: false, italic: true, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'Saturday, 15th November 2026', x: 50, y: 445, width: 400, height: 30, rotation: 0, fontFamily: f.heading, fontSize: 17, color: p.primary, bold: true, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'at 6:00 PM onwards', x: 50, y: 480, width: 400, height: 24, rotation: 0, fontFamily: f.body, fontSize: 15, color: p.text, bold: false, italic: true, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'Grand Palace Hall', x: 50, y: 535, width: 400, height: 28, rotation: 0, fontFamily: f.heading, fontSize: 19, color: p.primary, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: '123 Royal Avenue\nCity Name, State 00000', x: 50, y: 568, width: 400, height: 45, rotation: 0, fontFamily: f.body, fontSize: 13, color: p.text, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'Reception to follow', x: 50, y: 640, width: 400, height: 22, rotation: 0, fontFamily: f.body, fontSize: 12, color: p.text, bold: false, italic: true, underline: false, textAlign: 'center' },
+        ]
+    };
+}
+
+function layoutBirthday(s) {
+    const p = s.palette, f = s.fonts;
+    return {
+        name: `${s.label} Birthday`,
+        meta: 'Birthday Party',
+        background: { type: 'gradient', value: p.bg },
+        elements: [
+            { type: 'sticker', sticker: s.stickerSet[0], color: p.accent, x: 30, y: 30, width: 70, height: 70, rotation: -15 },
+            { type: 'sticker', sticker: s.stickerSet[1], color: p.secondary, x: 400, y: 40, width: 60, height: 60, rotation: 20 },
+            { type: 'sticker', sticker: 'confetti', color: p.accent, x: 350, y: 120, width: 90, height: 60, rotation: 0 },
+            { type: 'text', content: "You're Invited to a", x: 50, y: 110, width: 400, height: 30, rotation: 0, fontFamily: f.body, fontSize: 16, color: p.text, bold: false, italic: true, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'BIRTHDAY', x: 30, y: 150, width: 440, height: 70, rotation: 0, fontFamily: f.heading, fontSize: 56, color: p.primary, bold: true, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'PARTY!', x: 30, y: 220, width: 440, height: 60, rotation: 0, fontFamily: f.heading, fontSize: 48, color: p.accent, bold: true, italic: false, underline: false, textAlign: 'center' },
+            { type: 'sticker', sticker: 'divider', color: p.accent, x: 150, y: 295, width: 200, height: 30, rotation: 0 },
+            { type: 'text', content: 'Please join us in celebrating', x: 50, y: 335, width: 400, height: 25, rotation: 0, fontFamily: f.body, fontSize: 14, color: p.text, bold: false, italic: true, underline: false, textAlign: 'center' },
+            { type: 'text', content: "Celebrant's Name", x: 30, y: 365, width: 440, height: 60, rotation: 0, fontFamily: f.script, fontSize: 44, color: p.primary, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: "Turning 10!", x: 50, y: 430, width: 400, height: 30, rotation: 0, fontFamily: f.heading, fontSize: 20, color: p.accent, bold: true, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'Saturday, 15th Nov 2026', x: 50, y: 490, width: 400, height: 25, rotation: 0, fontFamily: f.heading, fontSize: 16, color: p.primary, bold: true, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: '2:00 PM – 5:00 PM', x: 50, y: 520, width: 400, height: 22, rotation: 0, fontFamily: f.body, fontSize: 14, color: p.text, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'Fun Zone Playhouse', x: 50, y: 565, width: 400, height: 25, rotation: 0, fontFamily: f.heading, fontSize: 17, color: p.primary, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: '45 Garden Street\nCityville, ST 12345', x: 50, y: 595, width: 400, height: 40, rotation: 0, fontFamily: f.body, fontSize: 12, color: p.text, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'sticker', sticker: s.stickerSet[2], color: p.accent, x: 410, y: 600, width: 50, height: 50, rotation: 15 },
+            { type: 'sticker', sticker: s.stickerSet[0], color: p.secondary, x: 40, y: 600, width: 50, height: 50, rotation: -10 },
+        ]
+    };
+}
+
+function layoutModern(s) {
+    const p = s.palette, f = s.fonts;
+    return {
+        name: `${s.label} Modern`,
+        meta: 'Modern Card',
+        background: { type: 'gradient', value: `linear-gradient(135deg, ${p.primary} 0%, ${p.secondary} 100%)` },
+        elements: [
+            { type: 'text', content: 'SAVE THE DATE', x: 50, y: 60, width: 400, height: 25, rotation: 0, fontFamily: f.body, fontSize: 13, color: '#ffffff', bold: true, italic: false, underline: false, textAlign: 'center' },
+            { type: 'sticker', sticker: 'sparkle', color: p.accent, x: 200, y: 95, width: 100, height: 100, rotation: 0 },
+            { type: 'text', content: 'Names', x: 30, y: 210, width: 440, height: 70, rotation: 0, fontFamily: f.script, fontSize: 48, color: '#ffffff', bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: '15 . 11 . 2026', x: 50, y: 305, width: 400, height: 35, rotation: 0, fontFamily: f.heading, fontSize: 24, color: p.accent, bold: true, italic: false, underline: false, textAlign: 'center' },
+            { type: 'sticker', sticker: 'divider', color: p.accent, x: 150, y: 355, width: 200, height: 25, rotation: 0 },
+            { type: 'text', content: '6:00 PM', x: 50, y: 395, width: 400, height: 25, rotation: 0, fontFamily: f.heading, fontSize: 18, color: '#ffffff', bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'Venue Name', x: 50, y: 445, width: 400, height: 28, rotation: 0, fontFamily: f.heading, fontSize: 20, color: p.accent, bold: true, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: '123 Address Line\nCity, State 00000', x: 50, y: 480, width: 400, height: 40, rotation: 0, fontFamily: f.body, fontSize: 13, color: '#ffffff', bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'sticker', sticker: 'sparkle', color: p.accent, x: 200, y: 555, width: 100, height: 100, rotation: 0 },
+            { type: 'text', content: 'RSVP by 1st November', x: 50, y: 645, width: 400, height: 22, rotation: 0, fontFamily: f.body, fontSize: 12, color: '#ffffff', bold: false, italic: true, underline: false, textAlign: 'center' },
+        ]
+    };
+}
+
+function layoutElegant(s) {
+    const p = s.palette, f = s.fonts;
+    return {
+        name: `${s.label} Elegant`,
+        meta: 'Elegant Card',
+        background: { type: 'gradient', value: `linear-gradient(180deg, #ffffff 0%, ${p.accent}22 100%)` },
+        elements: [
+            { type: 'sticker', sticker: 'frame', color: p.accent, x: 25, y: 25, width: 450, height: 650, rotation: 0 },
+            { type: 'sticker', sticker: s.stickerSet[0], color: p.accent, x: 200, y: 60, width: 100, height: 100, rotation: 0 },
+            { type: 'text', content: 'With great joy', x: 50, y: 170, width: 400, height: 25, rotation: 0, fontFamily: f.script, fontSize: 22, color: p.primary, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'We invite you to celebrate', x: 50, y: 205, width: 400, height: 25, rotation: 0, fontFamily: f.body, fontSize: 14, color: p.text, bold: false, italic: true, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'Special Occasion', x: 30, y: 245, width: 440, height: 55, rotation: 0, fontFamily: f.heading, fontSize: 32, color: p.primary, bold: true, italic: false, underline: false, textAlign: 'center' },
+            { type: 'sticker', sticker: 'divider', color: p.accent, x: 150, y: 320, width: 200, height: 25, rotation: 0 },
+            { type: 'text', content: 'Honoring', x: 50, y: 360, width: 400, height: 22, rotation: 0, fontFamily: f.body, fontSize: 13, color: p.text, bold: false, italic: true, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'Guest of Honor', x: 30, y: 390, width: 440, height: 50, rotation: 0, fontFamily: f.script, fontSize: 36, color: p.accent, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: '15 November 2026 · 6:00 PM', x: 50, y: 460, width: 400, height: 25, rotation: 0, fontFamily: f.heading, fontSize: 15, color: p.primary, bold: true, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'The Grand Venue', x: 50, y: 505, width: 400, height: 25, rotation: 0, fontFamily: f.heading, fontSize: 18, color: p.primary, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: '123 Elegant Boulevard\nCity, State 00000', x: 50, y: 535, width: 400, height: 40, rotation: 0, fontFamily: f.body, fontSize: 13, color: p.text, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'sticker', sticker: s.stickerSet[1] || 'heart', color: p.secondary, x: 210, y: 590, width: 80, height: 80, rotation: 0 },
+            { type: 'text', content: 'Formal attire requested', x: 50, y: 640, width: 400, height: 22, rotation: 0, fontFamily: f.body, fontSize: 12, color: p.text, bold: false, italic: true, underline: false, textAlign: 'center' },
+        ]
+    };
+}
+
+function layoutCompact(s) {
+    const p = s.palette, f = s.fonts;
+    return {
+        name: `${s.label} Classic`,
+        meta: 'Classic Card',
+        background: { type: 'solid', value: p.bg.includes('gradient') ? '#ffffff' : p.bg },
+        elements: [
+            { type: 'sticker', sticker: 'sparkle', color: p.accent, x: 200, y: 40, width: 100, height: 80, rotation: 0 },
+            { type: 'text', content: 'You are cordially invited', x: 50, y: 130, width: 400, height: 28, rotation: 0, fontFamily: f.script, fontSize: 24, color: p.primary, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'sticker', sticker: 'divider', color: p.accent, x: 130, y: 175, width: 240, height: 25, rotation: 0 },
+            { type: 'text', content: 'Event Title', x: 30, y: 215, width: 440, height: 60, rotation: 0, fontFamily: f.heading, fontSize: 36, color: p.primary, bold: true, italic: false, underline: false, textAlign: 'center' },
+            { type: 'sticker', sticker: 'divider', color: p.accent, x: 130, y: 285, width: 240, height: 25, rotation: 0 },
+            { type: 'text', content: 'Hosted by', x: 50, y: 325, width: 400, height: 22, rotation: 0, fontFamily: f.body, fontSize: 13, color: p.text, bold: false, italic: true, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'Host Name', x: 30, y: 355, width: 440, height: 45, rotation: 0, fontFamily: f.script, fontSize: 32, color: p.accent, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'Date', x: 50, y: 420, width: 400, height: 22, rotation: 0, fontFamily: f.body, fontSize: 12, color: p.text, bold: false, italic: true, underline: false, textAlign: 'center' },
+            { type: 'text', content: '15th November 2026', x: 50, y: 445, width: 400, height: 28, rotation: 0, fontFamily: f.heading, fontSize: 18, color: p.primary, bold: true, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'Time', x: 50, y: 490, width: 400, height: 22, rotation: 0, fontFamily: f.body, fontSize: 12, color: p.text, bold: false, italic: true, underline: false, textAlign: 'center' },
+            { type: 'text', content: '6:00 PM onwards', x: 50, y: 515, width: 400, height: 25, rotation: 0, fontFamily: f.heading, fontSize: 16, color: p.primary, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'text', content: 'Venue Name\n123 Address, City', x: 50, y: 565, width: 400, height: 50, rotation: 0, fontFamily: f.body, fontSize: 13, color: p.text, bold: false, italic: false, underline: false, textAlign: 'center' },
+            { type: 'sticker', sticker: 'sparkle', color: p.accent, x: 200, y: 620, width: 100, height: 60, rotation: 180 },
+        ]
+    };
+}
+
+const LAYOUTS = [layoutWedding, layoutBirthday, layoutModern, layoutElegant, layoutCompact];
+
+function generateTemplates(themeKey) {
+    const style = THEME_STYLES[themeKey];
+    if (!style) return [];
+    return LAYOUTS.map((fn, i) => {
+        const t = fn(style);
+        t.id = `${themeKey}-${i}`;
+        t.theme = themeKey;
+        return t;
+    });
+}
+
+/* ============================================================
+   3. STATE
+   ============================================================ */
+
+const state = {
+    view: 'create',
+    theme: null,
+    template: null,
+    elements: [],
+    background: { type: 'solid', value: '#ffffff' },
+    selectedId: null,
+    editingId: null,
+    history: [],
+    historyIndex: -1,
+    nextId: 1,
+};
+
+/* ============================================================
+   4. DOM REFERENCES
+   ============================================================ */
+
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+const views = {
+    create: $('#view-create'),
+    templates: $('#view-templates'),
+    editor: $('#view-editor'),
+};
+const canvas = $('#invitation-canvas');
+const templatesGrid = $('#templates-grid');
+const propsEmpty = $('#props-empty');
+const propsContent = $('#props-content');
+
+/* ============================================================
+   5. VIEW SWITCHING
+   ============================================================ */
+
+function showView(name) {
+    Object.values(views).forEach(v => v.classList.remove('active'));
+    views[name].classList.add('active');
+    state.view = name;
+    window.scrollTo(0, 0);
+}
+
+/* ============================================================
+   6. TEMPLATE SELECTION
+   ============================================================ */
+
+function openTheme(themeKey) {
+    state.theme = themeKey;
+    const style = THEME_STYLES[themeKey];
+    $('#theme-title').textContent = style.label + ' Templates';
+    $('#theme-subtitle').textContent = style.subtitle;
+    const templates = generateTemplates(themeKey);
+    showView('templates');
+    // Render after view is visible so containers have real dimensions
+    renderTemplateGrid(templates);
+}
+
+function renderTemplateGrid(templates) {
+    templatesGrid.innerHTML = '';
+    templates.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'template-card';
+
+        const preview = document.createElement('div');
+        preview.className = 'template-preview';
+        const previewCanvas = document.createElement('div');
+        previewCanvas.className = 'preview-canvas';
+        renderTemplatePreview(previewCanvas, t);
+        preview.appendChild(previewCanvas);
+
+        const info = document.createElement('div');
+        info.className = 'template-info';
+        info.innerHTML = `
+            <div class="template-name">${t.name}</div>
+            <div class="template-meta">${t.meta}</div>
+            <button class="choose-btn" data-tid="${t.id}">Choose Template</button>
+        `;
+
+        card.appendChild(preview);
+        card.appendChild(info);
+        templatesGrid.appendChild(card);
+
+        info.querySelector('.choose-btn').addEventListener('click', () => {
+            openEditor(t);
+        });
+    });
+}
+
+// Render a scaled-down preview of the template
+function renderTemplatePreview(container, template) {
+    container.style.background = backgroundToCss(template.background);
+    container.style.position = 'relative';
+    container.style.overflow = 'hidden';
+    // Scale: preview is ~container size; template designed for 500x700
+    const scaleX = container.clientWidth / 500 || 0.5;
+    const scaleY = container.clientHeight / 700 || 0.5;
+    const scale = Math.min(scaleX, scaleY) || 0.5;
+    // Use transform scale on a 500x700 stage
+    const stage = document.createElement('div');
+    stage.style.position = 'absolute';
+    stage.style.left = '50%';
+    stage.style.top = '50%';
+    stage.style.width = '500px';
+    stage.style.height = '700px';
+    stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    stage.style.transformOrigin = 'center center';
+    template.elements.forEach(el => {
+        const node = buildElementNode(el);
+        node.style.pointerEvents = 'none';
+        stage.appendChild(node);
+    });
+    container.innerHTML = '';
+    container.appendChild(stage);
+}
+
+/* ============================================================
+   7. EDITOR — OPEN & RENDER
+   ============================================================ */
+
+function openEditor(template) {
+    state.template = template;
+    state.elements = deepClone(template.elements);
+    state.background = deepClone(template.background);
+    state.selectedId = null;
+    state.editingId = null;
+    state.history = [];
+    state.historyIndex = -1;
+    state.nextId = 1;
+    // Assign unique IDs
+    state.elements.forEach(el => { el.id = `el-${state.nextId++}`; });
+    $('#editor-template-name').textContent = template.name;
+    renderCanvas();
+    renderStickerGrid();
+    renderBgPalette();
+    renderTextColorSwatches();
+    saveHistory();
+    showView('editor');
+}
+
+function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+}
+
+function renderCanvas() {
+    canvas.style.background = backgroundToCss(state.background);
+    canvas.innerHTML = '';
+    state.elements.forEach(el => {
+        const node = buildElementNode(el);
+        if (el.id === state.selectedId) {
+            node.classList.add('selected');
+            addHandles(node);
+        }
+        canvas.appendChild(node);
+    });
+    updatePropsPanel();
+}
+
+function backgroundToCss(bg) {
+    if (!bg) return '#ffffff';
+    if (bg.type === 'solid') return bg.value;
+    if (bg.type === 'gradient') return bg.value;
+    if (bg.type === 'image') return `url("${bg.value}") center/cover no-repeat`;
+    return '#ffffff';
+}
+
+/* ---------- Build an element DOM node from data ---------- */
+function buildElementNode(el) {
+    const node = document.createElement('div');
+    node.className = 'inv-element';
+    node.dataset.id = el.id;
+    node.style.left = el.x + 'px';
+    node.style.top = el.y + 'px';
+    node.style.width = el.width + 'px';
+    node.style.height = el.height + 'px';
+    node.style.transform = `rotate(${el.rotation || 0}deg)`;
+    node.style.opacity = el.opacity != null ? el.opacity : 1;
+
+    if (el.type === 'text') {
+        const inner = document.createElement('div');
+        inner.className = 'inv-text';
+        inner.textContent = el.content || '';
+        inner.style.fontFamily = el.fontFamily || 'Montserrat';
+        inner.style.fontSize = (el.fontSize || 16) + 'px';
+        inner.style.color = el.color || '#000';
+        inner.style.fontWeight = el.bold ? '700' : '400';
+        inner.style.fontStyle = el.italic ? 'italic' : 'normal';
+        inner.style.textDecoration = el.underline ? 'underline' : 'none';
+        inner.style.textAlign = el.textAlign || 'center';
+        inner.style.whiteSpace = 'pre-wrap';
+        node.appendChild(inner);
+    } else if (el.type === 'image') {
+        const img = document.createElement('img');
+        img.className = 'inv-image';
+        if (el.circle) img.classList.add('circle');
+        if (el.bordered) img.classList.add('bordered');
+        img.src = el.src;
+        img.draggable = false;
+        node.appendChild(img);
+    } else if (el.type === 'sticker') {
+        const stickerDiv = document.createElement('div');
+        stickerDiv.className = 'inv-sticker';
+        const color = el.color || '#d4af37';
+        const svgFn = STICKERS[el.sticker];
+        if (svgFn) {
+            stickerDiv.innerHTML = svgFn(color);
+        }
+        node.appendChild(stickerDiv);
+    }
+    return node;
+}
+
+/* ============================================================
+   8. SELECTION & HANDLES
+   ============================================================ */
+
+function selectElement(id) {
+    // Preserve text content if currently editing a different element
+    if (state.editingId && state.editingId !== id) {
+        finishEditing();
+    }
+    state.selectedId = id;
+    state.editingId = null;
+    renderCanvas();
+}
+
+function deselectAll() {
+    if (state.editingId) {
+        finishEditing();
+    }
+    state.selectedId = null;
+    renderCanvas();
+}
+
+function addHandles(node) {
+    const handles = ['tl','tr','bl','br','tm','bm','lm','rm','rot'];
+    handles.forEach(h => {
+        const handle = document.createElement('div');
+        handle.className = `handle ${h}`;
+        handle.dataset.handle = h;
+        node.appendChild(handle);
+    });
+}
+
+/* ============================================================
+   9. DRAG / RESIZE / ROTATE
+   ============================================================ */
+
+function getCanvasPoint(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+    };
+}
+
+function startDrag(e, el) {
+    if (state.editingId === el.id) return; // don't drag while editing
+    e.preventDefault();
+    e.stopPropagation();
+    selectElement(el.id);
+    const startX = el.x, startY = el.y;
+    const startPt = getCanvasPoint(e);
+    let moved = false;
+
+    function onMove(ev) {
+        const pt = getCanvasPoint(ev);
+        const dx = pt.x - startPt.x;
+        const dy = pt.y - startPt.y;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
+        el.x = startX + dx;
+        el.y = startY + dy;
+        // Constrain within canvas (allow some overflow)
+        const node = canvas.querySelector(`[data-id="${el.id}"]`);
+        if (node) {
+            node.style.left = el.x + 'px';
+            node.style.top = el.y + 'px';
+        }
+    }
+    function onUp() {
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+        if (moved) saveHistory();
+    }
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+}
+
+function startResize(e, el, handleType) {
+    e.preventDefault();
+    e.stopPropagation();
+    const startX = el.x, startY = el.y;
+    const startW = el.width, startH = el.height;
+    const rot = (el.rotation || 0) * Math.PI / 180;
+    const cos = Math.cos(rot), sin = Math.sin(rot);
+    const startCx = startX + startW / 2;
+    const startCy = startY + startH / 2;
+
+    // Anchor = opposite point of the handle (in element-local coords from top-left)
+    const anchorMap = {
+        tl: [startW, startH], tr: [0, startH], bl: [startW, 0], br: [0, 0],
+        tm: [startW/2, startH], bm: [startW/2, 0], lm: [startW, startH/2], rm: [0, startH/2]
+    };
+    const aL = anchorMap[handleType];
+    const ax = aL[0] - startW/2, ay = aL[1] - startH/2;
+    const anchorX = startCx + ax * cos - ay * sin;
+    const anchorY = startCy + ax * sin + ay * cos;
+
+    function onMove(ev) {
+        const pt = getCanvasPoint(ev);
+        const dx = pt.x - anchorX;
+        const dy = pt.y - anchorY;
+        // Convert to local
+        const localDx = dx * cos + dy * sin;
+        const localDy = -dx * sin + dy * cos;
+
+        let newW = startW, newH = startH;
+        if (handleType === 'br') { newW = Math.max(20, localDx); newH = Math.max(20, localDy); }
+        else if (handleType === 'bl') { newW = Math.max(20, -localDx); newH = Math.max(20, localDy); }
+        else if (handleType === 'tr') { newW = Math.max(20, localDx); newH = Math.max(20, -localDy); }
+        else if (handleType === 'tl') { newW = Math.max(20, -localDx); newH = Math.max(20, -localDy); }
+        else if (handleType === 'rm' || handleType === 'lm') { newW = Math.max(20, handleType === 'rm' ? localDx : -localDx); }
+        else if (handleType === 'bm' || handleType === 'tm') { newH = Math.max(20, handleType === 'bm' ? localDy : -localDy); }
+
+        // Anchor offset from center in local coords (where anchor sits relative to new center)
+        const offMap = {
+            tl: [newW/2, newH/2], tr: [-newW/2, newH/2], bl: [newW/2, -newH/2], br: [-newW/2, -newH/2],
+            tm: [0, newH/2], bm: [0, -newH/2], lm: [newW/2, 0], rm: [-newW/2, 0]
+        };
+        const o = offMap[handleType];
+        const newCx = anchorX - (o[0] * cos - o[1] * sin);
+        const newCy = anchorY - (o[0] * sin + o[1] * cos);
+
+        el.width = newW;
+        el.height = newH;
+        el.x = newCx - newW/2;
+        el.y = newCy - newH/2;
+
+        const node = canvas.querySelector(`[data-id="${el.id}"]`);
+        if (node) {
+            node.style.left = el.x + 'px';
+            node.style.top = el.y + 'px';
+            node.style.width = el.width + 'px';
+            node.style.height = el.height + 'px';
+        }
+        updatePropsPanel();
+    }
+    function onUp() {
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+        saveHistory();
+    }
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+}
+
+function startRotate(e, el) {
+    e.preventDefault();
+    e.stopPropagation();
+    const cx = el.x + el.width / 2;
+    const cy = el.y + el.height / 2;
+
+    function onMove(ev) {
+        const pt = getCanvasPoint(ev);
+        const angle = Math.atan2(pt.y - cy, pt.x - cx) * 180 / Math.PI + 90;
+        el.rotation = Math.round(angle);
+        const node = canvas.querySelector(`[data-id="${el.id}"]`);
+        if (node) node.style.transform = `rotate(${el.rotation}deg)`;
+        updatePropsPanel();
+    }
+    function onUp() {
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+        saveHistory();
+    }
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+}
+
+/* ============================================================
+   10. TEXT EDITING (double-click)
+   ============================================================ */
+
+function startEditing(el) {
+    if (el.type !== 'text') return;
+    state.editingId = el.id;
+    state.selectedId = el.id;
+    renderCanvas();
+    const node = canvas.querySelector(`[data-id="${el.id}"]`);
+    if (!node) return;
+    const inner = node.querySelector('.inv-text');
+    if (!inner) return;
+    node.classList.add('editing');
+    inner.setAttribute('contenteditable', 'true');
+    inner.focus();
+    // Select all text
+    const range = document.createRange();
+    range.selectNodeContents(inner);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+
+    function onBlur() {
+        finishEditing();
+    }
+    function onKey(ev) {
+        if (ev.key === 'Escape') {
+            ev.preventDefault();
+            finishEditing();
+        }
+        ev.stopPropagation(); // don't trigger global shortcuts
+    }
+    inner.addEventListener('blur', onBlur);
+    inner.addEventListener('keydown', onKey);
+    inner._editHandlers = { onBlur, onKey };
+}
+
+function finishEditing() {
+    const el = getElement(state.editingId);
+    if (!el) { state.editingId = null; return; }
+    const node = canvas.querySelector(`[data-id="${el.id}"]`);
+    if (node) {
+        const inner = node.querySelector('.inv-text');
+        if (inner) {
+            el.content = inner.textContent;
+            inner.removeAttribute('contenteditable');
+            inner.removeEventListener('blur', inner._editHandlers?.onBlur);
+            inner.removeEventListener('keydown', inner._editHandlers?.onKey);
+            node.classList.remove('editing');
+        }
+    }
+    state.editingId = null;
+    saveHistory();
+}
+
+function getElement(id) {
+    return state.elements.find(e => e.id === id);
+}
+
+/* ============================================================
+   11. PROPERTIES PANEL
+   ============================================================ */
+
+function updatePropsPanel() {
+    const el = getElement(state.selectedId);
+    if (!el) {
+        propsEmpty.style.display = '';
+        propsContent.style.display = 'none';
+        return;
+    }
+    propsEmpty.style.display = 'none';
+    propsContent.style.display = '';
+
+    const isText = el.type === 'text';
+    const isImage = el.type === 'image';
+    $('#text-props').style.display = isText ? '' : 'none';
+    $('#image-props').style.display = isImage ? '' : 'none';
+
+    if (isText) {
+        $('#prop-text-content').value = el.content || '';
+        $('#prop-font-family').value = el.fontFamily || 'Montserrat';
+        $('#prop-font-size').value = el.fontSize || 16;
+        $('#prop-font-size-val').textContent = el.fontSize || 16;
+        $('#prop-bold').classList.toggle('active', !!el.bold);
+        $('#prop-italic').classList.toggle('active', !!el.italic);
+        $('#prop-underline').classList.toggle('active', !!el.underline);
+        $$('.prop-align').forEach(b => b.classList.toggle('active', b.dataset.align === (el.textAlign || 'center')));
+        $('#prop-text-color').value = normalizeColor(el.color || '#000000');
+    }
+
+    if (isImage) {
+        $('#prop-img-circle').classList.toggle('active', !!el.circle);
+        $('#prop-img-border').classList.toggle('active', !!el.bordered);
+    }
+
+    $('#prop-rotation').value = el.rotation || 0;
+    $('#prop-rotation-val').textContent = (el.rotation || 0) + '°';
+    $('#prop-width').value = Math.round(el.width);
+    $('#prop-height').value = Math.round(el.height);
+    $('#prop-opacity').value = Math.round((el.opacity != null ? el.opacity : 1) * 100);
+    $('#prop-opacity-val').textContent = Math.round((el.opacity != null ? el.opacity : 1) * 100) + '%';
+}
+
+function normalizeColor(c) {
+    if (!c) return '#000000';
+    if (c.length === 4 && c[0] === '#') {
+        return '#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3];
+    }
+    return c;
+}
+
+function bindPropsHandlers() {
+    // Text content
+    $('#prop-text-content').addEventListener('input', (e) => {
+        const el = getElement(state.selectedId);
+        if (!el || el.type !== 'text') return;
+        el.content = e.target.value;
+        const node = canvas.querySelector(`[data-id="${el.id}"] .inv-text`);
+        if (node) node.textContent = el.content;
+    });
+    $('#prop-text-content').addEventListener('change', saveHistory);
+
+    // Font family
+    $('#prop-font-family').addEventListener('change', (e) => {
+        const el = getElement(state.selectedId);
+        if (!el || el.type !== 'text') return;
+        el.fontFamily = e.target.value;
+        renderElementOnly(el);
+        saveHistory();
+    });
+
+    // Font size
+    $('#prop-font-size').addEventListener('input', (e) => {
+        const el = getElement(state.selectedId);
+        if (!el || el.type !== 'text') return;
+        el.fontSize = parseInt(e.target.value, 10);
+        $('#prop-font-size-val').textContent = el.fontSize;
+        renderElementOnly(el);
+    });
+    $('#prop-font-size').addEventListener('change', saveHistory);
+
+    // Bold / Italic / Underline
+    $('#prop-bold').addEventListener('click', () => {
+        const el = getElement(state.selectedId);
+        if (!el || el.type !== 'text') return;
+        el.bold = !el.bold;
+        renderElementOnly(el);
+        updatePropsPanel();
+        saveHistory();
+    });
+    $('#prop-italic').addEventListener('click', () => {
+        const el = getElement(state.selectedId);
+        if (!el || el.type !== 'text') return;
+        el.italic = !el.italic;
+        renderElementOnly(el);
+        updatePropsPanel();
+        saveHistory();
+    });
+    $('#prop-underline').addEventListener('click', () => {
+        const el = getElement(state.selectedId);
+        if (!el || el.type !== 'text') return;
+        el.underline = !el.underline;
+        renderElementOnly(el);
+        updatePropsPanel();
+        saveHistory();
+    });
+
+    // Alignment
+    $$('.prop-align').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const el = getElement(state.selectedId);
+            if (!el || el.type !== 'text') return;
+            el.textAlign = btn.dataset.align;
+            renderElementOnly(el);
+            updatePropsPanel();
+            saveHistory();
+        });
+    });
+
+    // Text color
+    $('#prop-text-color').addEventListener('input', (e) => {
+        const el = getElement(state.selectedId);
+        if (!el || el.type !== 'text') return;
+        el.color = e.target.value;
+        renderElementOnly(el);
+    });
+    $('#prop-text-color').addEventListener('change', saveHistory);
+
+    // Rotation
+    $('#prop-rotation').addEventListener('input', (e) => {
+        const el = getElement(state.selectedId);
+        if (!el) return;
+        el.rotation = parseInt(e.target.value, 10);
+        $('#prop-rotation-val').textContent = el.rotation + '°';
+        const node = canvas.querySelector(`[data-id="${el.id}"]`);
+        if (node) node.style.transform = `rotate(${el.rotation}deg)`;
+    });
+    $('#prop-rotation').addEventListener('change', saveHistory);
+
+    // Width / Height
+    $('#prop-width').addEventListener('change', (e) => {
+        const el = getElement(state.selectedId);
+        if (!el) return;
+        el.width = Math.max(20, parseInt(e.target.value, 10) || 20);
+        renderElementOnly(el);
+        saveHistory();
+    });
+    $('#prop-height').addEventListener('change', (e) => {
+        const el = getElement(state.selectedId);
+        if (!el) return;
+        el.height = Math.max(20, parseInt(e.target.value, 10) || 20);
+        renderElementOnly(el);
+        saveHistory();
+    });
+
+    // Opacity
+    $('#prop-opacity').addEventListener('input', (e) => {
+        const el = getElement(state.selectedId);
+        if (!el) return;
+        el.opacity = parseInt(e.target.value, 10) / 100;
+        $('#prop-opacity-val').textContent = e.target.value + '%';
+        const node = canvas.querySelector(`[data-id="${el.id}"]`);
+        if (node) node.style.opacity = el.opacity;
+    });
+    $('#prop-opacity').addEventListener('change', saveHistory);
+
+    // Layer
+    $$('.prop-layer').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const el = getElement(state.selectedId);
+            if (!el) return;
+            const idx = state.elements.indexOf(el);
+            if (btn.dataset.layer === 'front') {
+                state.elements.splice(idx, 1);
+                state.elements.push(el);
+            } else {
+                state.elements.splice(idx, 1);
+                state.elements.unshift(el);
+            }
+            renderCanvas();
+            selectElement(el.id);
+            saveHistory();
+        });
+    });
+
+    // Image properties
+    $('#prop-replace-image').addEventListener('click', () => {
+        const el = getElement(state.selectedId);
+        if (!el || el.type !== 'image') return;
+        const input = $('#image-upload-input');
+        input.onchange = () => {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                el.src = ev.target.result;
+                renderElementOnly(el);
+                saveHistory();
+            };
+            reader.readAsDataURL(file);
+            input.value = '';
+        };
+        input.click();
+    });
+    $('#prop-img-circle').addEventListener('click', () => {
+        const el = getElement(state.selectedId);
+        if (!el || el.type !== 'image') return;
+        el.circle = !el.circle;
+        renderElementOnly(el);
+        updatePropsPanel();
+        saveHistory();
+    });
+    $('#prop-img-border').addEventListener('click', () => {
+        const el = getElement(state.selectedId);
+        if (!el || el.type !== 'image') return;
+        el.bordered = !el.bordered;
+        renderElementOnly(el);
+        updatePropsPanel();
+        saveHistory();
+    });
+}
+
+// Re-render only one element's DOM (keeps selection visual)
+function renderElementOnly(el) {
+    const oldNode = canvas.querySelector(`[data-id="${el.id}"]`);
+    if (!oldNode) return;
+    const newNode = buildElementNode(el);
+    if (el.id === state.selectedId) {
+        newNode.classList.add('selected');
+        addHandles(newNode);
+    }
+    oldNode.replaceWith(newNode);
+}
+
+/* ============================================================
+   12. TOOLBAR ACTIONS
+   ============================================================ */
+
+function addTextElement(preset) {
+    const style = THEME_STYLES[state.theme] || THEME_STYLES['gold'];
+    const presets = {
+        text: { content: 'Your Text Here', fontFamily: style.fonts.body, fontSize: 18, color: style.palette.text },
+        heading: { content: 'Heading', fontFamily: style.fonts.heading, fontSize: 36, color: style.palette.primary, bold: true },
+        name: { content: 'Name Here', fontFamily: style.fonts.script, fontSize: 42, color: style.palette.primary },
+        date: { content: '15th November 2026', fontFamily: style.fonts.heading, fontSize: 18, color: style.palette.primary, bold: true },
+        venue: { content: 'Venue Name\n123 Address, City', fontFamily: style.fonts.body, fontSize: 14, color: style.palette.text },
+    };
+    const p = presets[preset] || presets.text;
+    const el = {
+        id: `el-${state.nextId++}`,
+        type: 'text',
+        x: 100, y: 100 + state.elements.length * 10,
+        width: 300, height: 50,
+        rotation: 0,
+        opacity: 1,
+        bold: false, italic: false, underline: false, textAlign: 'center',
+        ...p,
+    };
+    state.elements.push(el);
+    renderCanvas();
+    selectElement(el.id);
+    saveHistory();
+}
+
+function addImageElement(src) {
+    const img = new Image();
+    img.onload = () => {
+        let w = img.naturalWidth, h = img.naturalHeight;
+        const maxW = 300, maxH = 300;
+        const ratio = Math.min(maxW / w, maxH / h, 1);
+        w = Math.round(w * ratio);
+        h = Math.round(h * ratio);
+        const el = {
+            id: `el-${state.nextId++}`,
+            type: 'image',
+            src: src,
+            x: (500 - w) / 2,
+            y: (700 - h) / 2,
+            width: w, height: h,
+            rotation: 0,
+            opacity: 1,
+            circle: false, bordered: false,
+        };
+        state.elements.push(el);
+        renderCanvas();
+        selectElement(el.id);
+        saveHistory();
+    };
+    img.src = src;
+}
+
+function addStickerElement(stickerKey) {
+    const style = THEME_STYLES[state.theme] || THEME_STYLES['gold'];
+    const color = style.palette.accent;
+    const el = {
+        id: `el-${state.nextId++}`,
+        type: 'sticker',
+        sticker: stickerKey,
+        color: color,
+        x: 200, y: 200,
+        width: 80, height: 80,
+        rotation: 0,
+        opacity: 1,
+    };
+    state.elements.push(el);
+    renderCanvas();
+    selectElement(el.id);
+    saveHistory();
+}
+
+function setBackground(type, value) {
+    state.background = { type, value };
+    canvas.style.background = backgroundToCss(state.background);
+    saveHistory();
+}
+
+/* ============================================================
+   13. HISTORY (UNDO / REDO)
+   ============================================================ */
+
+function saveHistory() {
+    // Trim future history if we're not at the end
+    state.history = state.history.slice(0, state.historyIndex + 1);
+    const snapshot = {
+        elements: deepClone(state.elements),
+        background: deepClone(state.background),
+    };
+    state.history.push(snapshot);
+    // Cap history size
+    if (state.history.length > 50) state.history.shift();
+    state.historyIndex = state.history.length - 1;
+    updateHistoryButtons();
+}
+
+function undo() {
+    if (state.historyIndex <= 0) return;
+    state.historyIndex--;
+    applySnapshot(state.history[state.historyIndex]);
+    updateHistoryButtons();
+}
+
+function redo() {
+    if (state.historyIndex >= state.history.length - 1) return;
+    state.historyIndex++;
+    applySnapshot(state.history[state.historyIndex]);
+    updateHistoryButtons();
+}
+
+function applySnapshot(snap) {
+    state.elements = deepClone(snap.elements);
+    state.background = deepClone(snap.background);
+    state.selectedId = null;
+    state.editingId = null;
+    renderCanvas();
+}
+
+function updateHistoryButtons() {
+    $('#undo-btn').disabled = state.historyIndex <= 0;
+    $('#redo-btn').disabled = state.historyIndex >= state.history.length - 1;
+}
+
+/* ============================================================
+   14. DELETE
+   ============================================================ */
+
+function deleteSelected() {
+    if (!state.selectedId) return;
+    const idx = state.elements.findIndex(e => e.id === state.selectedId);
+    if (idx === -1) return;
+    state.elements.splice(idx, 1);
+    state.selectedId = null;
+    renderCanvas();
+    saveHistory();
+}
+
+/* ============================================================
+   15. DOWNLOAD — IMAGE & PDF
+   ============================================================ */
+
+function downloadImage() {
+    // Temporarily deselect so handles aren't captured
+    const prevSelected = state.selectedId;
+    state.selectedId = null;
+    state.editingId = null;
+    renderCanvas();
+
+    showToast('Generating image...');
+
+    html2canvas(canvas, {
+        backgroundColor: null,
+        scale: 2,
+        useCORS: true,
+        logging: false,
+    }).then(c => {
+        const link = document.createElement('a');
+        link.download = `mayura-invitation-${Date.now()}.png`;
+        link.href = c.toDataURL('image/png');
+        link.click();
+        state.selectedId = prevSelected;
+        renderCanvas();
+        showToast('Image downloaded!');
+    }).catch(err => {
+        console.error(err);
+        showToast('Download failed. Please try again.');
+        state.selectedId = prevSelected;
+        renderCanvas();
+    });
+}
+
+function downloadPDF() {
+    const prevSelected = state.selectedId;
+    state.selectedId = null;
+    state.editingId = null;
+    renderCanvas();
+
+    showToast('Generating PDF...');
+
+    html2canvas(canvas, {
+        backgroundColor: null,
+        scale: 2,
+        useCORS: true,
+        logging: false,
+    }).then(c => {
+        const { jsPDF } = window.jspdf;
+        // Canvas is 500x700 px → portrait
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: [500, 700] });
+        const imgData = c.toDataURL('image/png');
+        pdf.addImage(imgData, 'PNG', 0, 0, 500, 700);
+        pdf.save(`mayura-invitation-${Date.now()}.pdf`);
+        state.selectedId = prevSelected;
+        renderCanvas();
+        showToast('PDF downloaded!');
+    }).catch(err => {
+        console.error(err);
+        showToast('PDF download failed. Please try again.');
+        state.selectedId = prevSelected;
+        renderCanvas();
+    });
+}
+
+/* ============================================================
+   16. TOAST NOTIFICATION
+   ============================================================ */
+
+function showToast(msg) {
+    let toast = $('#app-toast');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'app-toast';
+        toast.style.cssText = 'position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#2d2d2d;color:#fff;padding:12px 24px;border-radius:8px;font-size:14px;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.3);opacity:0;transition:opacity 0.3s;';
+        document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.style.opacity = '1';
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => { toast.style.opacity = '0'; }, 2200);
+}
+
+/* ============================================================
+   17. PALETTE & SWATCH RENDERING
+   ============================================================ */
+
+function renderStickerGrid() {
+    const style = THEME_STYLES[state.theme] || THEME_STYLES['gold'];
+    const grid = $('#sticker-grid');
+    grid.innerHTML = '';
+    const stickers = Array.from(new Set([...STICKER_BUTTONS, ...style.stickerSet]));
+    stickers.forEach(key => {
+        const fn = STICKERS[key];
+        if (!fn) return;
+        const item = document.createElement('div');
+        item.className = 'sticker-item';
+        item.innerHTML = fn(style.palette.accent);
+        item.title = key;
+        item.addEventListener('click', () => addStickerElement(key));
+        grid.appendChild(item);
+    });
+}
+
+function renderBgPalette() {
+    const palette = $('#bg-palette');
+    palette.innerHTML = '';
+    const swatches = getBgSwatches(state.theme);
+    swatches.forEach(sw => {
+        const item = document.createElement('div');
+        item.className = 'bg-swatch';
+        item.style.background = sw;
+        item.title = sw;
+        item.addEventListener('click', () => {
+            // Determine type
+            const type = sw.includes('gradient') ? 'gradient' : 'solid';
+            setBackground(type, sw);
+        });
+        palette.appendChild(item);
+    });
+}
+
+function renderTextColorSwatches() {
+    const cont = $('#text-color-swatches');
+    cont.innerHTML = '';
+    const style = THEME_STYLES[state.theme] || THEME_STYLES['gold'];
+    const colors = Array.from(new Set([
+        ...TEXT_SWATCHES,
+        style.palette.primary, style.palette.accent, style.palette.secondary, style.palette.text, '#ffffff',
+    ]));
+    colors.forEach(c => {
+        const sw = document.createElement('div');
+        sw.className = 'color-swatch';
+        sw.style.background = c;
+        sw.title = c;
+        sw.addEventListener('click', () => {
+            const el = getElement(state.selectedId);
+            if (!el || el.type !== 'text') return;
+            el.color = c;
+            $('#prop-text-color').value = normalizeColor(c);
+            renderElementOnly(el);
+            saveHistory();
+        });
+        cont.appendChild(sw);
+    });
+}
+
+/* ============================================================
+   18. EVENT BINDINGS & INIT
+   ============================================================ */
+
+function bindEvents() {
+    // Theme buttons (both groups)
+    $$('.theme-btn').forEach(btn => {
+        btn.addEventListener('click', () => openTheme(btn.dataset.theme));
+    });
+
+    // Back buttons
+    $('#back-to-create').addEventListener('click', () => showView('create'));
+    $('#back-to-templates').addEventListener('click', () => showView('templates'));
+
+    // Topbar buttons
+    $('#undo-btn').addEventListener('click', undo);
+    $('#redo-btn').addEventListener('click', redo);
+    $('#delete-btn').addEventListener('click', deleteSelected);
+    $('#download-image').addEventListener('click', downloadImage);
+    $('#download-pdf').addEventListener('click', downloadPDF);
+
+    // Tool panel buttons
+    $$('.tool-btn').forEach(btn => {
+        const action = btn.dataset.action;
+        btn.addEventListener('click', () => {
+            switch (action) {
+                case 'add-text': addTextElement('text'); break;
+                case 'add-heading': addTextElement('heading'); break;
+                case 'add-name': addTextElement('name'); break;
+                case 'add-date': addTextElement('date'); break;
+                case 'add-venue': addTextElement('venue'); break;
+                case 'upload-image':
+                    $('#image-upload-input').click();
+                    break;
+                case 'bg-solid':
+                    setBackground('solid', '#ffffff');
+                    break;
+                case 'bg-gradient': {
+                    const style = THEME_STYLES[state.theme] || THEME_STYLES['gold'];
+                    setBackground('gradient', style.palette.bg);
+                    break;
+                }
+                case 'bg-image':
+                    $('#bg-upload-input').click();
+                    break;
+            }
+        });
+    });
+
+    // Image upload input
+    $('#image-upload-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => addImageElement(ev.target.result);
+        reader.readAsDataURL(file);
+        e.target.value = '';
+    });
+
+    // Background image upload
+    $('#bg-upload-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => setBackground('image', ev.target.result);
+        reader.readAsDataURL(file);
+        e.target.value = '';
+    });
+
+    // Canvas interactions (delegation)
+    canvas.addEventListener('mousedown', (e) => {
+        // Click on handle?
+        const handle = e.target.closest('.handle');
+        if (handle) {
+            const node = handle.closest('.inv-element');
+            const id = node?.dataset.id;
+            const el = getElement(id);
+            if (!el) return;
+            if (handle.dataset.handle === 'rot') {
+                startRotate(e, el);
+            } else {
+                startResize(e, el, handle.dataset.handle);
+            }
+            return;
+        }
+        // Click on element
+        const elNode = e.target.closest('.inv-element');
+        if (elNode) {
+            const id = elNode.dataset.id;
+            const el = getElement(id);
+            if (!el) return;
+            if (state.editingId === id) return; // already editing
+            selectElement(id);
+            startDrag(e, el);
+            return;
+        }
+        // Click on empty canvas area — deselect
+        if (e.target === canvas) {
+            deselectAll();
+        }
+    });
+
+    // Double-click to edit text
+    canvas.addEventListener('dblclick', (e) => {
+        const elNode = e.target.closest('.inv-element');
+        if (!elNode) return;
+        const id = elNode.dataset.id;
+        const el = getElement(id);
+        if (!el || el.type !== 'text') return;
+        startEditing(el);
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+        if (state.view !== 'editor') return;
+        const isEditing = state.editingId != null;
+        const target = e.target;
+        const isInput = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable;
+
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+            e.preventDefault();
+            undo();
+            return;
+        }
+        if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))) {
+            e.preventDefault();
+            redo();
+            return;
+        }
+        if (isInput || isEditing) return;
+
+        if (e.key === 'Delete' || e.key === 'Backspace') {
+            e.preventDefault();
+            deleteSelected();
+        } else if (e.key === 'Escape') {
+            deselectAll();
+        }
+    });
+
+    // Re-render template previews when window resizes
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            if (state.view === 'templates') {
+                const style = THEME_STYLES[state.theme];
+                if (style) {
+                    const templates = generateTemplates(state.theme);
+                    renderTemplateGrid(templates);
+                }
+            }
+        }, 200);
+    });
+
+    // Bind properties panel
+    bindPropsHandlers();
+}
+
+function init() {
+    bindEvents();
+    updateHistoryButtons();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}
+
+})();
+
+</script>
+
+    
+</body>
+</html>

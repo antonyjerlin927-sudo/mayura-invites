@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Invitation Order - Mayura Invites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&family=Zilla+Slab:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="birthday-order.css">
+</head>
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <!-- <header class="site-header">
+        <div class="header-container">
+            <a href="index.html" class="brand-logo">
+                <span class="brand-monogram">M</span>
+                <span class="brand-name">Mayura Invites</span>
+            </a>
+            <nav class="site-nav">
+                <a href="index.html">Home</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="birthday-invitations.html">Birthday</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header> -->
+
+    <!-- ============ ORDER PAGE ============ -->
+    <main class="order-page" id="orderPage">
+
+        <div class="page-title-block">
+            <span class="page-eyebrow">Mayura Invites</span>
+            <h1>Birthday Invitation Order</h1>
+            <p>Customize your perfect birthday invitation with elegant designs</p>
+            <div class="title-divider">
+                <span class="divider-line"></span>
+                <span class="divider-diamond"></span>
+                <span class="divider-line"></span>
+            </div>
+        </div>
+
+        <div class="order-container">
+
+            <!-- ===== LEFT: Selected Invitation Preview + Summary ===== -->
+            <section class="invitation-preview" aria-label="Selected invitation preview">
+
+                <div class="preview-card">
+                    <!-- <div class="image-frame">
+                        <img id="selectedImage" src="" alt="Selected Birthday Invitation">
+                        <div class="image-placeholder" id="imagePlaceholder">
+                            <div class="placeholder-monogram">M</div>
+                            <span>Mayura Invites</span>
+                            <em>Birthday Collection</em>
+                        </div>
+                    </div> -->
+
+                    <div class="invitation-info">
+                        <span class="info-label">Selected Design</span>
+                        <h2 id="selectedName">Birthday Invitation</h2>
+
+                        <div class="original-price-row">
+                            <span class="info-label">Original Price</span>
+                            <span class="original-price-value" id="originalPrice">₹0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary" id="orderSummary">
+                    <div class="summary-header">
+                        <h3>Order Summary</h3>
+                        <span class="summary-badge">Live</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span class="summary-label">Invitation</span>
+                        <span class="summary-value" id="summaryName">—</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span class="summary-label">Model</span>
+                        <span class="summary-value" id="summaryModel">—</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span class="summary-label">Price Per Invitation</span>
+                        <span class="summary-value" id="summaryPrice">₹0</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span class="summary-label">Quantity</span>
+                        <span class="summary-value" id="summaryQty">0</span>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-row total-row">
+                        <span class="summary-label">Total Price</span>
+                        <span class="summary-value total-value" id="summaryTotal">₹0</span>
+                    </div>
+                </div>
+
+                <a href="birthday-invitations.html" class="change-selection-btn">
+                    &larr; Change Invitation Selection
+                </a>
+            </section>
+
+            <!-- ===== RIGHT: Order Form ===== -->
+            <section class="order-form-section" aria-label="Birthday invitation order form">
+
+                <div class="form-header">
+                    <h2>Order Details</h2>
+                    <p>Fill in your details below to place the order</p>
+                </div>
+
+                <form id="birthdayOrderForm" class="order-form" novalidate>
+
+                    <div class="form-row two-col">
+                        <div class="form-group">
+                            <label for="customerName">Customer Name <span class="required">*</span></label>
+                            <input type="text" id="customerName" name="customerName"
+                                   placeholder="Enter your full name" required>
+                            <span class="error-msg" id="customerNameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email"
+                                   placeholder="you@example.com" required>
+                            <span class="error-msg" id="emailError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                        <div class="form-group">
+                            <label for="birthdayPersonName">Birthday Person's Name <span class="required">*</span></label>
+                            <input type="text" id="birthdayPersonName" name="birthdayPersonName"
+                                   placeholder="Whose birthday is it?" required>
+                            <span class="error-msg" id="birthdayPersonNameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="birthdayAge">Birthday Age <span class="required">*</span></label>
+                            <input type="number" id="birthdayAge" name="birthdayAge"
+                                   placeholder="e.g. 25" min="1" max="150" required>
+                            <span class="error-msg" id="birthdayAgeError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                        <div class="form-group">
+                            <label for="invitationModel">Select Invitation Model <span class="required">*</span></label>
+                            <select id="invitationModel" name="invitationModel" required>
+                                <option value="">— Choose a model —</option>
+                                <option value="classic" data-price="150">Classic Elegance</option>
+                                <option value="royal" data-price="250">Royal Premium</option>
+                                <option value="vintage" data-price="180">Vintage Charm</option>
+                                <option value="modern" data-price="120">Modern Minimal</option>
+                                <option value="luxury" data-price="350">Luxury Gold</option>
+                                <option value="floral" data-price="220">Floral Deluxe</option>
+                            </select>
+                            <span class="error-msg" id="invitationModelError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="invitationTheme">Select Invitation Theme <span class="required">*</span></label>
+                            <select id="invitationTheme" name="invitationTheme" required>
+                                <option value="">— Choose a theme —</option>
+                                <option value="royal-crown">Royal Crown</option>
+                                <option value="floral-garden">Floral Garden</option>
+                                <option value="butterfly-dreams">Butterfly Dreams</option>
+                                <option value="princess-castle">Princess Castle</option>
+                                <option value="superhero-adventure">Superhero Adventure</option>
+                                <option value="vintage-rose">Vintage Rose</option>
+                            </select>
+                            <span class="error-msg" id="invitationThemeError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                        <div class="form-group">
+                            <label for="quantity">Number of Invitations Required <span class="required">*</span></label>
+                            <input type="number" id="quantity" name="quantity"
+                                   placeholder="e.g. 50" min="1" required>
+                            <span class="error-msg" id="quantityError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="invitationColor">Select Invitation Color <span class="required">*</span></label>
+                            <select id="invitationColor" name="invitationColor" required>
+                                <option value="">— Choose a color —</option>
+                                <option value="soft-pink">Soft Pink</option>
+                                <option value="gold">Gold</option>
+                                <option value="cream">Cream</option>
+                                <option value="soft-brown">Soft Brown</option>
+                                <option value="lavender">Lavender</option>
+                                <option value="mint-green">Mint Green</option>
+                                <option value="peach">Peach</option>
+                                <option value="ivory">Ivory</option>
+                            </select>
+                            <span class="error-msg" id="invitationColorError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-footer">
+                        <div class="live-total" id="liveTotalBar">
+                            <span>Total:</span>
+                            <strong id="liveTotalValue">₹0</strong>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <span class="btn-text">Place Order</span>
+                            <span class="btn-arrow">&rarr;</span>
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+
+    <!-- ============ THANK YOU PAGE ============ -->
+    <div class="thank-you-page" id="thankYouPage">
+
+        <!-- Decorations container (confetti + balloons injected by JS) -->
+        <div class="ty-decorations" id="tyDecorations"></div>
+
+        <div class="ty-content">
+
+            <!-- Logo (uses logo.png if available, falls back to text logo) -->
+            <div class="ty-logo">
+                <img src="logo.png" alt="Mayura Invites Logo" id="tyLogoImg"
+                     onerror="this.style.display='none'; document.getElementById('tyTextLogo').style.display='inline-flex';">
+                <span class="ty-text-logo" id="tyTextLogo" style="display:none;">
+                    <span class="ty-monogram">M</span>
+                    <span class="ty-brand">Mayura Invites</span>
+                </span>
+            </div>
+
+            <span class="ty-eyebrow">Order Confirmed</span>
+
+            <h1 class="ty-title">
+                Thank You for Visiting<br>
+                <span class="ty-highlight">Mayura Invites!</span>
+            </h1>
+
+            <p class="ty-message">
+                Thank you for choosing Mayura Invites to make your birthday celebration
+                extra special. We truly appreciate your interest and look forward to
+                creating beautiful invitations for your memorable moments.
+            </p>
+
+            <!-- Order confirmation details -->
+            <div class="ty-confirmation" id="tyConfirmation">
+                <div class="confirm-row">
+                    <span>Customer</span>
+                    <strong id="confirmCustomerName">—</strong>
+                </div>
+                <div class="confirm-row">
+                    <span>Email</span>
+                    <strong id="confirmEmail">—</strong>
+                </div>
+                <div class="confirm-row">
+                    <span>Birthday Person</span>
+                    <strong id="confirmBirthdayPerson">—</strong>
+                </div>
+                <div class="confirm-row">
+                    <span>Age</span>
+                    <strong id="confirmAge">—</strong>
+                </div>
+                <div class="confirm-row">
+                    <span>Invitation</span>
+                    <strong id="confirmInvitation">—</strong>
+                </div>
+                <div class="confirm-row">
+                    <span>Model</span>
+                    <strong id="confirmModel">—</strong>
+                </div>
+                <div class="confirm-row">
+                    <span>Quantity</span>
+                    <strong id="confirmQty">—</strong>
+                </div>
+                <div class="confirm-divider"></div>
+                <div class="confirm-row confirm-total">
+                    <span>Total Paid</span>
+                    <strong id="confirmTotal">₹0</strong>
+                </div>
+            </div>
+
+            <a href="index.html" class="ty-home-btn">
+                <span class="home-icon">&#8962;</span>
+                Return to Home Page
+            </a>
+
+            <p class="ty-footer-text">Mayura Invites &middot; Crafting Memories, One Invitation at a Time</p>
+        </div>
+    </div>
+
+
+<script>
+(function () {
+    'use strict';
+
+    const $ = (id) => document.getElementById(id);
+
+    const selectedImage = $('selectedImage');
+    const imagePlaceholder = $('imagePlaceholder');
+    const selectedName = $('selectedName');
+    const originalPrice = $('originalPrice');
+
+    const summaryName = $('summaryName');
+    const summaryModel = $('summaryModel');
+    const summaryPrice = $('summaryPrice');
+    const summaryQty = $('summaryQty');
+    const summaryTotal = $('summaryTotal');
+    const liveTotalValue = $('liveTotalValue');
+
+    const modelSelect = $('invitationModel');
+    const quantityInput = $('quantity');
+    const form = $('birthdayOrderForm');
+    const orderPage = $('orderPage');
+    const thankYouPage = $('thankYouPage');
+    const tyDecorations = $('tyDecorations');
+
+    const modelNames = {
+        classic: 'Classic Elegance',
+        royal: 'Royal Premium',
+        vintage: 'Vintage Charm',
+        modern: 'Modern Minimal',
+        luxury: 'Luxury Gold',
+        floral: 'Floral Deluxe'
+    };
+
+    let invitationNameText = 'Birthday Invitation';
+    let invitationImageUrl = '';
+    let invitationPrice = 150;
+
+    const money = (amount) =>
+        '₹' + Number(amount).toLocaleString('en-IN');
+
+    function getInvitationFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+
+        const rawPrice = Number(params.get('price'));
+        return {
+            image: params.get('img') || '',
+            name: params.get('name') || 'Birthday Invitation',
+            price: Number.isFinite(rawPrice) && rawPrice > 0
+                ? rawPrice
+                : 150
+        };
+    }
+
+    function showInvitation() {
+        const invitation = getInvitationFromUrl();
+
+        // URLSearchParams already decodes URL-encoded names.
+        invitationNameText = invitation.name;
+        invitationImageUrl = invitation.image;
+        invitationPrice = invitation.price;
+
+        selectedName.textContent = invitationNameText;
+        summaryName.textContent = invitationNameText;
+        originalPrice.textContent = money(invitationPrice);
+
+        if (invitationImageUrl) {
+            selectedImage.onload = function () {
+                selectedImage.style.display = 'block';
+                imagePlaceholder.style.display = 'none';
+            };
+
+            selectedImage.onerror = function () {
+                selectedImage.style.display = 'none';
+                imagePlaceholder.style.display = 'flex';
+            };
+
+            selectedImage.src = invitationImageUrl;
+        } else {
+            selectedImage.removeAttribute('src');
+            selectedImage.style.display = 'none';
+            imagePlaceholder.style.display = 'flex';
+        }
+
+        updateOrderSummary();
+    }
+
+    // The price always comes from the invitation selected in the gallery.
+    // Changing the model does not change the invitation price.
+    function updateOrderSummary() {
+        const qty = Math.max(0, parseInt(quantityInput.value, 10) || 0);
+        const total = invitationPrice * qty;
+        const modelValue = modelSelect.value;
+
+        summaryName.textContent = invitationNameText;
+        summaryModel.textContent = modelValue
+            ? (modelNames[modelValue] || modelValue)
+            : '—';
+        summaryPrice.textContent = money(invitationPrice);
+        summaryQty.textContent = String(qty);
+        summaryTotal.textContent = money(total);
+        liveTotalValue.textContent = money(total);
+
+        liveTotalValue.classList.remove('bump');
+        void liveTotalValue.offsetWidth;
+        liveTotalValue.classList.add('bump');
+    }
+
+    function clearErrors() {
+        document.querySelectorAll('.error-msg').forEach((el) => {
+            el.textContent = '';
+        });
+
+        document.querySelectorAll('.invalid').forEach((el) => {
+            el.classList.remove('invalid');
+        });
+    }
+
+    function showError(fieldId, message) {
+        const field = $(fieldId);
+        const error = $(fieldId + 'Error');
+
+        if (field) field.classList.add('invalid');
+        if (error) error.textContent = message;
+    }
+
+    function validateEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function validateForm() {
+        clearErrors();
+        let valid = true;
+
+        const customerName = $('customerName').value.trim();
+        const email = $('email').value.trim();
+        const birthdayPerson = $('birthdayPersonName').value.trim();
+        const birthdayAgeText = $('birthdayAge').value.trim();
+        const age = Number(birthdayAgeText);
+        const model = modelSelect.value;
+        const theme = $('invitationTheme').value;
+        const quantityText = quantityInput.value.trim();
+        const quantity = Number(quantityText);
+        const color = $('invitationColor').value;
+
+        if (!customerName) {
+            showError('customerName', 'Please enter your name.');
+            valid = false;
+        }
+
+        if (!email) {
+            showError('email', 'Please enter your email address.');
+            valid = false;
+        } else if (!validateEmail(email)) {
+            showError('email', 'Please enter a valid email address.');
+            valid = false;
+        }
+
+        if (!birthdayPerson) {
+            showError(
+                'birthdayPersonName',
+                "Please enter the birthday person's name."
+            );
+            valid = false;
+        }
+
+        if (!birthdayAgeText) {
+            showError('birthdayAge', 'Please enter the birthday age.');
+            valid = false;
+        } else if (!Number.isInteger(age) || age < 1 || age > 150) {
+            showError('birthdayAge', 'Age must be between 1 and 150.');
+            valid = false;
+        }
+
+        if (!model) {
+            showError('invitationModel', 'Please select an invitation model.');
+            valid = false;
+        }
+
+        if (!theme) {
+            showError('invitationTheme', 'Please select a theme.');
+            valid = false;
+        }
+
+        if (!quantityText) {
+            showError('quantity', 'Please enter the number of invitations.');
+            valid = false;
+        } else if (!Number.isInteger(quantity) || quantity < 1) {
+            showError('quantity', 'Quantity must be at least 1.');
+            valid = false;
+        }
+
+        if (!color) {
+            showError('invitationColor', 'Please select a color.');
+            valid = false;
+        }
+
+        return valid;
+    }
+
+    function buildDecorations() {
+        if (!tyDecorations) return;
+
+        tyDecorations.innerHTML = '';
+
+        const colors = [
+            '#C9A227', '#E8B4B8', '#9A7660',
+            '#F5E1E0', '#E0C25A', '#FFF8F0'
+        ];
+
+        for (let i = 0; i < 30; i++) {
+            const piece = document.createElement('span');
+            piece.className = 'confetti';
+            piece.style.left = Math.random() * 100 + '%';
+            piece.style.background = colors[i % colors.length];
+            piece.style.width = (6 + Math.random() * 8) + 'px';
+            piece.style.height = (6 + Math.random() * 8) + 'px';
+            piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+            piece.style.animationDuration = (3 + Math.random() * 4) + 's';
+            piece.style.animationDelay = (Math.random() * 3) + 's';
+            tyDecorations.appendChild(piece);
+        }
+
+        const balloonColors = [
+            '#C9A227', '#E8B4B8', '#9A7660',
+            '#C9A227', '#E8B4B8', '#9A7660'
+        ];
+        const positions = [5, 18, 85, 92, 12, 88];
+
+        for (let i = 0; i < 6; i++) {
+            const balloon = document.createElement('span');
+            balloon.className = 'balloon';
+            balloon.style.background = balloonColors[i];
+            balloon.style.left = positions[i] + '%';
+            balloon.style.top = (10 + Math.random() * 30) + '%';
+            balloon.style.animationDelay = (Math.random() * 2) + 's';
+            balloon.style.animationDuration = (5 + Math.random() * 3) + 's';
+            tyDecorations.appendChild(balloon);
+        }
+    }
+
+    function handleSubmit(event) {
+        event.preventDefault();
+
+        if (!validateForm()) {
+            const firstInvalid = document.querySelector('.invalid');
+            if (firstInvalid) {
+                firstInvalid.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+                firstInvalid.focus();
+            }
+            return;
+        }
+
+        const qty = parseInt(quantityInput.value, 10);
+        const total = invitationPrice * qty;
+        const modelValue = modelSelect.value;
+
+        $('confirmCustomerName').textContent = $('customerName').value.trim();
+        $('confirmEmail').textContent = $('email').value.trim();
+        $('confirmBirthdayPerson').textContent =
+            $('birthdayPersonName').value.trim();
+        $('confirmAge').textContent = $('birthdayAge').value.trim();
+        $('confirmInvitation').textContent = invitationNameText;
+        $('confirmModel').textContent = modelNames[modelValue] || '—';
+        $('confirmQty').textContent = String(qty);
+        $('confirmTotal').textContent = money(total);
+
+        // Include the selected invitation image on the confirmation page too.
+        let confirmImage = $('confirmInvitationImage');
+        if (!confirmImage && invitationImageUrl) {
+            confirmImage = document.createElement('img');
+            confirmImage.id = 'confirmInvitationImage';
+            confirmImage.alt = 'Selected invitation';
+            confirmImage.style.cssText =
+                'display:block;max-width:180px;width:100%;height:auto;' +
+                'margin:16px auto;border-radius:10px;object-fit:contain;';
+            $('tyConfirmation').prepend(confirmImage);
+        }
+
+        if (confirmImage && invitationImageUrl) {
+            confirmImage.src = invitationImageUrl;
+            confirmImage.style.display = 'block';
+        }
+
+        buildDecorations();
+
+        orderPage.style.display = 'none';
+        thankYouPage.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    modelSelect.addEventListener('change', updateOrderSummary);
+    quantityInput.addEventListener('input', updateOrderSummary);
+    form.addEventListener('submit', handleSubmit);
+
+    [
+        'customerName',
+        'email',
+        'birthdayPersonName',
+        'birthdayAge',
+        'invitationModel',
+        'invitationTheme',
+        'quantity',
+        'invitationColor'
+    ].forEach((id) => {
+        const field = $(id);
+        if (!field) return;
+
+        const clearFieldError = () => {
+            field.classList.remove('invalid');
+            const error = $(id + 'Error');
+            if (error) error.textContent = '';
+        };
+
+        field.addEventListener('input', clearFieldError);
+        field.addEventListener('change', clearFieldError);
+    });
+
+    showInvitation();
+})();
+</script>
+
+    
+</body>
+</html>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<!-- boostrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.min.js" integrity="sha384-BJf/nQgxZJU68GxBse97Vdlc8Rh+z9PzzXiS3/BjV+1nQPR7IKn+iJnD3DJvCMaU" crossorigin="anonymous"></script>
+
+<!-- csslink -->
+
+<link rel="stylesheet" href="babyshower.css">
+
+<script src="script.js"></script>
+
+</head>
+<body>
+      <!-- navbar -->
+     <nav class="navbar sm:navbar-expand bg-1 fg-2 nav-contain">
+  <div class="container-fluid">
+    <!-- <a class="navbar-brand" href="#">Navbar</a> -->
+     <img src="logo.png" alt="" width="80px" height="80px">
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body"  id="navbarNav">
+        <ul class="navbar-nav nav-list">
+          <li class="nav-item ">
+            <a class="nav-link nav-list" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-list" href="about.html">About Us</a>
+          </li>
+       <li class="invitation-dropdown">
+            <a class="nav-link nav-list" href="invitations.html">Invitations
+            
+
+            </a>
+          </li>
+            <li class="nav-item invitation-dropdown">
+            <a class="nav-link nav-list" href="#">Gallery</a>
+    <ul class="invitation-menu">
+        <li><a href="wedding.html">Wedding Invitations</a></li>
+        <li><a href="birthday.html">Birthday Invitations</a></li>
+        <li><a href="engagement.html">Engagement Invitations</a></li>
+        <li><a href="babyshower.html">Baby Shower Invitations</a></li>
+        <li><a href="housewarming.html">Housewarming Invitations</a></li>
+    </ul>
+          </li>  <li class="nav-item">
+            <a class="nav-link nav-list" href="createinvitation.html">Create Invitation</a>
+          </li>  <li class="nav-item">
+            <a class="nav-link nav-list" href="contact.html">Contact Us</a>
+          </li>
+        </ul>
+            <button type="button" id="exploreBtn" class="nav-btn">
+    Explore
+</button>
+      </div>
+    </dialog>
+  </div>
+</nav>
+
+<!-- breadcrumb -->
+
+<section class="jer">
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a class="breadcrumb-link" href="index.html">Home</a>
+    </li>
+    <li class="breadcrumb-divider"></li>
+    <li class="breadcrumb-item" aria-current="page">
+      <a class="breadcrumb-link active" href="babyshower.html">Babyshower</a>
+    </li>
+  </ol>
+</nav>
+</section>
+
+
+
+    <section class="mayura-baby-gallery">
+
+    <div class="baby-gallery-heading">
+        <span class="baby-eyebrow">MAYURA INVITES</span>
+        <h2>Baby Shower Invitations</h2>
+        <p>Celebrate the little one with a beautiful invitation</p>
+    </div>
+
+    <!-- Search -->
+    <div class="baby-search-box">
+        <input type="text" id="babySearch" placeholder="Search baby shower invitations...">
+    </div>
+
+    <!-- Filters -->
+    <div class="baby-filter-bar">
+
+        <select id="babyThemeFilter">
+            <option value="all">All Themes</option>
+            <option value="floral">Floral</option>
+            <option value="teddy">Teddy Bear</option>
+            <option value="moon">Moon & Stars</option>
+            <option value="elephant">Elephant</option>
+            <option value="minimal">Minimal</option>
+            <option value="royal">Royal</option>
+            <option value="boho">Boho</option>
+            <option value="rainbow">Rainbow</option>
+            <option value="woodland">Woodland</option>
+            <option value="luxury">Luxury</option>
+        </select>
+
+        <select id="babyColorFilter">
+            <option value="all">All Colors</option>
+            <option value="pink">Pink</option>
+            <option value="blue">Blue</option>
+            <option value="cream">Cream</option>
+            <option value="gold">Gold</option>
+            <option value="green">Green</option>
+            <option value="purple">Purple</option>
+            <option value="yellow">Yellow</option>
+            <option value="brown">Brown</option>
+            <option value="white">White</option>
+        </select>
+
+        <select id="babyStyleFilter">
+            <option value="all">All Styles</option>
+            <option value="boy">Baby Boy</option>
+            <option value="girl">Baby Girl</option>
+            <option value="gender-neutral">Gender Neutral</option>
+            <option value="twins">Twins</option>
+        </select>
+
+        <select id="babyFormatFilter">
+            <option value="all">All Formats</option>
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Landscape</option>
+            <option value="square">Square</option>
+        </select>
+
+        <select id="babyPriceFilter">
+            <option value="all">All Prices</option>
+            <option value="budget">Below ₹500</option>
+            <option value="standard">₹500 – ₹999</option>
+            <option value="premium">₹1000 & Above</option>
+        </select>
+
+        <select id="babySort">
+            <option value="latest">Sort: Latest</option>
+            <option value="name">Name: A–Z</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
+        </select>
+
+        <button type="button" id="babyReset">Reset</button>
+    </div>
+
+    <p class="baby-result-count" id="babyResultCount"></p>
+
+    <!-- Invitation Cards -->
+    <div class="baby-invitation-grid" id="babyInvitationGrid">
+
+        <article class="baby-card anim-float"
+            data-name="Sweet Teddy Bear"
+            data-theme="teddy" data-color="cream" data-style="gender-neutral"
+            data-format="portrait" data-price="450">
+
+            <div class="baby-card-image">
+                <img src="teddybear.jpeg" alt="Sweet Teddy Bear Baby Shower Invitation">
+                <span class="baby-price">₹450</span>
+            </div>
+            <div class="baby-card-info">
+                <h3>Sweet Teddy Bear</h3>
+                <p>Soft teddy bear theme</p>
+                <a href="babyshower-order.html?img=teddybear.jpeg&name=Sweet%20Teddy%20Birthday&price=450">
+                    <button type="button" class="baby-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="baby-card anim-zoom"
+            data-name="Pink Floral Dreams"
+            data-theme="floral" data-color="pink" data-style="girl"
+            data-format="portrait" data-price="550">
+
+            <div class="baby-card-image">
+                <img src="birthday6.jpeg" alt="Pink Floral Baby Shower Invitation">
+                <span class="baby-price">₹550</span>
+            </div>
+            <div class="baby-card-info">
+                <h3>Pink Floral Dreams</h3>
+                <p>Elegant floral invitation</p>
+                    <a href="babyshower-order.html?img=birthday6.jpeg&name=Pink%20Floral&price=450">
+                    <button type="button" class="baby-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="baby-card anim-tilt"
+            data-name="Moon and Little Stars"
+            data-theme="moon" data-color="blue" data-style="boy"
+            data-format="landscape" data-price="650">
+
+            <div class="baby-card-image">
+                <img src="littlemoon.jpeg" alt="Moon and Stars Baby Shower Invitation">
+                <span class="baby-price">₹650</span>
+            </div>
+            <div class="baby-card-info">
+                <h3>Moon & Little Stars</h3>
+                <p>Dreamy night sky theme</p>
+                   <a href="babyshower-order.html?img=littlemoon.jpeg&name=Moon%20Little%20Stars&price=650">
+                    <button type="button" class="baby-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="baby-card anim-slide"
+            data-name="Royal Baby Crown"
+            data-theme="royal" data-color="gold" data-style="gender-neutral"
+            data-format="portrait" data-price="1200">
+
+            <div class="baby-card-image">
+                <img src="royalcron.jpeg" alt="Royal Baby Crown Invitation">
+                <span class="baby-price">₹1,200</span>
+            </div>
+            <div class="baby-card-info">
+                <h3>Royal Baby Crown</h3>
+                <p>Premium royal design</p>
+                    <a href="babyshower-order.html?img=royalcron.jpeg&name=Royal%20Baby%20Crown&price=1200">
+                    <button type="button" class="baby-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="baby-card anim-glow"
+            data-name="Little Elephant"
+            data-theme="elephant" data-color="blue" data-style="boy"
+            data-format="square" data-price="500">
+
+            <div class="baby-card-image">
+                <img src="birthday2.jpeg" alt="Little Elephant Baby Shower Invitation">
+                <span class="baby-price">₹500</span>
+            </div>
+            <div class="baby-card-info">
+                <h3>Little Elephant</h3>
+                <p>Cute elephant illustration</p>
+                    <a href="babyshower-order.html?img=birthday.jpeg&name=Little%20Elephant&price=500">
+                    <button type="button" class="baby-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="baby-card anim-rise"
+            data-name="Minimal Baby Love"
+            data-theme="minimal" data-color="white" data-style="gender-neutral"
+            data-format="portrait" data-price="400">
+
+            <div class="baby-card-image">
+                <img src="birthday7.jpeg" alt="Minimal Baby Shower Invitation">
+                <span class="baby-price">₹400</span>
+            </div>
+            <div class="baby-card-info">
+                <h3>Minimal Baby Love</h3>
+                <p>Clean and simple design</p>
+                  <a href="babyshower-order.html?img=birthday7.jpeg&name=Minimal%20Baby%20Love&price=400">
+                    <button type="button" class="baby-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="baby-card anim-soft"
+            data-name="Boho Baby Celebration"
+            data-theme="boho" data-color="brown" data-style="gender-neutral"
+            data-format="landscape" data-price="750">
+
+            <div class="baby-card-image">
+                <img src="birthday5.jpeg" alt="Boho Baby Shower Invitation">
+                <span class="baby-price">₹750</span>
+            </div>
+            <div class="baby-card-info">
+                <h3>Boho Baby Celebration</h3>
+                <p>Warm boho-inspired design</p>
+                   <a href="babyshower-order.html?img=birthday5.jpeg&name=Boho%20Baby%20Celebration&price=750">
+                    <button type="button" class="baby-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="baby-card anim-swing"
+            data-name="Rainbow Baby Wishes"
+            data-theme="rainbow" data-color="yellow" data-style="gender-neutral"
+            data-format="square" data-price="600">
+
+            <div class="baby-card-image">
+                <img src="birthday1.jpeg" alt="Rainbow Baby Shower Invitation">
+                <span class="baby-price">₹600</span>
+            </div>
+            <div class="baby-card-info">
+                <h3>Rainbow Baby Wishes</h3>
+                <p>Colorful rainbow theme</p>
+                    <a href="babyshower-order.html?img=birthday1.jpeg&name=Rainbow%20Baby%20Wishes&price=600">
+                    <button type="button" class="baby-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="baby-card anim-pop"
+            data-name="Woodland Baby"
+            data-theme="woodland" data-color="green" data-style="gender-neutral"
+            data-format="portrait" data-price="850">
+
+            <div class="baby-card-image">
+                <img src="birthday3.jpeg" alt="Woodland Baby Shower Invitation">
+                <span class="baby-price">₹850</span>
+            </div>
+            <div class="baby-card-info">
+                <h3>Woodland Baby</h3>
+                <p>Forest animals and greenery</p>
+                    <a href="babyshower-order.html?img=birthday3.jpeg&name=Woodland%20Baby&price=850">
+                    <button type="button" class="baby-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="baby-card anim-rotate"
+            data-name="Lavender Baby Dreams"
+            data-theme="floral" data-color="purple" data-style="girl"
+            data-format="portrait" data-price="900">
+
+            <div class="baby-card-image">
+                <img src="birthday4.jpeg" alt="Lavender Baby Shower Invitation">
+                <span class="baby-price">₹900</span>
+            </div>
+            <div class="baby-card-info">
+                <h3>Lavender Baby Dreams</h3>
+                <p>Lavender floral elegance</p>
+                    <a href="babyshower-order.html?img=birthday4.jpeg&name=Lavender%20Baby%20Dreams&price=900">
+                    <button type="button" class="baby-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="baby-card anim-bounce"
+            data-name="Twin Little Stars"
+            data-theme="moon" data-color="cream" data-style="twins"
+            data-format="landscape" data-price="1100">
+
+            <div class="baby-card-image">
+                <img src="birthday9.jpeg" alt="Twin Baby Shower Invitation">
+                <span class="baby-price">₹1,100</span>
+            </div>
+            <div class="baby-card-info">
+                <h3>Twin Little Stars</h3>
+                <p>Special invitation for twins</p>
+                    <a href="babyshower-order.html?img=birthday9.jpeg&name=Twin%20Little%20Stars&price=1100">
+                    <button type="button" class="baby-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="baby-card anim-float"
+            data-name="Luxury Baby Celebration"
+            data-theme="luxury" data-color="gold" data-style="gender-neutral"
+            data-format="portrait" data-price="1500">
+
+            <div class="baby-card-image">
+                <img src="birthday8.jpeg" alt="Luxury Baby Shower Invitation">
+                <span class="baby-price">₹1,500</span>
+            </div>
+            <div class="baby-card-info">
+                <h3>Luxury Baby Celebration</h3>
+                <p>Premium elegant invitation</p>
+                 <a href="babyshower-order.html?img=birthday8.jpeg&name=Luxury%20Baby%20Celebration&price=1500">
+                    <button type="button" class="baby-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+    </div>
+
+    <p class="baby-no-results" id="babyNoResults">No invitations found. Try another filter.</p>
+
+</section>
+
+
+<!-- footer -->
+
+<footer class="mayura-footer">
+    <div class="container">
+
+        <div class="row mayura-footer-row">
+
+            <!-- 1. Logo + About -->
+            <div class="col-md-3 col-sm-6 mayura-footer-item">
+
+                <h3 class="mayura-footer-logo">
+                    <img src="logo.png" alt="Mayura Invites Logo">
+                </h3>
+
+                <p class="mayura-footer-about">
+                    Every celebration begins with a beautiful invitation.
+                    We create elegant and personalized invitations for
+                    your special moments.
+                </p>
+
+                <!-- Social Media Icons -->
+                <div class="mayura-footer-social">
+
+                    <a href="#" target="_blank" aria-label="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+
+                    <a href="#" target="_blank" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" target="_blank" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                    <a href="#" target="_blank" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- 2. Quick Links -->
+            <div class="col-md-3 col-sm-6 mayura-footer-item">
+
+                <h4 class="mayura-footer-title">Quick Links</h4>
+
+                <ul class="mayura-footer-links">
+
+                    <li>
+                        <a href="index.html">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>About Us</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="invitations.html">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                            <span>Invitation</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-images"></i>
+                            <span>Gallery</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="createinvitation.html">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <span>Create Invitation</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">
+                            <i class="fa-solid fa-headset"></i>
+                            <span>Contact Us</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- 3. Contact -->
+            <div class="col-md-3 col-sm-6 mayura-footer-item">
+
+                <h4 class="mayura-footer-title">Contact Us</h4>
+
+                <!-- Email -->
+                <p class="mayura-footer-contact">
+                    <span>
+                        <i class="fa-solid fa-envelope"></i>
+                        Email
+                    </span>
+                    <a href="mailto:mayurainvites@example.com">
+                        mayurainvites@example.com
+                    </a>
+                </p>
+
+                <!-- Phone -->
+                <p class="mayura-footer-contact">
+                    <span>
+                        <i class="fa-solid fa-phone"></i>
+                        Phone
+                    </span>
+                    <a href="tel:+919876543210">
+                        +91 98765 43210
+                    </a>
+                </p>
+
+                <!-- Working Hours -->
+                <p class="mayura-footer-contact">
+                    <span>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Address
+                    </span>
+                    T.Nagar,<br>
+Chennai,<br>
+Tamil Nadu, India
+                </p>
+
+            </div>
+
+
+            <!-- 4. Location Map -->
+            <div class="col-md-3 col-sm-6 mayura-footer-item">
+
+                <h4 class="mayura-footer-title">Our Location</h4>
+
+                <p class="mayura-footer-about">
+                    Visit us for your beautiful invitation designs.
+                </p>
+
+                <div class="mayura-footer-map">
+
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15547.563685543884!2d80.22835408264365!3d13.042614550756037!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526655a5da2371%3A0x4954f49743f04af0!2sT.%20Nagar%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1794386612356!5m2!1sen!2sin"
+                        loading="lazy"
+                        allowfullscreen
+                        title="Mayura Invites Location">
+                    </iframe>
+
+                </div>
+
+            </div>
+
+        </div>
+
+         <!-- Footer Bottom -->
+        <div class="mayura-footer-bottom">
+
+            <p>
+                © <span id="mayura-footer-year"></span>
+                Mayura Invites. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+</footer>
+
+<!-- popup -->
+
+<!-- MAYURA EXPLORE POPUP -->
+
+<div class="mayura-explore-overlay" id="mayuraExplorePopup">
+
+    <div class="mayura-explore-box">
+
+        <!-- CLOSE BUTTON -->
+        <button type="button"
+                class="mayura-explore-close"
+                id="mayuraExploreClose">
+            &times;
+        </button>
+
+        <!-- HEADER -->
+        <div class="mayura-explore-header">
+
+            <span class="mayura-explore-tag">
+                MAYURA INVITES
+            </span>
+
+            <h2>
+                Let's Talk
+                <span>About Your Ideas</span>
+            </h2>
+
+            <div class="mayura-explore-divider">
+                <span></span> ✦ <span></span>
+            </div>
+
+            <!-- <p>
+                Have something beautiful in mind?
+                Share your thoughts with us.
+            </p> -->
+
+        </div>
+
+        <!-- FORM -->
+        <form id="mayuraExploreForm">
+
+            <!-- NAME -->
+            <div class="mayura-explore-group">
+                <label for="exploreName">Your Name</label>
+
+                <input type="text"
+                       id="exploreName"
+                       name="name"
+                       placeholder="Enter your name"
+                       required>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="mayura-explore-group">
+                <label for="exploreEmail">Email Address</label>
+
+                <input type="email"
+                       id="exploreEmail"
+                       name="email"
+                       placeholder="Enter your email address"
+                       required>
+            </div>
+
+            <!-- MESSAGE -->
+            <div class="mayura-explore-group">
+                <label for="exploreMessage">Your Message</label>
+
+                <textarea id="exploreMessage"
+                          name="message"
+                          rows="4"
+                          placeholder="Tell us what you're looking for..."
+                          required></textarea>
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="mayura-explore-buttons">
+
+                <button type="button"
+                        class="mayura-explore-cancel"
+                        id="mayuraExploreCancel">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="mayura-explore-send">
+                    Send Message <span>→</span>
+                </button>
+
+            </div>
+
+            <!-- SUCCESS MESSAGE -->
+            <div class="mayura-explore-success"
+                 id="mayuraExploreSuccess">
+                Thank you! Your message has been submitted.
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- Font Awesome CDN -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<!-- Footer Year -->
+<script>
+    document.getElementById("mayura-footer-year").textContent =
+        new Date().getFullYear();
+
+        // popup
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+    const popup = document.getElementById("mayuraExplorePopup");
+    const openBtn = document.getElementById("exploreBtn");
+    const closeBtn = document.getElementById("mayuraExploreClose");
+    const cancelBtn = document.getElementById("mayuraExploreCancel");
+
+    const form = document.getElementById("mayuraExploreForm");
+    const successMessage = document.getElementById("mayuraExploreSuccess");
+
+    // OPEN POPUP
+    openBtn.addEventListener("click", function () {
+        popup.classList.add("active");
+    });
+
+
+    // CLOSE POPUP FUNCTION
+    function closePopup() {
+        popup.classList.remove("active");
+
+        setTimeout(function () {
+            form.reset();
+            successMessage.classList.remove("show");
+        }, 400);
+    }
+
+
+    // CLOSE BUTTON
+    closeBtn.addEventListener("click", closePopup);
+
+
+    // CANCEL BUTTON
+    cancelBtn.addEventListener("click", closePopup);
+
+
+    // CLICK OUTSIDE POPUP
+    popup.addEventListener("click", function (event) {
+
+        if (event.target === popup) {
+            closePopup();
+        }
+
+    });
+
+
+    // ESCAPE KEY
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape" && popup.classList.contains("active")) {
+            closePopup();
+        }
+
+    });
+
+
+    // SEND MESSAGE
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const formData = {
+            name: document.getElementById("exploreName").value,
+            email: document.getElementById("exploreEmail").value,
+            message: document.getElementById("exploreMessage").value
+        };
+
+        console.log("Explore Form Details:", formData);
+
+        // Hide form and show success message
+        successMessage.classList.add("show");
+
+        // Close popup after success
+        setTimeout(function () {
+            closePopup();
+        }, 2000);
+
+    });
+
+});
+
+
+</script>
+
+
+
+</body>
+</html>

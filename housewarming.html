@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+<!-- boostrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.min.js" integrity="sha384-BJf/nQgxZJU68GxBse97Vdlc8Rh+z9PzzXiS3/BjV+1nQPR7IKn+iJnD3DJvCMaU" crossorigin="anonymous"></script>
+
+<!-- links -->
+
+<link rel="stylesheet" href="housewarming.css">
+<script src="script.js"></script>
+
+
+</head>
+<body>
+
+  <!-- navbar -->
+     <nav class="navbar sm:navbar-expand bg-1 fg-2 nav-contain">
+  <div class="container-fluid">
+    <!-- <a class="navbar-brand" href="#">Navbar</a> -->
+     <img src="logo.png" alt="" width="80px" height="80px">
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body"  id="navbarNav">
+        <ul class="navbar-nav nav-list">
+          <li class="nav-item ">
+            <a class="nav-link nav-list" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-list" href="about.html">About Us</a>
+          </li>
+       <li class="invitation-dropdown">
+            <a class="nav-link nav-list" href="invitations.html">Invitations
+            
+
+            </a>
+          </li>
+            <li class="nav-item invitation-dropdown">
+            <a class="nav-link nav-list" href="#">Gallery</a>
+    <ul class="invitation-menu">
+        <li><a href="wedding.html">Wedding Invitations</a></li>
+        <li><a href="birthday.html">Birthday Invitations</a></li>
+        <li><a href="engagement.html">Engagement Invitations</a></li>
+        <li><a href="babyshower.html">Baby Shower Invitations</a></li>
+        <li><a href="housewarming.html">Housewarming Invitations</a></li>
+    </ul>
+          </li>  <li class="nav-item">
+            <a class="nav-link nav-list" href="createinvitation.html">Create Invitation</a>
+          </li>  <li class="nav-item">
+            <a class="nav-link nav-list" href="contact.html">Contact Us</a>
+          </li>
+        </ul>
+           <button type="button" id="exploreBtn" class="nav-btn">
+    Explore
+</button>
+      </div>
+    </dialog>
+  </div>
+</nav>
+
+    <!-- breadcrumb -->
+
+<section class="jer">
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a class="breadcrumb-link" href="index.html">Home</a>
+    </li>
+    <li class="breadcrumb-divider"></li>
+    <li class="breadcrumb-item" aria-current="page">
+      <a class="breadcrumb-link active" href="housewarming.html">Housewarming</a>
+    </li>
+  </ol>
+</nav>
+</section>
+
+    <section class="mayura-house-gallery">
+
+    <div class="house-gallery-heading">
+        <span class="house-eyebrow">MAYURA INVITES</span>
+        <h2>Housewarming Invitations</h2>
+        <p>Celebrate your new beginning with a beautiful invitation</p>
+    </div>
+
+    <!-- Search -->
+    <div class="house-search-box">
+        <input type="text" id="houseSearch"
+               placeholder="Search housewarming invitations...">
+    </div>
+
+    <!-- Filters -->
+    <div class="house-filter-bar">
+
+        <select id="houseThemeFilter">
+            <option value="all">All Themes</option>
+            <option value="traditional">Traditional</option>
+            <option value="floral">Floral</option>
+            <option value="modern">Modern</option>
+            <option value="minimal">Minimal</option>
+            <option value="temple">Temple</option>
+            <option value="mandala">Mandala</option>
+            <option value="nature">Nature</option>
+            <option value="luxury">Luxury</option>
+            <option value="illustrated">Illustrated</option>
+            <option value="south-indian">South Indian</option>
+        </select>
+
+        <select id="houseColorFilter">
+            <option value="all">All Colors</option>
+            <option value="cream">Cream</option>
+            <option value="gold">Gold</option>
+            <option value="green">Green</option>
+            <option value="pink">Pink</option>
+            <option value="red">Red</option>
+            <option value="brown">Brown</option>
+            <option value="blue">Blue</option>
+            <option value="purple">Purple</option>
+            <option value="white">White</option>
+        </select>
+
+        <select id="houseStyleFilter">
+            <option value="all">All Styles</option>
+            <option value="hindu">Hindu</option>
+            <option value="christian">Christian</option>
+            <option value="muslim">Muslim</option>
+            <option value="south-indian">South Indian</option>
+            <option value="modern-family">Modern Family</option>
+            <option value="traditional-family">Traditional Family</option>
+        </select>
+
+        <select id="houseFormatFilter">
+            <option value="all">All Formats</option>
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Landscape</option>
+            <option value="square">Square</option>
+        </select>
+
+        <select id="housePriceFilter">
+            <option value="all">All Prices</option>
+            <option value="budget">Below ₹500</option>
+            <option value="standard">₹500 – ₹999</option>
+            <option value="premium">₹1000 & Above</option>
+        </select>
+
+        <select id="houseSort">
+            <option value="latest">Sort: Latest</option>
+            <option value="name">Name: A–Z</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
+        </select>
+
+        <button type="button" id="houseReset">Reset</button>
+    </div>
+
+    <p class="house-result-count" id="houseResultCount"></p>
+
+    <!-- Invitation Cards -->
+    <div class="house-invitation-grid" id="houseInvitationGrid">
+
+        <article class="house-card anim-float"
+            data-name="Traditional Griha Pravesh"
+            data-theme="traditional" data-color="gold"
+            data-style="hindu" data-format="portrait" data-price="450">
+
+            <div class="house-card-image">
+                <img src="house1.jpg"
+                     alt="Traditional Griha Pravesh Invitation">
+                <span class="house-price">₹450</span>
+            </div>
+            <div class="house-card-info">
+                <h3>Traditional Griha Pravesh</h3>
+                <p>Classic traditional invitation</p>
+                 <a href="housewarming-order.html?img=house1.jpg&name=Traditional%20Housewarming&price=450">
+                    <button type="button" class="house-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="house-card anim-zoom"
+            data-name="Floral Home Blessing"
+            data-theme="floral" data-color="pink"
+            data-style="modern-family" data-format="portrait" data-price="550">
+
+            <div class="house-card-image">
+                <img src="house2.jpg"
+                     alt="Floral Home Blessing Invitation">
+                <span class="house-price">₹550</span>
+            </div>
+            <div class="house-card-info">
+                <h3>Floral Home Blessing</h3>
+                <p>Soft floral and elegant design</p>
+                <a href="housewarming-order.html?img=house2.jpg&name=Floral%20Housewarming&price=450">
+                    <button type="button" class="house-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="house-card anim-tilt"
+            data-name="Modern Sweet Home"
+            data-theme="modern" data-color="cream"
+            data-style="modern-family" data-format="landscape" data-price="650">
+
+            <div class="house-card-image">
+                <img src="house3.jpg"
+                     alt="Modern Sweet Home Invitation">
+                <span class="house-price">₹650</span>
+            </div>
+            <div class="house-card-info">
+                <h3>Modern Sweet Home</h3>
+                <p>Clean and contemporary design</p>
+                <a href="housewarming-order.html?img=house3.jpg&name=Modern%20Housewarming&price=650">
+                    <button type="button" class="house-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="house-card anim-slide"
+            data-name="Golden Mandala"
+            data-theme="mandala" data-color="gold"
+            data-style="hindu" data-format="portrait" data-price="900">
+
+            <div class="house-card-image">
+                <img src="house4.jpg"
+                     alt="Golden Mandala Housewarming Invitation">
+                <span class="house-price">₹900</span>
+            </div>
+            <div class="house-card-info">
+                <h3>Golden Mandala</h3>
+                <p>Elegant mandala artwork</p>
+                <a href="housewarming-order.html?img=house4.jpg&name=Golden%20Mandala&price=900">
+                    <button type="button" class="house-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="house-card anim-glow"
+            data-name="Temple Blessings"
+            data-theme="temple" data-color="red"
+            data-style="south-indian" data-format="square" data-price="750">
+
+            <div class="house-card-image">
+                <img src="house5.png"
+                     alt="Temple Blessings Invitation">
+                <span class="house-price">₹750</span>
+            </div>
+            <div class="house-card-info">
+                <h3>Temple Blessings</h3>
+                <p>Traditional temple-inspired design</p>
+                <a href="housewarming-order.html?img=house5.png&name=Temple%20Blessings&price=750">
+                    <button type="button" class="house-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="house-card anim-rise"
+            data-name="Minimal New Beginning"
+            data-theme="minimal" data-color="white"
+            data-style="modern-family" data-format="portrait" data-price="400">
+
+            <div class="house-card-image">
+                <img src="house6.jpg"
+                     alt="Minimal New Beginning Invitation">
+                <span class="house-price">₹400</span>
+            </div>
+            <div class="house-card-info">
+                <h3>Minimal New Beginning</h3>
+                <p>Simple and elegant invitation</p>
+                <a href="housewarming-order.html?img=house6.jpg&name=Minimal%20Housewarming&price=400">
+                    <button type="button" class="house-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="house-card anim-soft"
+            data-name="Nature's New Nest"
+            data-theme="nature" data-color="green"
+            data-style="modern-family" data-format="landscape" data-price="700">
+
+            <div class="house-card-image">
+                <img src="house7.jpg"
+                     alt="Nature New Nest Invitation">
+                <span class="house-price">₹700</span>
+            </div>
+            <div class="house-card-info">
+                <h3>Nature's New Nest</h3>
+                <p>Greenery and nature-inspired theme</p>
+                <a href="housewarming-order.html?img=house7.jpg&name=Nature's%20Housewarming&price=700">
+                    <button type="button" class="house-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="house-card anim-swing"
+            data-name="South Indian Mangala"
+            data-theme="south-indian" data-color="red"
+            data-style="south-indian" data-format="portrait" data-price="850">
+
+            <div class="house-card-image">
+                <img src="house8.jpg"
+                     alt="South Indian Mangala Invitation">
+                <span class="house-price">₹850</span>
+            </div>
+            <div class="house-card-info">
+                <h3>South Indian Mangala</h3>
+                <p>Traditional South Indian style</p>
+                <a href="housewarming-order.html?img=house8.jpg&name=South%20Indian%20Housewarming&price=850">
+                    <button type="button" class="house-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="house-card anim-pop"
+            data-name="Illustrated Dream Home"
+            data-theme="illustrated" data-color="blue"
+            data-style="modern-family" data-format="square" data-price="800">
+
+            <div class="house-card-image">
+                <img src="house9.jpg"
+                     alt="Illustrated Dream Home Invitation">
+                <span class="house-price">₹800</span>
+            </div>
+            <div class="house-card-info">
+                <h3>Illustrated Dream Home</h3>
+                <p>Cute illustrated house design</p>
+                <a href="housewarming-order.html?img=house9.jpg&name=Illustrated%20Housewarming&price=800">
+                    <button type="button" class="house-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="house-card anim-rotate"
+            data-name="Purple House Blessing"
+            data-theme="floral" data-color="purple"
+            data-style="modern-family" data-format="portrait" data-price="950">
+
+            <div class="house-card-image">
+                <img src="house10.jpg"
+                     alt="Purple House Blessing Invitation">
+                <span class="house-price">₹950</span>
+            </div>
+            <div class="house-card-info">
+                <h3>Purple House Blessing</h3>
+                <p>Lavender floral elegance</p>
+                <a href="housewarming-order.html?img=house10.jpg&name=Purple%20Housewarming&price=950">
+                    <button type="button" class="house-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="house-card anim-bounce"
+            data-name="Family Home Celebration"
+            data-theme="traditional" data-color="brown"
+            data-style="traditional-family" data-format="landscape" data-price="1100">
+
+            <div class="house-card-image">
+                <img src="house11.jpg"
+                     alt="Family Home Celebration Invitation">
+                <span class="house-price">₹1,100</span>
+            </div>
+            <div class="house-card-info">
+                <h3>Family Home Celebration</h3>
+                <p>Warm family celebration design</p>
+                <a href="housewarming-order.html?img=house11.jpg&name=Family%20Housewarming&price=1100">
+                    <button type="button" class="house-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+        <article class="house-card anim-float"
+            data-name="Luxury Golden Residence"
+            data-theme="luxury" data-color="gold"
+            data-style="modern-family" data-format="portrait" data-price="1500">
+
+            <div class="house-card-image">
+                <img src="house12.png"
+                     alt="Luxury Golden Residence Invitation">
+                <span class="house-price">₹1,500</span>
+            </div>
+            <div class="house-card-info">
+                <h3>Luxury Golden Residence</h3>
+                <p>Premium luxury invitation</p>
+                <a href="housewarming-order.html?img=house12.png&name=Luxury%20Golden%20Housewarming&price=1500">
+                    <button type="button" class="house-choose-btn">Choose</button></a>
+            </div>
+        </article>
+
+    </div>
+
+    <p class="house-no-results" id="houseNoResults">
+        No invitations found. Try another filter.
+    </p>
+
+</section>
+
+
+<!-- footer -->
+
+<footer class="mayura-footer">
+    <div class="container">
+
+        <div class="row mayura-footer-row">
+
+            <!-- 1. Logo + About -->
+            <div class="col-md-3 col-sm-6 mayura-footer-item">
+
+                <h3 class="mayura-footer-logo">
+                    <img src="logo.png" alt="Mayura Invites Logo">
+                </h3>
+
+                <p class="mayura-footer-about">
+                    Every celebration begins with a beautiful invitation.
+                    We create elegant and personalized invitations for
+                    your special moments.
+                </p>
+
+                <!-- Social Media Icons -->
+                <div class="mayura-footer-social">
+
+                    <a href="#" target="_blank" aria-label="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+
+                    <a href="#" target="_blank" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" target="_blank" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                    <a href="#" target="_blank" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- 2. Quick Links -->
+            <div class="col-md-3 col-sm-6 mayura-footer-item">
+
+                <h4 class="mayura-footer-title">Quick Links</h4>
+
+                <ul class="mayura-footer-links">
+
+                    <li>
+                        <a href="index.html">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>About Us</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="invitations.html">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                            <span>Invitation</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-images"></i>
+                            <span>Gallery</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="createinvitation.html">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <span>Create Invitation</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">
+                            <i class="fa-solid fa-headset"></i>
+                            <span>Contact Us</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- 3. Contact -->
+            <div class="col-md-3 col-sm-6 mayura-footer-item">
+
+                <h4 class="mayura-footer-title">Contact Us</h4>
+
+                <!-- Email -->
+                <p class="mayura-footer-contact">
+                    <span>
+                        <i class="fa-solid fa-envelope"></i>
+                        Email
+                    </span>
+                    <a href="mailto:mayurainvites@example.com">
+                        mayurainvites@example.com
+                    </a>
+                </p>
+
+                <!-- Phone -->
+                <p class="mayura-footer-contact">
+                    <span>
+                        <i class="fa-solid fa-phone"></i>
+                        Phone
+                    </span>
+                    <a href="tel:+919876543210">
+                        +91 98765 43210
+                    </a>
+                </p>
+
+                <!-- Working Hours -->
+                 <p class="mayura-footer-contact">
+                    <span>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Address
+                    </span>
+                    T.Nagar,<br>
+Chennai,<br>
+Tamil Nadu, India
+                </p>
+
+            </div>
+
+
+            <!-- 4. Location Map -->
+            <div class="col-md-3 col-sm-6 mayura-footer-item">
+
+                <h4 class="mayura-footer-title">Our Location</h4>
+
+                <p class="mayura-footer-about">
+                    Visit us for your beautiful invitation designs.
+                </p>
+
+                <div class="mayura-footer-map">
+
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15547.563685543884!2d80.22835408264365!3d13.042614550756037!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526655a5da2371%3A0x4954f49743f04af0!2sT.%20Nagar%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1794386612356!5m2!1sen!2sin"
+                        loading="lazy"
+                        allowfullscreen
+                        title="Mayura Invites Location">
+                    </iframe>
+
+                </div>
+
+            </div>
+
+        </div>
+ <!-- Footer Bottom -->
+        <div class="mayura-footer-bottom">
+
+            <p>
+                © <span id="mayura-footer-year"></span>
+                Mayura Invites. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- popup -->
+
+
+<!-- MAYURA EXPLORE POPUP -->
+
+<div class="mayura-explore-overlay" id="mayuraExplorePopup">
+
+    <div class="mayura-explore-box">
+
+        <!-- CLOSE BUTTON -->
+        <button type="button"
+                class="mayura-explore-close"
+                id="mayuraExploreClose">
+            &times;
+        </button>
+
+        <!-- HEADER -->
+        <div class="mayura-explore-header">
+
+            <span class="mayura-explore-tag">
+                MAYURA INVITES
+            </span>
+
+            <h2>
+                Let's Talk
+                <span>About Your Ideas</span>
+            </h2>
+
+            <div class="mayura-explore-divider">
+                <span></span> ✦ <span></span>
+            </div>
+
+            <!-- <p>
+                Have something beautiful in mind?
+                Share your thoughts with us.
+            </p> -->
+
+        </div>
+
+        <!-- FORM -->
+        <form id="mayuraExploreForm">
+
+            <!-- NAME -->
+            <div class="mayura-explore-group">
+                <label for="exploreName">Your Name</label>
+
+                <input type="text"
+                       id="exploreName"
+                       name="name"
+                       placeholder="Enter your name"
+                       required>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="mayura-explore-group">
+                <label for="exploreEmail">Email Address</label>
+
+                <input type="email"
+                       id="exploreEmail"
+                       name="email"
+                       placeholder="Enter your email address"
+                       required>
+            </div>
+
+            <!-- MESSAGE -->
+            <div class="mayura-explore-group">
+                <label for="exploreMessage">Your Message</label>
+
+                <textarea id="exploreMessage"
+                          name="message"
+                          rows="4"
+                          placeholder="Tell us what you're looking for..."
+                          required></textarea>
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="mayura-explore-buttons">
+
+                <button type="button"
+                        class="mayura-explore-cancel"
+                        id="mayuraExploreCancel">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="mayura-explore-send">
+                    Send Message <span>→</span>
+                </button>
+
+            </div>
+
+            <!-- SUCCESS MESSAGE -->
+            <div class="mayura-explore-success"
+                 id="mayuraExploreSuccess">
+                Thank you! Your message has been submitted.
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- Font Awesome CDN -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<!-- Footer Year -->
+<script>
+    document.getElementById("mayura-footer-year").textContent =
+        new Date().getFullYear();
+</script>
+<script>
+
+function selectInvitation(button) {
+
+    const card = button.closest('.invitation-card');
+
+    const invitationData = {
+        image: card.dataset.image,
+        name: card.dataset.name,
+        price: card.dataset.price
+    };
+
+    localStorage.setItem(
+        'selectedHousewarmingInvitation',
+        JSON.stringify(invitationData)
+    );
+
+    window.location.href = 'order.html';
+}
+
+
+// 
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const popup = document.getElementById("mayuraExplorePopup");
+    const openBtn = document.getElementById("exploreBtn");
+    const closeBtn = document.getElementById("mayuraExploreClose");
+    const cancelBtn = document.getElementById("mayuraExploreCancel");
+
+    const form = document.getElementById("mayuraExploreForm");
+    const successMessage = document.getElementById("mayuraExploreSuccess");
+
+    // OPEN POPUP
+    openBtn.addEventListener("click", function () {
+        popup.classList.add("active");
+    });
+
+
+    // CLOSE POPUP FUNCTION
+    function closePopup() {
+        popup.classList.remove("active");
+
+        setTimeout(function () {
+            form.reset();
+            successMessage.classList.remove("show");
+        }, 400);
+    }
+
+
+    // CLOSE BUTTON
+    closeBtn.addEventListener("click", closePopup);
+
+
+    // CANCEL BUTTON
+    cancelBtn.addEventListener("click", closePopup);
+
+
+    // CLICK OUTSIDE POPUP
+    popup.addEventListener("click", function (event) {
+
+        if (event.target === popup) {
+            closePopup();
+        }
+
+    });
+
+
+    // ESCAPE KEY
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape" && popup.classList.contains("active")) {
+            closePopup();
+        }
+
+    });
+
+
+    // SEND MESSAGE
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const formData = {
+            name: document.getElementById("exploreName").value,
+            email: document.getElementById("exploreEmail").value,
+            message: document.getElementById("exploreMessage").value
+        };
+
+        console.log("Explore Form Details:", formData);
+
+        // Hide form and show success message
+        successMessage.classList.add("show");
+
+        // Close popup after success
+        setTimeout(function () {
+            closePopup();
+        }, 2000);
+
+    });
+
+});
+
+
+</script>
+
+
+</body>
+</html>

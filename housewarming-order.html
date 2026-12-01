@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>House Warming Order | Mayura Invites</title>
+
+  <!-- Google Fonts: Arapey (headings) + Zilla Slab (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arapey:wght@400&family=Zilla+Slab:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="housewarming-order.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <!-- <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-name">Mayura Invites</span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header> -->
+
+  <!-- ============ PAGE BANNER ============ -->
+  <section class="page-banner">
+    <div class="container">
+      <h1>House Warming Invitation Order</h1>
+      <p>Complete your order with elegant, handcrafted invitations</p>
+    </div>
+  </section>
+
+  <!-- ============ MAIN ORDER SECTION ============ -->
+  <main class="order-main">
+    <div class="container">
+
+      <!-- Order grid: left (selected invitation) + right (form) -->
+      <div class="order-grid" id="orderGrid">
+
+        <!-- LEFT: Selected Invitation + Summary -->
+        <aside class="selected-panel">
+          <h2 class="panel-title">Your Selected Invitation</h2>
+
+          <div class="selected-card">
+            <div class="selected-image-wrap">
+              <img id="selectedImage" src="" alt="Selected House Warming Invitation" class="selected-image">
+            </div>
+            <div class="selected-info">
+              <h3 id="selectedName">—</h3>
+              <p class="selected-price">Base Price: <span id="selectedPrice">—</span></p>
+            </div>
+          </div>
+
+          <div class="order-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+              <span>Model</span>
+              <span id="summaryModel">—</span>
+            </div>
+            <div class="summary-row">
+              <span>Price / Invitation</span>
+              <span id="summaryPrice">—</span>
+            </div>
+            <div class="summary-row">
+              <span>Quantity</span>
+              <span id="summaryQty">0</span>
+            </div>
+            <div class="summary-row total-row">
+              <span>Total Price</span>
+              <span id="summaryTotal">₹0</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT: Order Form -->
+        <section class="form-panel" id="orderFormSection">
+          <h2 class="panel-title">Order Form</h2>
+
+          <form id="orderForm" novalidate>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="customerName">Customer Name <span class="req">*</span></label>
+                <input type="text" id="customerName" name="customerName" placeholder="Your full name" required>
+                <span class="error" data-for="customerName"></span>
+              </div>
+              <div class="field">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                <span class="error" data-for="email"></span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="mrName">Mr. Name <span class="req">*</span></label>
+                <input type="text" id="mrName" name="mrName" placeholder="Groom / Host name" required>
+                <span class="error" data-for="mrName"></span>
+              </div>
+              <div class="field">
+                <label for="mrsName">Mrs. Name <span class="req">*</span></label>
+                <input type="text" id="mrsName" name="mrsName" placeholder="Bride / Hostess name" required>
+                <span class="error" data-for="mrsName"></span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="invitationModel">Select Invitation Model <span class="req">*</span></label>
+                <select id="invitationModel" name="invitationModel" required>
+                  <option value="" disabled selected>— Select a model —</option>
+                  <option value="classic">Classic Elegance — ₹50</option>
+                  <option value="royal">Royal Grandeur — ₹80</option>
+                  <option value="floral">Floral Bloom — ₹65</option>
+                  <option value="traditional">Traditional Charm — ₹45</option>
+                  <option value="modern">Modern Minimal — ₹55</option>
+                  <option value="premium">Premium Luxury — ₹120</option>
+                </select>
+                <span class="error" data-for="invitationModel"></span>
+              </div>
+              <div class="field">
+                <label for="invitationTheme">Select Invitation Theme <span class="req">*</span></label>
+                <select id="invitationTheme" name="invitationTheme" required>
+                  <option value="" disabled selected>— Select a theme —</option>
+                  <option value="traditional">Traditional</option>
+                  <option value="modern">Modern</option>
+                  <option value="floral">Floral</option>
+                  <option value="royal">Royal</option>
+                  <option value="minimalist">Minimalist</option>
+                  <option value="festival">Festival</option>
+                </select>
+                <span class="error" data-for="invitationTheme"></span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="quantity">Number of Invitations Required <span class="req">*</span></label>
+                <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+                <span class="error" data-for="quantity"></span>
+              </div>
+              <div class="field">
+                <label for="invitationColor">Select Invitation Color <span class="req">*</span></label>
+                <select id="invitationColor" name="invitationColor" required>
+                  <option value="" disabled selected>— Select a color —</option>
+                  <option value="cream-gold">Cream & Gold</option>
+                  <option value="maroon-gold">Maroon & Gold</option>
+                  <option value="pink-brown">Pink & Brown</option>
+                  <option value="blue-silver">Blue & Silver</option>
+                  <option value="green-yellow">Green & Yellow</option>
+                  <option value="purple-gold">Purple & Gold</option>
+                </select>
+                <span class="error" data-for="invitationColor"></span>
+              </div>
+            </div>
+
+            <!-- Live price box -->
+            <div class="price-box">
+              <div class="price-line">
+                <span>Selected Model Price</span>
+                <span id="modelPriceDisplay">₹0</span>
+              </div>
+              <div class="price-line total-line">
+                <span>Total Price</span>
+                <span id="totalPriceDisplay">₹0</span>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Order</button>
+          </form>
+        </section>
+      </div>
+
+      <!-- ============ THANK YOU SECTION (hidden until submit) ============ -->
+      <section class="thank-you hidden" id="thankYouSection">
+        <div class="thank-you-card">
+          <div class="logo-wrap">
+            <!-- Replace logo.png with your own Mayura Invites logo -->
+            <img src="logo.png" alt="Mayura Invites Logo" class="thank-logo" onerror="this.style.display='none'">
+          </div>
+          <h2>Thank You for Visiting Mayura Invites!</h2>
+          <p>Thank you for choosing Mayura Invites to make your house warming celebration even more special. We truly appreciate your interest and look forward to creating beautiful invitations for your memorable occasion.</p>
+          <button type="button" class="back-home-btn" id="backHomeBtn">Back to Home</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Mayura Invites. Crafted with care.</p>
+    </div>
+  </footer>
+
+  <script>
+
+
+const MODEL_PRICES = {
+  classic:     50,
+  royal:       80,
+  floral:      65,
+  traditional: 45,
+  modern:      55,
+  premium:    120
+};
+
+/* ---------- Page init ---------- */
+document.addEventListener('DOMContentLoaded', function () {
+  loadSelectedInvitation();
+  bindFormEvents();
+  recalc();
+});
+
+/* ---------- Load the invitation passed from the Gallery ---------- */
+function loadSelectedInvitation() {
+  const imgEl   = document.getElementById('selectedImage');
+  const nameEl  = document.getElementById('selectedName');
+  const priceEl = document.getElementById('selectedPrice');
+
+  let data = null;
+  try {
+    data = JSON.parse(localStorage.getItem('selectedHousewarmingInvitation') || 'null');
+  } catch (e) { data = null; }
+
+  /* Fallback: URL query string (?image=...&name=...&price=...) */
+  if (!data) {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('image') && params.get('name') && params.get('price')) {
+      data = {
+        image: params.get('image'),
+        name:  params.get('name'),
+        price: params.get('price')
+      };
+    }
+  }
+
+  if (data && data.image && data.name && data.price) {
+    imgEl.src = data.image;
+    imgEl.alt = data.name + ' Invitation';
+    imgEl.onerror = function () { this.style.opacity = '0.3'; };
+    nameEl.textContent  = data.name;
+    priceEl.textContent = '₹' + data.price;
+
+    /* If the gallery price matches one of the model prices,
+       pre-select that model for the user's convenience. */
+    const galleryPrice = parseInt(data.price, 10);
+    const matchKey = Object.keys(MODEL_PRICES)
+                         .find(k => MODEL_PRICES[k] === galleryPrice);
+    if (matchKey) {
+      document.getElementById('invitationModel').value = matchKey;
+    }
+  } else {
+    /* Nothing selected - friendly placeholder */
+    imgEl.alt = 'No invitation selected';
+    imgEl.style.opacity = '0.35';
+    nameEl.textContent  = 'No invitation selected';
+    priceEl.textContent = '—';
+  }
+}
+
+/* ---------- Bind form events ---------- */
+function bindFormEvents() {
+  const form     = document.getElementById('orderForm');
+  const modelSel = document.getElementById('invitationModel');
+  const qty      = document.getElementById('quantity');
+
+  modelSel.addEventListener('change', function () {
+    recalc();
+    clearError('invitationModel');
+  });
+  qty.addEventListener('input', function () {
+    recalc();
+    clearError('quantity');
+  });
+
+  /* Clear error styling as soon as the user fixes a field */
+  ['customerName', 'email', 'mrName', 'mrsName',
+   'invitationTheme', 'invitationColor'].forEach(function (id) {
+    const el = document.getElementById(id);
+    el.addEventListener('input',  () => clearError(id));
+    el.addEventListener('change', () => clearError(id));
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (validateForm()) {
+      showThankYou();
+    }
+  });
+
+  document.getElementById('backHomeBtn')
+          .addEventListener('click', function () {
+            window.location.href = 'index.html';
+          });
+}
+
+/* ---------- Recalculate price (instant on every change) ---------- */
+function recalc() {
+  const modelSel  = document.getElementById('invitationModel');
+  const qtyEl     = document.getElementById('quantity');
+
+  const modelKey  = modelSel.value;
+  const price      = modelKey ? MODEL_PRICES[modelKey] : 0;
+  const qty        = Math.max(0, parseInt(qtyEl.value, 10) || 0);
+  const total      = price * qty;
+
+  const modelLabel = modelKey
+    ? modelSel.options[modelSel.selectedIndex].text.replace(/ — ₹\d+$/, '')
+    : '—';
+
+  document.getElementById('modelPriceDisplay').textContent = '₹' + price;
+  document.getElementById('totalPriceDisplay').textContent  = '₹' + total;
+  document.getElementById('summaryModel').textContent       = modelLabel;
+  document.getElementById('summaryPrice').textContent       = '₹' + price;
+  document.getElementById('summaryQty').textContent          = qty;
+  document.getElementById('summaryTotal').textContent        = '₹' + total;
+}
+
+/* ---------- Validation ---------- */
+function validateForm() {
+  let ok = true;
+  const fields = [
+    { id: 'customerName',    test: v => v.trim().length >= 2,
+      msg: 'Please enter your name (min 2 characters).' },
+    { id: 'email',           test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+      msg: 'Please enter a valid email address.' },
+    { id: 'mrName',          test: v => v.trim().length >= 2,
+      msg: 'Please enter the Mr. Name.' },
+    { id: 'mrsName',         test: v => v.trim().length >= 2,
+      msg: 'Please enter the Mrs. Name.' },
+    { id: 'invitationModel', test: v => !!v,
+      msg: 'Please select an invitation model.' },
+    { id: 'invitationTheme', test: v => !!v,
+      msg: 'Please select an invitation theme.' },
+    { id: 'quantity',        test: v => (parseInt(v, 10) || 0) >= 1,
+      msg: 'Please enter at least 1 invitation.' },
+    { id: 'invitationColor', test: v => !!v,
+      msg: 'Please select an invitation color.' }
+  ];
+
+  fields.forEach(function (f) {
+    const el = document.getElementById(f.id);
+    if (!f.test(el.value)) {
+      showError(f.id, f.msg);
+      ok = false;
+    } else {
+      clearError(f.id);
+    }
+  });
+
+  return ok;
+}
+
+function showError(id, msg) {
+  const errEl = document.querySelector('.error[data-for="' + id + '"]');
+  if (errEl) errEl.textContent = msg;
+  const field = document.getElementById(id).closest('.field');
+  if (field) field.classList.add('invalid');
+}
+
+function clearError(id) {
+  const errEl = document.querySelector('.error[data-for="' + id + '"]');
+  if (errEl) errEl.textContent = '';
+  const field = document.getElementById(id).closest('.field');
+  if (field) field.classList.remove('invalid');
+}
+
+/* ---------- Show Thank You, hide order form ---------- */
+function showThankYou() {
+  document.getElementById('orderGrid').classList.add('hidden');
+  document.getElementById('thankYouSection').classList.remove('hidden');
+  document.getElementById('thankYouSection')
+          .scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+
+  </script>
+
+
+</body>
+</html>

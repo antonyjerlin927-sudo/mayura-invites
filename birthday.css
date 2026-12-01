@@ -1,0 +1,1344 @@
+@import url("https://fonts.googleapis.com/css2?family=Arapey&family=Zilla+Slab:wght@400;500;600;700&display=swap");
+
+/* navbar */
+.nav-contain{
+    display: flex;
+    background-color: #3B2925;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  
+    
+}
+#navbarNav{
+    display: flex;
+    flex-direction: row;
+    color: #FFF9F0;
+    justify-content: center;
+    margin-left: 68px;
+}
+.nav-list{
+    color: #FFF9F0;
+    justify-content: center;
+     font-family: "Arapey", serif;
+     font-size: 19px;
+}
+
+.nav-btn{
+    width: 120px;
+    height: 50px;
+background-color: #D0A15F;
+border-color: #D0A15F;
+border-radius: 50px;
+margin-left: 110px;
+}
+
+
+/* Dropdown Parent */
+.invitation-dropdown {
+    position: relative;
+}
+
+/* Dropdown Menu */
+.invitation-dropdown .invitation-menu {
+    display: none;
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+
+    min-width: 230px;
+    padding: 8px 0;
+    margin: 0;
+
+    list-style: none;
+    background: #FFF8F0;
+
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+    z-index: 9999;
+}
+
+/* Show Dropdown on Hover */
+.invitation-dropdown:hover .invitation-menu {
+    display: block;
+}
+
+/* Dropdown Links */
+.invitation-dropdown .invitation-menu li a {
+    display: block;
+    padding: 12px 18px;
+
+    color: #3B2925;
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap;
+
+    transition: 0.3s ease;
+}
+
+/* Hover Effect */
+.invitation-dropdown .invitation-menu li a:hover {
+    background: #D0A15F;
+    color: #3B2925;
+    padding-left: 25px;
+}
+
+/* Arrow */
+.dropdown-arrow {
+    font-size: 10px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.invitation-dropdown:hover .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.jer {
+    height: 300px;
+    background-image: url("breacramb.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Light pink overlay */
+.jer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 248, 240, 0.45);
+}
+
+/* Breadcrumb center alignment */
+.jer nav {
+    position: relative;
+    z-index: 1;
+}
+
+.breadcrumb {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Home - White */
+.breadcrumb-link {
+    color: #D0A15F;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+     font-family: "Arapey", serif;
+     font-size: 19px;
+}
+
+/* About - Logo brown */
+.breadcrumb-link.active {
+    color: #9A7660;
+    font-weight: 600;
+}
+
+/* Breadcrumb divider */
+.breadcrumb-divider::before {
+    content: "/";
+    color: #D0A15F;
+    font-size: 18px;
+     font-family: "Arapey", serif;
+     font-size: 19px;
+}
+
+
+
+/* Mayura Invites - Birthday Gallery */
+.mayura-birthday-gallery {
+    --birth-bg: #FFF8F0;
+    --birth-card: #FFFFFF;
+    --birth-text: #3E3430;
+    --birth-brown: #9A7660;
+    --birth-rose: #C58C9B;
+    --birth-gold: #C9A227;
+
+    background: var(--birth-bg);
+    padding: 65px 6%;
+    color: var(--birth-text);
+    font-family: "Poppins", sans-serif;
+}
+
+/* Heading */
+.mayura-birthday-gallery .birthday-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.mayura-birthday-gallery .birthday-label {
+    display: inline-block;
+    color: var(--birth-rose);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.mayura-birthday-gallery .birthday-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 0 0 12px;
+    color: var(--birth-text);
+}
+
+.mayura-birthday-gallery .birthday-heading p {
+    margin: 0;
+    color: #806D64;
+    font-size: 14px;
+}
+
+/* Search and filters */
+.mayura-birthday-gallery .birthday-toolbar {
+    max-width: 1200px;
+    margin: 0 auto 25px;
+}
+
+.mayura-birthday-gallery .birthday-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+    border: 1px solid #EAD9D5;
+    border-radius: 30px;
+    padding: 12px 20px;
+    max-width: 520px;
+    margin: 0 auto 20px;
+    box-shadow: 0 5px 18px rgba(80, 48, 45, 0.05);
+}
+
+.mayura-birthday-gallery .birthday-search span {
+    color: var(--birth-rose);
+    font-size: 25px;
+    line-height: 1;
+}
+
+.mayura-birthday-gallery .birthday-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--birth-text);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.mayura-birthday-gallery .birthday-search input::placeholder {
+    color: #A99A92;
+}
+
+.mayura-birthday-gallery .birthday-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.mayura-birthday-gallery .birthday-filters select {
+    min-width: 145px;
+    max-width: 210px;
+    padding: 11px 13px;
+    border: 1px solid #E6D5D0;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #67554C;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mayura-birthday-gallery .birthday-filters select:focus {
+    border-color: var(--birth-rose);
+    box-shadow: 0 0 0 3px rgba(197, 140, 155, 0.15);
+}
+
+.mayura-birthday-gallery .birthday-reset {
+    border: 1px solid var(--birth-rose);
+    border-radius: 9px;
+    padding: 10px 18px;
+    background: var(--birth-rose);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.mayura-birthday-gallery .birthday-reset:hover {
+    background: var(--birth-brown);
+    transform: translateY(-2px);
+}
+
+/* Results */
+.mayura-birthday-gallery .birthday-results {
+    max-width: 1200px;
+    margin: 0 auto 18px;
+    color: #907D73;
+    font-size: 12px;
+}
+
+/* Card grid */
+.mayura-birthday-gallery .birthday-card-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.mayura-birthday-gallery .birthday-card {
+    min-width: 0;
+    background: var(--birth-card);
+    border: 1px solid #F0E2DE;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 7px 22px rgba(72, 46, 42, 0.07);
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+    animation-duration: 0.7s;
+    animation-fill-mode: both;
+}
+
+.mayura-birthday-gallery .birthday-card:hover {
+    box-shadow: 0 15px 30px rgba(72, 46, 42, 0.13);
+    border-color: #E2C1C8;
+}
+
+/* Images */
+.mayura-birthday-gallery .birthday-image {
+    height: 245px;
+    position: relative;
+    overflow: hidden;
+    background: #F5E7E4;
+}
+
+.mayura-birthday-gallery .birthday-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.mayura-birthday-gallery .birthday-card:hover .birthday-image img {
+    transform: scale(1.06);
+}
+
+.mayura-birthday-gallery .birthday-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 11px;
+    background: rgba(255, 248, 240, 0.94);
+    color: var(--birth-brown);
+    border-radius: 20px;
+    font-size: 10px;
+    letter-spacing: 0.3px;
+}
+
+/* Card details */
+.mayura-birthday-gallery .birthday-card-info {
+    padding: 16px;
+}
+
+.mayura-birthday-gallery .birthday-card-info h3 {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: var(--birth-text);
+}
+
+.mayura-birthday-gallery .birthday-card-info p {
+    min-height: 34px;
+    margin: 0 0 15px;
+    color: #8A786F;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.mayura-birthday-gallery .birthday-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.mayura-birthday-gallery .birthday-card-price {
+    color: var(--birth-brown);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mayura-birthday-gallery .birthday-choose {
+    border: 1px solid var(--birth-rose);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--birth-rose);
+    padding: 7px 15px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.mayura-birthday-gallery .birthday-choose:hover {
+    background: var(--birth-rose);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+/* Different card animations */
+.mayura-birthday-gallery .anim-float:hover {
+    transform: translateY(-8px);
+}
+
+.mayura-birthday-gallery .anim-zoom:hover {
+    transform: scale(1.025);
+}
+
+.mayura-birthday-gallery .anim-tilt:hover {
+    transform: translateY(-6px) rotate(1deg);
+}
+
+.mayura-birthday-gallery .anim-slide:hover {
+    transform: translateX(5px);
+}
+
+.mayura-birthday-gallery .anim-glow:hover {
+    box-shadow: 0 12px 28px rgba(197, 140, 155, 0.25);
+}
+
+.mayura-birthday-gallery .anim-flip:hover {
+    transform: perspective(700px) rotateY(3deg) translateY(-4px);
+}
+
+.mayura-birthday-gallery .anim-rise:hover {
+    transform: translateY(-10px);
+}
+
+.mayura-birthday-gallery .anim-soft:hover {
+    transform: scale(1.02);
+}
+
+.mayura-birthday-gallery .anim-swing:hover {
+    transform: rotate(-1deg) translateY(-4px);
+}
+
+.mayura-birthday-gallery .anim-pop:hover {
+    transform: translateY(-5px) scale(1.015);
+}
+
+.mayura-birthday-gallery .anim-rotate:hover {
+    transform: rotate(1deg) translateY(-5px);
+}
+
+.mayura-birthday-gallery .anim-bounce:hover {
+    transform: translateY(-7px);
+}
+
+/* No results */
+.mayura-birthday-gallery .birthday-no-results {
+    display: none;
+    text-align: center;
+    color: #907D73;
+    font-size: 14px;
+    padding: 35px 10px;
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
+    .mayura-birthday-gallery .birthday-card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 760px) {
+    .mayura-birthday-gallery {
+        padding: 45px 5%;
+    }
+
+    .mayura-birthday-gallery .birthday-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .mayura-birthday-gallery .birthday-image {
+        height: 220px;
+    }
+
+    .mayura-birthday-gallery .birthday-card-info {
+        padding: 13px;
+    }
+
+    .mayura-birthday-gallery .birthday-card-info h3 {
+        font-size: 15px;
+    }
+
+    .mayura-birthday-gallery .birthday-card-info p {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mayura-birthday-gallery .birthday-card-grid {
+        gap: 11px;
+    }
+
+    .mayura-birthday-gallery .birthday-image {
+        height: 175px;
+    }
+
+    .mayura-birthday-gallery .birthday-card-info {
+        padding: 11px;
+    }
+
+    .mayura-birthday-gallery .birthday-card-info h3 {
+        font-size: 13px;
+    }
+
+    .mayura-birthday-gallery .birthday-card-info p {
+        min-height: 45px;
+        margin-bottom: 10px;
+    }
+
+    .mayura-birthday-gallery .birthday-card-price {
+        font-size: 12px;
+    }
+
+    .mayura-birthday-gallery .birthday-choose {
+        padding: 6px 10px;
+        font-size: 10px;
+    }
+
+    .mayura-birthday-gallery .birthday-filters select {
+        width: 100%;
+        max-width: none;
+    }
+
+    .mayura-birthday-gallery .birthday-reset {
+        width: 100%;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .mayura-birthday-gallery *,
+    .mayura-birthday-gallery *::before,
+    .mayura-birthday-gallery *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* MAYURA INVITES - FONT SYSTEM */
+/* Default font for paragraphs, navigation, links, buttons and other text */
+* {
+    font-family: "Zilla Slab", serif !important;
+}
+
+/* Arapey for all heading elements */
+h1, h2, h3, h4, h5, h6,
+[class*="heading"] h1,
+[class*="heading"] h2,
+[class*="heading"] h3,
+[class*="title"] h1,
+[class*="title"] h2,
+[class*="title"] h3 {
+    font-family: "Arapey", serif !important;
+}
+
+
+/* footer */
+
+/* ==============================
+   MAYURA INVITES FOOTER
+================================ */
+
+.mayura-footer {
+    background: #17120E;
+    color: #FFF8F0;
+    padding: 31px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Logo */
+.mayura-footer .mayura-footer-logo {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 600;
+    color: #E8C98A;
+    margin-bottom: 18px;
+}
+
+.mayura-footer .mayura-footer-logo span {
+    color: #C99A52;
+}
+
+/* Paragraph */
+.mayura-footer .mayura-footer-about,
+.mayura-footer .mayura-footer-location {
+    color: #D8C8B4;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* Column headings */
+.mayura-footer .mayura-footer-title {
+    color: #E8C98A;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.mayura-footer .mayura-footer-title::after {
+    content: "";
+    display: block;
+    width: 35px;
+    height: 2px;
+    /* background: #C99A52; */
+    margin-top: 9px;
+}
+
+/* Quick links */
+.mayura-footer .mayura-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mayura-footer .mayura-footer-links li {
+    margin-bottom: 11px;
+}
+
+.mayura-footer .mayura-footer-links a {
+    color: #D8C8B4;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.mayura-footer .mayura-footer-links a:hover {
+    color: #E8C98A;
+    padding-left: 5px;
+}
+
+/* Contact details */
+.mayura-footer .mayura-footer-contact p {
+    color: #D8C8B4;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.mayura-footer .mayura-footer-label {
+    display: block;
+    color: #C99A52;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.mayura-footer .mayura-footer-contact a {
+    color: #D8C8B4;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.mayura-footer .mayura-footer-contact a:hover {
+    color: #E8C98A;
+}
+
+/* Social links */
+.mayura-footer-social {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 22px;
+}
+
+.mayura-footer-social a {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #C9A227;
+    font-size: 19px;
+
+    border: 1px solid #C9A227;
+    border-radius: 50%;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.mayura-footer-social a:hover {
+    background: #C9A227;
+    color: #ffffff;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(201, 162, 39, 0.3);
+}
+/* Footer Social Icons */
+.mayura-footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mayura-footer-social i {
+    font-family: "Font Awesome 6 Brands" !important;
+    font-weight: 400 !important;
+    font-style: normal;
+    font-size: 22px;
+}
+
+/* Google map */
+.mayura-footer .mayura-footer-map {
+    width: 100%;
+     height: 300px;
+    width: 300px;
+    border: 1px solid #765333;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mayura-footer .mayura-footer-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+/* Bottom section */
+.mayura-footer .mayura-footer-bottom {
+    border-top: 1px solid #4B3827;
+    margin-top: 40px;
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.mayura-footer .mayura-footer-bottom p {
+    color: #B9A58E;
+    font-size: 15px;
+    margin-top: 10px;
+    margin: 0;
+}
+
+/* Keep all 4 footer items in one horizontal row */
+.mayura-footer .mayura-footer-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+}
+
+/* Each item takes 25% width */
+.mayura-footer .mayura-footer-item {
+    flex: 0 0 25%;
+    max-width: 25%;
+}
+
+
+/* QUICK LINKS */
+
+.mayura-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mayura-footer-links li {
+    margin-bottom: 13px;
+}
+
+.mayura-footer-links li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #FFF8F0;
+    text-decoration: none;
+
+    font-family: "Zilla Slab", serif;
+    font-size: 16px;
+
+    transition: all 0.3s ease;
+}
+
+/* Quick Link Icons */
+
+.mayura-footer-links li a i {
+    width: 18px;
+    color: #C9A227;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+/* Quick Links Hover */
+
+.mayura-footer-links li a:hover {
+    color: #E8C98A;
+    padding-left: 5px;
+}
+
+.mayura-footer-links li a:hover i {
+    color: #E8C98A;
+    transform: scale(1.15);
+}
+
+
+/* CONTACT DETAILS */
+
+.mayura-footer-contact {
+    color: #FFF8F0;
+    font-family: "Zilla Slab", serif;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* Contact Heading + Icons */
+
+.mayura-footer-contact span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #E8C98A;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* Contact Icons */
+
+.mayura-footer-contact span i {
+    width: 18px;
+    color: #C9A227;
+    font-size: 15px;
+}
+
+/* Contact Links */
+
+.mayura-footer-contact a {
+    color: #FFF8F0;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.mayura-footer-contact a:hover {
+    color: #E8C98A;
+    padding-left: 3px;
+}
+
+/* Quick Links Icons */
+.mayura-footer-links li a i {
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    font-style: normal;
+    color: #C9A227 !important;
+    font-size: 16px;
+    width: 20px;
+    display: inline-block;
+}
+
+/* Contact Icons */
+.mayura-footer-contact span i {
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    font-style: normal;
+    color: #C9A227 !important;
+    font-size: 16px;
+    width: 20px;
+    display: inline-block;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .mayura-footer-item {
+        margin-bottom: 30px;
+    }
+
+    .mayura-footer-links li a {
+        font-size: 15px;
+    }
+
+    .mayura-footer-contact {
+        font-size: 14px;
+    }
+
+}
+
+
+/* Responsive: 2 items per row on tablet */
+@media (max-width: 991px) {
+    .mayura-footer .mayura-footer-row {
+        flex-wrap: wrap;
+    }
+
+    .mayura-footer .mayura-footer-item {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+/* Responsive: 1 item per row on mobile */
+@media (max-width: 575px) {
+    .mayura-footer .mayura-footer-item {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+/* Responsive */
+@media (max-width: 767px) {
+    .mayura-footer {
+        padding: 40px 0 20px;
+    }
+
+    .mayura-footer .mayura-footer-bottom {
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+/* popup */
+
+
+/* ==================================
+   MAYURA EXPLORE POPUP
+================================== */
+
+.mayura-explore-overlay,
+.mayura-explore-overlay * {
+    box-sizing: border-box;
+}
+
+/* OVERLAY */
+
+.mayura-explore-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(62, 43, 31, 0.48);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    z-index: 99999;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.4s ease,
+                visibility 0.4s ease;
+}
+
+.mayura-explore-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* POPUP BOX */
+
+.mayura-explore-box {
+    position: relative;
+
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 40px;
+
+    background: #FFFDF9;
+
+    border: 1px solid #E5C58F;
+    border-radius: 22px;
+
+    box-shadow: 0 25px 70px rgba(62, 43, 31, 0.22);
+
+    transform: translateY(35px) scale(0.94);
+
+    transition: transform 0.4s ease;
+}
+
+.mayura-explore-overlay.active .mayura-explore-box {
+    transform: translateY(0) scale(1);
+}
+
+
+/* TOP GOLD LINE */
+
+.mayura-explore-box::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #C58C9B,
+        #C9A227,
+        #9A7660,
+        #C58C9B
+    );
+
+    border-radius: 22px 22px 0 0;
+}
+
+
+/* CLOSE BUTTON */
+
+.mayura-explore-close {
+    position: absolute;
+
+    top: 17px;
+    right: 18px;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #F8EBDD;
+    color: #76502D;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.mayura-explore-close:hover {
+    background: #A87535;
+    color: white;
+    transform: rotate(90deg);
+}
+
+
+/* HEADER */
+
+.mayura-explore-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.mayura-explore-tag {
+    color: #A87535;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.mayura-explore-header h2 {
+    margin: 12px 0;
+
+    color: #76502D;
+
+    font-family: Georgia, serif;
+    font-size: 35px;
+    font-weight: normal;
+    line-height: 1.3;
+}
+
+.mayura-explore-header h2 span {
+    display: block;
+
+    color: #B77B8B;
+    font-style: italic;
+}
+
+.mayura-explore-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin: 17px 0;
+
+    color: #C9A227;
+}
+
+.mayura-explore-divider span {
+    width: 40px;
+    height: 1px;
+    background: #C9A227;
+}
+
+.mayura-explore-header p {
+    margin: 0;
+
+    color: #806B57;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* FORM GROUP */
+
+.mayura-explore-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-bottom: 18px;
+}
+
+.mayura-explore-group label {
+    color: #76502D;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* INPUT */
+
+.mayura-explore-group input,
+.mayura-explore-group textarea {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid #E2CFB4;
+    border-radius: 8px;
+
+    background: #FFFCF7;
+    color: #3E2B1F;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+
+.mayura-explore-group input {
+    min-height: 46px;
+}
+
+.mayura-explore-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.mayura-explore-group input::placeholder,
+.mayura-explore-group textarea::placeholder {
+    color: #B5A18D;
+}
+
+
+/* INPUT FOCUS */
+
+.mayura-explore-group input:focus,
+.mayura-explore-group textarea:focus {
+    border-color: #B77B8B;
+
+    background: #FFFFFF;
+
+    box-shadow: 0 0 0 3px rgba(197, 140, 155, 0.14);
+}
+
+
+/* BUTTONS */
+
+.mayura-explore-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.mayura-explore-buttons button {
+    flex: 1;
+
+    min-height: 47px;
+    padding: 12px 18px;
+
+    border-radius: 30px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+/* CANCEL */
+
+.mayura-explore-cancel {
+    border: 1px solid #D8C4AC;
+
+    background: transparent;
+    color: #806B57;
+}
+
+.mayura-explore-cancel:hover {
+    background: #F8EBDD;
+    border-color: #A87535;
+}
+
+
+/* SEND */
+
+.mayura-explore-send {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: 1px solid #A87535;
+
+    background: #A87535;
+    color: #FFF8F0;
+}
+
+.mayura-explore-send span {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.mayura-explore-send:hover {
+    background: #76502D;
+    border-color: #76502D;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 18px rgba(118, 80, 45, 0.2);
+}
+
+.mayura-explore-send:hover span {
+    transform: translateX(4px);
+}
+
+
+/* SUCCESS MESSAGE */
+
+.mayura-explore-success {
+    display: none;
+
+    margin-top: 18px;
+    padding: 14px;
+
+    border: 1px solid #D7BC81;
+    border-radius: 8px;
+
+    background: #FFF6E6;
+    color: #76502D;
+
+    text-align: center;
+    font-size: 13px;
+}
+
+.mayura-explore-success.show {
+    display: block;
+    animation: mayuraExploreSuccess 0.4s ease;
+}
+
+@keyframes mayuraExploreSuccess {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+
+    .mayura-explore-overlay {
+        padding: 14px;
+    }
+
+    .mayura-explore-box {
+        padding: 35px 22px 25px;
+        border-radius: 16px;
+    }
+
+    .mayura-explore-header h2 {
+        font-size: 29px;
+    }
+
+    .mayura-explore-buttons {
+        flex-direction: column;
+    }
+
+    .mayura-explore-buttons button {
+        width: 100%;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mayura-explore-overlay,
+    .mayura-explore-box,
+    .mayura-explore-overlay * {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}

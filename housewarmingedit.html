@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayura Invites | Create Invitation</title>
+  <link rel="stylesheet" href="housewarmingedit.css" />
+  <!-- html2canvas for image export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- jsPDF for PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <!-- ========================= HEADER ========================= -->
+  <!-- <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">M</span>
+      <span class="brand-name">Mayura Invites</span>
+    </div>
+    <nav class="header-nav">
+      <span class="header-tag">Create Invitation</span>
+    </nav>
+  </header> -->
+
+  <!-- ========================= PAGE 1: CREATE INVITATION ========================= -->
+  <section id="page-create" class="page active">
+    <div class="page-container">
+      <div class="page-intro">
+        <h1 class="page-title">Create Your Invitation</h1>
+        <p class="page-subtitle">Choose a style to begin crafting a beautiful, personalized invitation. Pick a curated invitation style or a general theme below.</p>
+      <a href="createinvitation.html" style="margin-right: 1050px;"><button class="btn btn-ghost" id="backToCreate">&#8592; Back</button></a>
+      </div>
+
+      <!-- Invitation Style Buttons -->
+      <div class="theme-block">
+        <h2 class="block-title">Invitation Styles</h2>
+        <p class="block-hint">Curated, ready-to-use design directions.</p>
+        <div class="theme-grid" id="styleGrid">
+          <button class="theme-card style-card" data-theme="traditional-gold">
+            <div class="theme-preview preview-traditional-gold"></div>
+            <div class="theme-card-body">
+              <span class="theme-icon">&#8962;</span>
+              <span class="theme-name">Traditional Gold</span>
+            </div>
+          </button>
+          <button class="theme-card style-card" data-theme="floral-home">
+            <div class="theme-preview preview-floral-home"></div>
+            <div class="theme-card-body">
+              <span class="theme-icon">&#10047;</span>
+              <span class="theme-name">Floral Home</span>
+            </div>
+          </button>
+          <button class="theme-card style-card" data-theme="sage-minimal">
+            <div class="theme-preview preview-sage-minimal"></div>
+            <div class="theme-card-body">
+              <span class="theme-icon">&#10022;</span>
+              <span class="theme-name">Sage Minimal</span>
+            </div>
+          </button>
+          <button class="theme-card style-card" data-theme="modern-home">
+            <div class="theme-preview preview-modern-home"></div>
+            <div class="theme-card-body">
+              <span class="theme-icon">&#8962;</span>
+              <span class="theme-name">Modern Home</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- General Theme Buttons -->
+      <div class="theme-block">
+        <h2 class="block-title">General Themes</h2>
+        <p class="block-hint">Pick a single aesthetic to explore matching templates.</p>
+        <div class="theme-grid general-grid" id="generalGrid">
+          <button class="theme-pill" data-theme="traditional">Traditional</button>
+          <button class="theme-pill" data-theme="floral">Floral</button>
+          <button class="theme-pill" data-theme="modern">Modern</button>
+          <button class="theme-pill" data-theme="gold">Gold</button>
+          <button class="theme-pill" data-theme="sage">Sage</button>
+          <button class="theme-pill" data-theme="minimal">Minimal</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= PAGE 2: TEMPLATE SELECTION ========================= -->
+  <section id="page-templates" class="page">
+    <div class="page-container">
+      <div class="page-head">
+        <button class="btn btn-ghost" id="backToCreate">&#8592; Back</button>
+        <div>
+          <h1 class="page-title" id="templateThemeTitle">Templates</h1>
+          <p class="page-subtitle" id="templateThemeSubtitle">Choose a template to start editing.</p>
+        </div>
+      </div>
+      <div class="templates-grid" id="templatesGrid"><!-- JS injects template cards --></div>
+    </div>
+  </section>
+
+  <!-- ========================= PAGE 3: EDITOR ========================= -->
+  <section id="page-editor" class="page">
+    <!-- Editor Top Toolbar -->
+    <div class="editor-toolbar">
+      <div class="toolbar-left">
+        <button class="btn btn-ghost" id="backToTemplates">&#8592; Templates</button>
+        <button class="btn btn-ghost" id="backToCreateFromEditor">Home</button>
+      </div>
+      <div class="toolbar-center">
+        <span class="editor-title" id="editorTemplateName">Invitation Editor</span>
+      </div>
+      <div class="toolbar-right">
+        <button class="btn btn-ghost" id="btnUndo" title="Undo (Ctrl+Z)">&#8630; Undo</button>
+        <button class="btn btn-ghost" id="btnRedo" title="Redo (Ctrl+Y)">&#8634; Redo</button>
+        <button class="btn btn-primary" id="btnDownloadPng">Download PNG</button>
+        <button class="btn btn-outline" id="btnDownloadPdf">Download PDF</button>
+      </div>
+    </div>
+
+    <div class="editor-body">
+      <!-- LEFT TOOL PANEL -->
+      <aside class="editor-side" id="editorSide">
+        <div class="side-tabs">
+          <button class="side-tab active" data-tab="text">Text</button>
+          <button class="side-tab" data-tab="font">Font</button>
+          <button class="side-tab" data-tab="color">Color</button>
+          <button class="side-tab" data-tab="bg">Background</button>
+          <button class="side-tab" data-tab="elements">Elements</button>
+          <button class="side-tab" data-tab="image">Image</button>
+        </div>
+
+        <div class="side-panels">
+          <!-- TEXT PANEL -->
+          <div class="side-panel active" data-panel="text">
+            <h3 class="panel-title">Text</h3>
+            <button class="btn btn-primary full" id="btnAddText">+ Add Text Box</button>
+            <label class="field-label">Edit Selected Text</label>
+            <textarea id="textContentInput" class="text-input" rows="4" placeholder="Select a text element, then type here..."></textarea>
+            <button class="btn btn-outline full" id="btnDeleteElement">Delete Selected Element</button>
+          </div>
+
+          <!-- FONT PANEL -->
+          <div class="side-panel" data-panel="font">
+            <h3 class="panel-title">Font Options</h3>
+            <label class="field-label">Font Family</label>
+            <select id="fontFamilySelect" class="select-input">
+              <option value="Georgia, serif">Georgia</option>
+              <option value="'Times New Roman', serif">Times New Roman</option>
+              <option value="'Playfair Display', Georgia, serif">Playfair Display</option>
+              <option value="Garamond, serif">Garamond</option>
+              <option value="'Courier New', monospace">Courier New</option>
+              <option value="Arial, sans-serif">Arial</option>
+              <option value="'Helvetica Neue', sans-serif">Helvetica</option>
+              <option value="Verdana, sans-serif">Verdana</option>
+              <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+              <option value="'Brush Script MT', cursive">Brush Script</option>
+              <option value="'Lucida Handwriting', cursive">Lucida Handwriting</option>
+              <option value="Copperplate, 'Papyrus', fantasy">Copperplate</option>
+            </select>
+
+            <label class="field-label">Font Size <span id="fontSizeValue">24</span>px</label>
+            <input type="range" id="fontSizeRange" min="8" max="120" value="24" class="range-input" />
+
+            <label class="field-label">Font Style</label>
+            <div class="button-row">
+              <button class="toggle-btn" id="btnBold" title="Bold"><b>B</b></button>
+              <button class="toggle-btn" id="btnItalic" title="Italic"><i>I</i></button>
+              <button class="toggle-btn" id="btnUnderline" title="Underline"><u>U</u></button>
+            </div>
+
+            <label class="field-label">Text Alignment</label>
+            <div class="button-row">
+              <button class="toggle-btn align-btn" data-align="left" title="Align Left">&#8801;</button>
+              <button class="toggle-btn align-btn" data-align="center" title="Align Center">&#8802;</button>
+              <button class="toggle-btn align-btn" data-align="right" title="Align Right">&#8803;</button>
+            </div>
+
+            <label class="field-label">Letter Spacing <span id="letterSpacingValue">0</span>px</label>
+            <input type="range" id="letterSpacingRange" min="-2" max="20" value="0" step="0.5" class="range-input" />
+          </div>
+
+          <!-- COLOR PANEL -->
+          <div class="side-panel" data-panel="color">
+            <h3 class="panel-title">Text Color</h3>
+            <label class="field-label">Pick a Color</label>
+            <input type="color" id="textColorPicker" value="#2c2c2c" class="color-input" />
+            <label class="field-label">Quick Palette</label>
+            <div class="swatch-grid" id="textSwatchGrid"></div>
+
+            <h3 class="panel-title" style="margin-top:18px;">Element / Shape Color</h3>
+            <input type="color" id="shapeColorPicker" value="#c9a227" class="color-input" />
+            <div class="swatch-grid" id="shapeSwatchGrid"></div>
+          </div>
+
+          <!-- BACKGROUND PANEL -->
+          <div class="side-panel" data-panel="bg">
+            <h3 class="panel-title">Background</h3>
+            <label class="field-label">Background Color</label>
+            <input type="color" id="bgColorPicker" value="#faf6f0" class="color-input" />
+
+            <label class="field-label">Quick Colors</label>
+            <div class="swatch-grid" id="bgSwatchGrid"></div>
+
+            <label class="field-label">Gradient Presets</label>
+            <div class="gradient-grid" id="gradientGrid"></div>
+
+            <label class="field-label">Background Image</label>
+            <input type="file" id="bgImageUpload" accept="image/*" class="file-input" />
+            <button class="btn btn-outline full" id="btnClearBgImage">Remove Background Image</button>
+          </div>
+
+          <!-- ELEMENTS PANEL -->
+          <div class="side-panel" data-panel="elements">
+            <h3 class="panel-title">Decorative Elements</h3>
+            <label class="field-label">Flowers & Botanicals</label>
+            <div class="element-grid" id="elementGridFloral"></div>
+
+            <label class="field-label">Frames & Dividers</label>
+            <div class="element-grid" id="elementGridFrames"></div>
+
+            <label class="field-label">Icons & Stickers</label>
+            <div class="element-grid" id="elementGridIcons"></div>
+          </div>
+
+          <!-- IMAGE PANEL -->
+          <div class="side-panel" data-panel="image">
+            <h3 class="panel-title">Image Editing</h3>
+            <label class="field-label">Upload Image</label>
+            <input type="file" id="imageUpload" accept="image/*" class="file-input" />
+            <p class="panel-hint">After adding, drag to move, use corner handle to resize, and the top handle to rotate.</p>
+            <button class="btn btn-outline full" id="btnDeleteImage">Remove Selected Image</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CANVAS AREA -->
+      <div class="canvas-area">
+        <div class="canvas-wrap">
+          <div id="canvas" class="canvas">
+            <!-- Elements injected here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PROPERTIES PANEL -->
+      <aside class="editor-props" id="editorProps">
+        <h3 class="panel-title">Properties</h3>
+        <div id="propsEmpty" class="props-empty">
+          <p>Select an element on the canvas to edit its properties.</p>
+        </div>
+        <div id="propsContent" class="props-content hidden">
+          <label class="field-label">Position X <span id="propXVal">0</span></label>
+          <input type="range" id="propX" min="0" max="600" value="0" class="range-input" />
+          <label class="field-label">Position Y <span id="propYVal">0</span></label>
+          <input type="range" id="propY" min="0" max="840" value="0" class="range-input" />
+          <label class="field-label">Width <span id="propWVal">100</span></label>
+          <input type="range" id="propW" min="20" max="600" value="100" class="range-input" />
+          <label class="field-label">Height <span id="propHVal">50</span></label>
+          <input type="range" id="propH" min="20" max="840" value="50" class="range-input" />
+          <label class="field-label">Rotation <span id="propRotVal">0</span>&deg;</label>
+          <input type="range" id="propRot" min="-180" max="180" value="0" class="range-input" />
+          <label class="field-label">Opacity <span id="propOpVal">100</span>%</label>
+          <input type="range" id="propOpacity" min="0" max="100" value="100" class="range-input" />
+          <div class="button-row">
+            <button class="btn btn-outline full" id="btnDuplicate">Duplicate</button>
+            <button class="btn btn-outline full" id="btnBringFront">Bring Front</button>
+            <button class="btn btn-outline full" id="btnSendBack">Send Back</button>
+          </div>
+          <button class="btn btn-danger full" id="btnDeleteElementProps">Delete Element</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+<script>
+
+/* ============================================================
+   Mayura Invites - Invitation Editor
+   housewarmingedit.js
+   ============================================================ */
+
+(function () {
+  "use strict";
+
+  /* ============================================================
+     CONSTANTS & STATE
+     ============================================================ */
+  const CANVAS_W = 600;
+  const CANVAS_H = 840;
+
+  // Master state
+  let state = {
+    background: { type: "color", value: "#faf6f0" },
+    elements: [],
+    selectedId: null,
+    templateName: "Untitled"
+  };
+
+  // History stacks
+  const history = { past: [], future: [] };
+  const MAX_HISTORY = 50;
+
+  let elementIdCounter = 1;
+  let currentTheme = null;
+  let currentTemplate = null;
+
+  // Interaction state
+  let interaction = null; // { type, startX, startY, el, origX, origY, origW, origH, origRot, cx, cy }
+
+  /* ============================================================
+     DECORATIVE SVG LIBRARY
+     ============================================================ */
+  const SVG_LIB = {
+    // Floral
+    flowerRose: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="CURRENTCOLOR" stroke-width="2"><circle cx="50" cy="50" r="8" fill="CURRENTCOLOR"/><path d="M50 42 C 42 30, 58 30, 50 42 Z" fill="CURRENTCOLOR" opacity="0.8"/><path d="M50 42 C 42 30, 58 30, 50 42 Z" fill="CURRENTCOLOR" opacity="0.8" transform="rotate(72 50 50)"/><path d="M50 42 C 42 30, 58 30, 50 42 Z" fill="CURRENTCOLOR" opacity="0.8" transform="rotate(144 50 50)"/><path d="M50 42 C 42 30, 58 30, 50 42 Z" fill="CURRENTCOLOR" opacity="0.8" transform="rotate(216 50 50)"/><path d="M50 42 C 42 30, 58 30, 50 42 Z" fill="CURRENTCOLOR" opacity="0.8" transform="rotate(288 50 50)"/></g></svg>`,
+    flowerSimple: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g fill="CURRENTCOLOR"><circle cx="50" cy="50" r="6"/><ellipse cx="50" cy="30" rx="10" ry="16" opacity="0.85"/><ellipse cx="50" cy="70" rx="10" ry="16" opacity="0.85"/><ellipse cx="30" cy="50" rx="16" ry="10" opacity="0.85"/><ellipse cx="70" cy="50" rx="16" ry="10" opacity="0.85"/></g></svg>`,
+    leaf: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 C 20 30, 20 70, 50 90 C 80 70, 80 30, 50 10 Z" fill="CURRENTCOLOR"/><path d="M50 15 L 50 85" stroke="#fff" stroke-width="1" opacity="0.5"/></svg>`,
+    leafBranch: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 90 Q 50 50, 50 10" stroke="CURRENTCOLOR" stroke-width="2" fill="none"/><path d="M50 80 C 35 75, 30 65, 35 55 C 45 60, 50 70, 50 80 Z" fill="CURRENTCOLOR"/><path d="M50 65 C 65 60, 70 50, 65 40 C 55 45, 50 55, 50 65 Z" fill="CURRENTCOLOR"/><path d="M50 45 C 35 40, 30 30, 35 20 C 45 25, 50 35, 50 45 Z" fill="CURRENTCOLOR"/></svg>`,
+    petals: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g fill="CURRENTCOLOR"><ellipse cx="50" cy="30" rx="12" ry="20" opacity="0.7"/><ellipse cx="50" cy="70" rx="12" ry="20" opacity="0.7"/><ellipse cx="30" cy="50" rx="20" ry="12" opacity="0.7"/><ellipse cx="70" cy="50" rx="20" ry="12" opacity="0.7"/><circle cx="50" cy="50" r="8"/></g></svg>`,
+    // Frames & dividers
+    dividerLine: `<svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="10" x2="190" y2="10" stroke="CURRENTCOLOR" stroke-width="1"/><circle cx="100" cy="10" r="3" fill="CURRENTCOLOR"/><line x1="10" y1="6" x2="80" y2="6" stroke="CURRENTCOLOR" stroke-width="0.5" opacity="0.6"/><line x1="120" y1="6" x2="190" y2="6" stroke="CURRENTCOLOR" stroke-width="0.5" opacity="0.6"/></svg>`,
+    dividerOrnate: `<svg viewBox="0 0 200 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 10 Q 40 4, 70 10 Q 85 13, 95 10 Q 100 8, 105 10 Q 115 13, 130 10 Q 160 4, 190 10" stroke="CURRENTCOLOR" stroke-width="1.5" fill="none"/><circle cx="100" cy="10" r="2.5" fill="CURRENTCOLOR"/></svg>`,
+    cornerFlourish: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M5 5 Q 50 5, 50 50 Q 5 50, 5 5 Z" fill="none" stroke="CURRENTCOLOR" stroke-width="2"/><path d="M5 5 Q 30 5, 30 30 Q 5 30, 5 5 Z" fill="CURRENTCOLOR" opacity="0.5"/><circle cx="50" cy="5" r="3" fill="CURRENTCOLOR"/><circle cx="5" cy="50" r="3" fill="CURRENTCOLOR"/></svg>`,
+    frameRect: `<svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="6" width="188" height="268" fill="none" stroke="CURRENTCOLOR" stroke-width="2"/><rect x="14" y="14" width="172" height="252" fill="none" stroke="CURRENTCOLOR" stroke-width="1" opacity="0.6"/></svg>`,
+    // Icons & stickers
+    heart: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 85 C 20 60, 10 40, 25 25 C 38 12, 50 25, 50 35 C 50 25, 62 12, 75 25 C 90 40, 80 60, 50 85 Z" fill="CURRENTCOLOR"/></svg>`,
+    star: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 5 L 61 38 L 96 38 L 68 60 L 79 93 L 50 72 L 21 93 L 32 60 L 4 38 L 39 38 Z" fill="CURRENTCOLOR"/></svg>`,
+    diamond: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 5 L 90 50 L 50 95 L 10 50 Z" fill="none" stroke="CURRENTCOLOR" stroke-width="2"/><path d="M50 5 L 70 50 L 50 95 L 30 50 Z" fill="CURRENTCOLOR" opacity="0.4"/></svg>`,
+    omSymbol: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text x="50" y="65" text-anchor="middle" font-size="60" fill="CURRENTCOLOR" font-family="serif">&#2384;</text></svg>`,
+    peacock: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="CURRENTCOLOR" stroke-width="1.5"><circle cx="50" cy="45" r="8" fill="CURRENTCOLOR"/><path d="M50 53 Q 45 65, 40 75 Q 50 70, 60 75 Q 55 65, 50 53" fill="CURRENTCOLOR"/><path d="M40 35 Q 30 30, 25 40" /><path d="M60 35 Q 70 30, 75 40" /><circle cx="30" cy="25" r="4" fill="CURRENTCOLOR" opacity="0.5"/><circle cx="70" cy="25" r="4" fill="CURRENTCOLOR" opacity="0.5"/><circle cx="50" cy="18" r="3" fill="CURRENTCOLOR" opacity="0.5"/></g></svg>`,
+    homeIcon: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 15 L 85 45 L 85 85 L 60 85 L 60 60 L 40 60 L 40 85 L 15 85 L 15 45 Z" fill="none" stroke="CURRENTCOLOR" stroke-width="3"/></svg>`,
+    ringCircle: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="none" stroke="CURRENTCOLOR" stroke-width="2"/><circle cx="50" cy="50" r="32" fill="none" stroke="CURRENTCOLOR" stroke-width="1" opacity="0.6"/></svg>`
+  };
+
+  /* ============================================================
+     THEME TEMPLATES DATA
+     Each template has a `state` that loads into the editor.
+     ============================================================ */
+  function txt(content, opts) {
+    opts = opts || {};
+    return {
+      id: null,
+      type: "text",
+      content: content,
+      x: opts.x || 60,
+      y: opts.y || 100,
+      width: opts.width || 480,
+      height: opts.height || 50,
+      rotation: opts.rotation || 0,
+      opacity: opts.opacity != null ? opts.opacity : 1,
+      styles: {
+        fontFamily: opts.font || "Georgia, serif",
+        fontSize: opts.size || 24,
+        fontWeight: opts.weight || "normal",
+        fontStyle: opts.style || "normal",
+        textDecoration: opts.decoration || "none",
+        textAlign: opts.align || "center",
+        color: opts.color || "#2c2c2c",
+        letterSpacing: opts.spacing || 0
+      }
+    };
+  }
+
+  function shape(svgKey, opts) {
+    opts = opts || {};
+    return {
+      id: null,
+      type: "shape",
+      content: svgKey,
+      x: opts.x || 200,
+      y: opts.y || 60,
+      width: opts.width || 80,
+      height: opts.height || 80,
+      rotation: opts.rotation || 0,
+      opacity: opts.opacity != null ? opts.opacity : 1,
+      styles: { color: opts.color || "#c9a227" }
+    };
+  }
+
+  // Build template state by theme
+  const TEMPLATES = {
+    "traditional-gold": [
+      {
+        id: "tg-1", name: "Royal Gold",
+        state: {
+          background: { type: "color", value: "#6b1a2c" },
+          templateName: "Royal Gold",
+          elements: [
+            shape("frameRect", { x: 20, y: 20, width: 560, height: 800, color: "#c9a227" }),
+            shape("dividerOrnate", { x: 100, y: 130, width: 400, height: 20, color: "#c9a227" }),
+            txt("House Warming Ceremony", { y: 90, size: 30, color: "#c9a227", font: "'Playfair Display', Georgia, serif", weight: "bold" }),
+            txt("With the blessings of the elders", { y: 170, size: 16, color: "#f0e6d2" }),
+            txt("Mr. & Mrs. Sharma", { y: 280, size: 34, color: "#ffffff", weight: "bold", font: "'Playfair Display', Georgia, serif" }),
+            txt("cordially invite you to the", { y: 340, size: 16, color: "#f0e6d2" }),
+            txt("Griha Pravesh", { y: 380, size: 28, color: "#c9a227", weight: "bold" }),
+            txt("of their new home", { y: 430, size: 16, color: "#f0e6d2" }),
+            shape("dividerLine", { x: 150, y: 480, width: 300, height: 20, color: "#c9a227" }),
+            txt("Saturday, 15th November 2025", { y: 520, size: 20, color: "#ffffff" }),
+            txt("9:00 AM onwards", { y: 560, size: 18, color: "#f0e6d2" }),
+            txt("Shanti Nivas, Plot No. 42", { y: 640, size: 18, color: "#ffffff" }),
+            txt("Green Valley Layout, Bengaluru 560102", { y: 675, size: 14, color: "#f0e6d2" }),
+            shape("dividerOrnate", { x: 100, y: 740, width: 400, height: 20, color: "#c9a227" }),
+            txt("Your presence is our honour", { y: 780, size: 14, color: "#c9a227", style: "italic" })
+          ]
+        }
+      },
+      {
+        id: "tg-2", name: "Heritage Maroon",
+        state: {
+          background: { type: "color", value: "#7a1f33" },
+          templateName: "Heritage Maroon",
+          elements: [
+            shape("cornerFlourish", { x: 10, y: 10, width: 100, height: 100, color: "#d4af37" }),
+            shape("cornerFlourish", { x: 490, y: 10, width: 100, height: 100, color: "#d4af37", rotation: 90 }),
+            shape("cornerFlourish", { x: 10, y: 730, width: 100, height: 100, color: "#d4af37", rotation: 270 }),
+            shape("cornerFlourish", { x: 490, y: 730, width: 100, height: 100, color: "#d4af37", rotation: 180 }),
+            txt("Griha Pravesh", { y: 150, size: 32, color: "#d4af37", weight: "bold", font: "'Playfair Display', Georgia, serif" }),
+            shape("dividerLine", { x: 150, y: 200, width: 300, height: 20, color: "#d4af37" }),
+            txt("Mr. & Mrs. Iyer", { y: 260, size: 36, color: "#ffffff", weight: "bold" }),
+            txt("request the pleasure of your company", { y: 320, size: 16, color: "#f0e6d2" }),
+            txt("at the house warming ceremony", { y: 350, size: 16, color: "#f0e6d2" }),
+            txt("Sunday, 23rd November 2025", { y: 450, size: 22, color: "#d4af37", weight: "bold" }),
+            txt("10:30 AM", { y: 490, size: 18, color: "#ffffff" }),
+            txt("Sai Residency, Flat 401", { y: 570, size: 18, color: "#ffffff" }),
+            txt("MG Road, Pune 411001", { y: 605, size: 14, color: "#f0e6d2" }),
+            shape("omSymbol", { x: 270, y: 680, width: 60, height: 60, color: "#d4af37" }),
+            txt("Lunch will follow", { y: 760, size: 14, color: "#f0e6d2", style: "italic" })
+          ]
+        }
+      },
+      {
+        id: "tg-3", name: "Divine Gold",
+        state: {
+          background: { type: "gradient", value: "linear-gradient(160deg, #c9a227 0%, #d4af37 40%, #b8860b 100%)" },
+          templateName: "Divine Gold",
+          elements: [
+            shape("frameRect", { x: 25, y: 25, width: 550, height: 790, color: "#4a1c1c" }),
+            txt("House Warming", { y: 110, size: 36, color: "#4a1c1c", weight: "bold", font: "'Playfair Display', Georgia, serif" }),
+            shape("dividerOrnate", { x: 120, y: 170, width: 360, height: 20, color: "#4a1c1c" }),
+            txt("Mr. and Mrs. Reddy", { y: 260, size: 32, color: "#4a1c1c", weight: "bold" }),
+            txt("cordially invite you to celebrate", { y: 320, size: 16, color: "#4a1c1c" }),
+            txt("their new beginning", { y: 350, size: 18, color: "#4a1c1c", style: "italic" }),
+            shape("flowerRose", { x: 250, y: 410, width: 100, height: 100, color: "#4a1c1c" }),
+            txt("Friday, 28th November 2025", { y: 540, size: 20, color: "#4a1c1c", weight: "bold" }),
+            txt("8:00 AM to 12:00 PM", { y: 580, size: 16, color: "#4a1c1c" }),
+            txt("Lakshmi Nivas, Door No. 18", { y: 650, size: 16, color: "#4a1c1c" }),
+            txt("Jubilee Hills, Hyderabad 500033", { y: 685, size: 13, color: "#4a1c1c" }),
+            shape("dividerLine", { x: 150, y: 750, width: 300, height: 20, color: "#4a1c1c" }),
+            txt("Awaiting your gracious presence", { y: 785, size: 13, color: "#4a1c1c", style: "italic" })
+          ]
+        }
+      },
+      {
+        id: "tg-4", name: "Temple Blessing",
+        state: {
+          background: { type: "color", value: "#5c1a1b" },
+          templateName: "Temple Blessing",
+          elements: [
+            shape("frameRect", { x: 30, y: 30, width: 540, height: 780, color: "#e8c66a" }),
+            shape("omSymbol", { x: 270, y: 60, width: 60, height: 60, color: "#e8c66a" }),
+            txt("Griha Pravesh Ceremony", { y: 150, size: 26, color: "#e8c66a", weight: "bold", font: "'Playfair Display', Georgia, serif" }),
+            shape("dividerOrnate", { x: 120, y: 200, width: 360, height: 20, color: "#e8c66a" }),
+            txt("Mr. & Mrs. Krishnan", { y: 270, size: 30, color: "#ffffff", weight: "bold" }),
+            txt("request your esteemed presence", { y: 330, size: 15, color: "#f0e6d2" }),
+            txt("at the house warming of their", { y: 360, size: 15, color: "#f0e6d2" }),
+            txt("new residence", { y: 390, size: 18, color: "#e8c66a", style: "italic" }),
+            shape("dividerLine", { x: 180, y: 450, width: 240, height: 20, color: "#e8c66a" }),
+            txt("Monday, 1st December 2025", { y: 500, size: 20, color: "#ffffff", weight: "bold" }),
+            txt("9:15 AM", { y: 540, size: 16, color: "#e8c66a" }),
+            txt("Anand Vihar, B-7", { y: 620, size: 17, color: "#ffffff" }),
+            txt("Civil Lines, Chennai 600002", { y: 655, size: 13, color: "#f0e6d2" }),
+            shape("flowerRose", { x: 260, y: 710, width: 80, height: 80, color: "#e8c66a" })
+          ]
+        }
+      }
+    ],
+    "floral-home": [
+      {
+        id: "fh-1", name: "Rose Garden",
+        state: {
+          background: { type: "color", value: "#fde4ec" },
+          templateName: "Rose Garden",
+          elements: [
+            shape("flowerRose", { x: 40, y: 40, width: 70, height: 70, color: "#c4567a" }),
+            shape("flowerRose", { x: 490, y: 40, width: 70, height: 70, color: "#c4567a" }),
+            shape("flowerRose", { x: 40, y: 730, width: 70, height: 70, color: "#c4567a" }),
+            shape("flowerRose", { x: 490, y: 730, width: 70, height: 70, color: "#c4567a" }),
+            txt("House Warming", { y: 130, size: 30, color: "#9d2449", weight: "bold", font: "'Playfair Display', Georgia, serif" }),
+            shape("dividerOrnate", { x: 150, y: 180, width: 300, height: 20, color: "#c4567a" }),
+            txt("Mr. & Mrs. Kapoor", { y: 260, size: 30, color: "#5c1a2c", weight: "bold" }),
+            txt("invite you to share their joy", { y: 320, size: 15, color: "#7a4458" }),
+            txt("at their new home", { y: 350, size: 16, color: "#9d2449", style: "italic" }),
+            shape("leafBranch", { x: 250, y: 410, width: 100, height: 100, color: "#87a96b" }),
+            txt("Saturday, 15th November 2025", { y: 540, size: 18, color: "#5c1a2c", weight: "bold" }),
+            txt("11:00 AM onwards", { y: 580, size: 15, color: "#7a4458" }),
+            txt("Gulmohar Villa, Lane 12", { y: 650, size: 15, color: "#5c1a2c" }),
+            txt("Indiranagar, Bengaluru 560038", { y: 685, size: 13, color: "#7a4458" })
+          ]
+        }
+      },
+      {
+        id: "fh-2", name: "Blossom Beauty",
+        state: {
+          background: { type: "gradient", value: "linear-gradient(180deg, #fff5f7 0%, #fde4ec 100%)" },
+          templateName: "Blossom Beauty",
+          elements: [
+            shape("petals", { x: 30, y: 30, width: 80, height: 80, color: "#d96c8f" }),
+            shape("petals", { x: 490, y: 30, width: 80, height: 80, color: "#d96c8f" }),
+            shape("leaf", { x: 60, y: 120, width: 50, height: 70, color: "#87a96b", rotation: -20 }),
+            shape("leaf", { x: 490, y: 120, width: 50, height: 70, color: "#87a96b", rotation: 20 }),
+            txt("You're Invited", { y: 200, size: 22, color: "#9d2449", style: "italic" }),
+            txt("House Warming Ceremony", { y: 250, size: 28, color: "#5c1a2c", weight: "bold", font: "'Playfair Display', Georgia, serif" }),
+            shape("dividerLine", { x: 180, y: 310, width: 240, height: 20, color: "#d96c8f" }),
+            txt("Aarav & Aisha Mehta", { y: 360, size: 28, color: "#5c1a2c", weight: "bold" }),
+            txt("welcome you to celebrate", { y: 410, size: 15, color: "#7a4458" }),
+            txt("their new home", { y: 440, size: 16, color: "#9d2449", style: "italic" }),
+            shape("flowerSimple", { x: 270, y: 500, width: 60, height: 60, color: "#d96c8f" }),
+            txt("Sunday, 16th November 2025", { y: 590, size: 18, color: "#5c1a2c", weight: "bold" }),
+            txt("10:00 AM", { y: 625, size: 15, color: "#7a4458" }),
+            txt("Lotus Apartments, 502", { y: 685, size: 15, color: "#5c1a2c" }),
+            txt("Banjara Hills, Hyderabad", { y: 715, size: 13, color: "#7a4458" }),
+            shape("petals", { x: 30, y: 730, width: 80, height: 80, color: "#d96c8f" }),
+            shape("petals", { x: 490, y: 730, width: 80, height: 80, color: "#d96c8f" })
+          ]
+        }
+      },
+      {
+        id: "fh-3", name: "Petal Promise",
+        state: {
+          background: { type: "color", value: "#fef0f5" },
+          templateName: "Petal Promise",
+          elements: [
+            shape("flowerSimple", { x: 250, y: 50, width: 100, height: 100, color: "#e88aa8" }),
+            txt("House Warming", { y: 180, size: 28, color: "#9d2449", weight: "bold", font: "'Playfair Display', Georgia, serif" }),
+            txt("& Griha Pravesh", { y: 220, size: 16, color: "#c4567a", style: "italic" }),
+            shape("dividerOrnate", { x: 150, y: 270, width: 300, height: 20, color: "#e88aa8" }),
+            txt("Rohan & Priya", { y: 330, size: 32, color: "#5c1a2c", weight: "bold" }),
+            txt("invite you to bless", { y: 390, size: 15, color: "#7a4458" }),
+            txt("their new abode", { y: 420, size: 18, color: "#9d2449" }),
+            shape("leaf", { x: 180, y: 490, width: 50, height: 60, color: "#87a96b" }),
+            shape("leaf", { x: 370, y: 490, width: 50, height: 60, color: "#87a96b" }),
+            txt("Saturday, 15th Nov 2025", { y: 590, size: 19, color: "#5c1a2c", weight: "bold" }),
+            txt("9:30 AM onwards", { y: 630, size: 15, color: "#7a4458" }),
+            txt("Marigold House, 21", { y: 690, size: 15, color: "#5c1a2c" }),
+            txt("Sector 14, Gurugram 122001", { y: 720, size: 13, color: "#7a4458" }),
+            shape("flowerSimple", { x: 250, y: 760, width: 100, height: 80, color: "#e88aa8" })
+          ]
+        }
+      },
+      {
+        id: "fh-4", name: "Floral Frame",
+        state: {
+          background: { type: "color", value: "#fff8fa" },
+          templateName: "Floral Frame",
+          elements: [
+            shape("leafBranch", { x: 10, y: 10, width: 120, height: 100, color: "#87a96b" }),
+            shape("leafBranch", { x: 470, y: 10, width: 120, height: 100, color: "#87a96b", rotation: 90 }),
+            shape("leafBranch", { x: 10, y: 740, width: 120, height: 100, color: "#87a96b", rotation: 270 }),
+            shape("leafBranch", { x: 470, y: 740, width: 120, height: 100, color: "#87a96b", rotation: 180 }),
+            shape("flowerRose", { x: 50, y: 40, width: 60, height: 60, color: "#d96c8f" }),
+            shape("flowerRose", { x: 490, y: 40, width: 60, height: 60, color: "#d96c8f" }),
+            txt("House Warming Ceremony", { y: 200, size: 26, color: "#9d2449", weight: "bold", font: "'Playfair Display', Georgia, serif" }),
+            shape("dividerLine", { x: 180, y: 250, width: 240, height: 20, color: "#d96c8f" }),
+            txt("Karan & Ananya", { y: 310, size: 30, color: "#5c1a2c", weight: "bold" }),
+            txt("request the pleasure of your company", { y: 370, size: 14, color: "#7a4458" }),
+            txt("at their new residence", { y: 400, size: 16, color: "#9d2449", style: "italic" }),
+            txt("Saturday, 22nd November 2025", { y: 510, size: 19, color: "#5c1a2c", weight: "bold" }),
+            txt("10:00 AM", { y: 550, size: 16, color: "#7a4458" }),
+            txt("Jasmine Cottage, 33", { y: 630, size: 16, color: "#5c1a2c" }),
+            txt("Koramangala, Bengaluru 560034", { y: 665, size: 13, color: "#7a4458" }),
+            txt("Reception to follow", { y: 770, size: 13, color: "#9d2449", style: "italic" })
+          ]
+        }
+      }
+    ],
+    "sage-minimal": [
+      {
+        id: "sm-1", name: "Sage Simplicity",
+        state: {
+          background: { type: "color", value: "#e6ead7" },
+          templateName: "Sage Simplicity",
+          elements: [
+            txt("House Warming", { y: 180, size: 32, color: "#5f7d4a", weight: "bold", font: "'Playfair Display', Georgia, serif", spacing: 4 }),
+            shape("dividerLine", { x: 220, y: 240, width: 160, height: 20, color: "#5f7d4a" }),
+            txt("Aarav & Diya", { y: 310, size: 26, color: "#2c3a1f" }),
+            txt("invite you to their new home", { y: 370, size: 15, color: "#5f7d4a" }),
+            shape("leaf", { x: 280, y: 440, width: 40, height: 60, color: "#87a96b" }),
+            txt("Saturday, 15 November 2025", { y: 550, size: 18, color: "#2c3a1f", weight: "bold" }),
+            txt("11 AM", { y: 590, size: 16, color: "#5f7d4a" }),
+            txt("22 Garden Lane", { y: 660, size: 15, color: "#2c3a1f" }),
+            txt("Pune 411001", { y: 690, size: 13, color: "#5f7d4a" })
+          ]
+        }
+      },
+      {
+        id: "sm-2", name: "Minimalist Botanical",
+        state: {
+          background: { type: "color", value: "#f4f5ee" },
+          templateName: "Minimalist Botanical",
+          elements: [
+            shape("leafBranch", { x: 250, y: 60, width: 100, height: 130, color: "#87a96b" }),
+            txt("HOUSE WARMING", { y: 220, size: 18, color: "#5f7d4a", spacing: 8, weight: "bold" }),
+            txt("Arjun & Meera", { y: 280, size: 28, color: "#2c3a1f", font: "'Playfair Display', Georgia, serif" }),
+            txt("at their new home", { y: 340, size: 15, color: "#5f7d4a", style: "italic" }),
+            shape("dividerLine", { x: 240, y: 400, width: 120, height: 20, color: "#87a96b" }),
+            txt("15 NOV 2025", { y: 470, size: 20, color: "#2c3a1f", weight: "bold", spacing: 2 }),
+            txt("11:00 AM", { y: 510, size: 16, color: "#5f7d4a" }),
+            txt("22 Green Street", { y: 600, size: 15, color: "#2c3a1f" }),
+            txt("Bengaluru 560001", { y: 630, size: 13, color: "#5f7d4a" }),
+            shape("leaf", { x: 290, y: 700, width: 30, height: 50, color: "#87a96b" })
+          ]
+        }
+      },
+      {
+        id: "sm-3", name: "Clean Sage",
+        state: {
+          background: { type: "gradient", value: "linear-gradient(180deg, #eef2e2 0%, #d9e0c5 100%)" },
+          templateName: "Clean Sage",
+          elements: [
+            txt("Housewarming", { y: 200, size: 30, color: "#3d4f2a", weight: "bold", font: "'Playfair Display', Georgia, serif" }),
+            shape("dividerLine", { x: 200, y: 260, width: 200, height: 20, color: "#5f7d4a" }),
+            txt("Vikram & Sneha", { y: 330, size: 26, color: "#2c3a1f" }),
+            txt("welcome you to their", { y: 380, size: 14, color: "#5f7d4a" }),
+            txt("new home", { y: 410, size: 18, color: "#5f7d4a", style: "italic" }),
+            txt("Saturday 15 Nov 2025", { y: 510, size: 18, color: "#2c3a1f", weight: "bold" }),
+            txt("11:00 AM", { y: 550, size: 15, color: "#5f7d4a" }),
+            txt("18 Olive Grove", { y: 640, size: 15, color: "#2c3a1f" }),
+            txt("Hyderabad 500034", { y: 670, size: 13, color: "#5f7d4a" })
+          ]
+        }
+      },
+      {
+        id: "sm-4", name: "Earthy Elegance",
+        state: {
+          background: { type: "color", value: "#e8dcc4" },
+          templateName: "Earthy Elegance",
+          elements: [
+            shape("leaf", { x: 280, y: 60, width: 40, height: 60, color: "#5f7d4a" }),
+            txt("House Warming", { y: 170, size: 28, color: "#3d2f1c", weight: "bold", font: "'Playfair Display', Georgia, serif" }),
+            shape("dividerOrnate", { x: 150, y: 220, width: 300, height: 20, color: "#5f7d4a" }),
+            txt("Nikhil & Rhea", { y: 300, size: 26, color: "#3d2f1c" }),
+            txt("invite you to celebrate", { y: 350, size: 14, color: "#5f7d4a" }),
+            txt("their new beginning", { y: 380, size: 16, color: "#3d2f1c", style: "italic" }),
+            txt("Sat, 15 Nov 2025", { y: 490, size: 18, color: "#3d2f1c", weight: "bold" }),
+            txt("11 AM onwards", { y: 530, size: 14, color: "#5f7d4a" }),
+            txt("44 Forest Road", { y: 620, size: 15, color: "#3d2f1c" }),
+            txt("Chennai 600034", { y: 650, size: 13, color: "#5f7d4a" }),
+            shape("leaf", { x: 280, y: 720, width: 40, height: 60, color: "#5f7d4a", rotation: 180 })
+          ]
+        }
+      }
+    ],
+    "modern-home": [
+      {
+        id: "mh-1", name: "Modern Lines",
+        state: {
+          background: { type: "color", value: "#f4f4f4" },
+          templateName: "Modern Lines",
+          elements: [
+            shape("dividerLine", { x: 0, y: 80, width: 600, height: 4, color: "#c9a227" }),
+            txt("HOUSE WARMING", { y: 140, size: 22, color: "#2c2c2c", spacing: 10, weight: "bold" }),
+            txt("Aditya & Ritu", { y: 240, size: 40, color: "#1a1a1a", weight: "bold", font: "'Playfair Display', Georgia, serif" }),
+            txt("invite you to their new home", { y: 320, size: 15, color: "#555" }),
+            shape("dividerLine", { x: 240, y: 380, width: 120, height: 4, color: "#c9a227" }),
+            txt("15.11.2025", { y: 460, size: 26, color: "#1a1a1a", weight: "bold" }),
+            txt("11:00 AM", { y: 510, size: 18, color: "#555" }),
+            txt("42 Urban Estate", { y: 620, size: 16, color: "#1a1a1a" }),
+            txt("Mumbai 400001", { y: 650, size: 14, color: "#555" }),
+            shape("dividerLine", { x: 0, y: 760, width: 600, height: 4, color: "#c9a227" })
+          ]
+        }
+      },
+      {
+        id: "mh-2", name: "Contemporary Chic",
+        state: {
+          background: { type: "color", value: "#1a1a2e" },
+          templateName: "Contemporary Chic",
+          elements: [
+            txt("HOUSE WARMING", { y: 120, size: 18, color: "#c9a227", spacing: 8, weight: "bold" }),
+            shape("dividerLine", { x: 200, y: 170, width: 200, height: 4, color: "#c9a227" }),
+            txt("Rahul & Anvi", { y: 240, size: 38, color: "#ffffff", weight: "bold", font: "'Playfair Display', Georgia, serif" }),
+            txt("welcome you to their", { y: 320, size: 15, color: "#aaa" }),
+            txt("new residence", { y: 350, size: 18, color: "#c9a227", style: "italic" }),
+            txt("SATURDAY", { y: 470, size: 14, color: "#aaa", spacing: 4 }),
+            txt("15 NOV 2025", { y: 500, size: 22, color: "#ffffff", weight: "bold" }),
+            txt("11:00 AM", { y: 545, size: 16, color: "#c9a227" }),
+            txt("88 Skyline Avenue", { y: 640, size: 15, color: "#ffffff" }),
+            txt("New Delhi 110001", { y: 670, size: 13, color: "#aaa" }),
+            shape("dividerLine", { x: 200, y: 740, width: 200, height: 4, color: "#c9a227" })
+          ]
+        }
+      },
+      {
+        id: "mh-3", name: "Sleek Modern",
+        state: {
+          background: { type: "color", value: "#eceff1" },
+          templateName: "Sleek Modern",
+          elements: [
+            txt("You're Invited", { y: 130, size: 18, color: "#9d2449", spacing: 4, style: "italic" }),
+            txt("Housewarming", { y: 180, size: 36, color: "#263238", weight: "bold", font: "'Playfair Display', Georgia, serif" }),
+            txt("Karan & Riya", { y: 280, size: 28, color: "#37474f" }),
+            txt("at their new address", { y: 340, size: 14, color: "#607d8b" }),
+            shape("dividerLine", { x: 180, y: 400, width: 240, height: 4, color: "#9d2449" }),
+            txt("Saturday, 15 November 2025", { y: 470, size: 18, color: "#263238", weight: "bold" }),
+            txt("11 AM onwards", { y: 510, size: 15, color: "#607d8b" }),
+            txt("12 Crescent Park", { y: 620, size: 15, color: "#263238" }),
+            txt("Bengaluru 560001", { y: 650, size: 13, color: "#607d8b" })
+          ]
+        }
+      },
+      {
+        id: "mh-4", name: "Bold Modern",
+        state: {
+          background: { type: "color", value: "#101010" },
+          templateName: "Bold Modern",
+          elements: [
+            txt("HOUSE", { y: 160, size: 56, color: "#ffffff", weight: "bold", font: "'Playfair Display', Georgia, serif", spacing: 6 }),
+            txt("WARMING", { y: 230, size: 56, color: "#c9a227", weight: "bold", font: "'Playfair Display', Georgia, serif", spacing: 6 }),
+            txt("Aarav & Kavya", { y: 340, size: 20, color: "#ffffff" }),
+            txt("15 NOV 2025", { y: 480, size: 22, color: "#c9a227", weight: "bold", spacing: 2 }),
+            txt("11:00 AM", { y: 520, size: 16, color: "#ffffff" }),
+            txt("7 Black & Gold Street", { y: 640, size: 15, color: "#ffffff" }),
+            txt("Mumbai 400050", { y: 670, size: 13, color: "#888" })
+          ]
+        }
+      }
+    ],
+    // General Themes
+    "traditional": [
+      { id: "td-1", name: "Classic Red", state: { background: { type: "color", value: "#8b1a1a" }, templateName: "Classic Red", elements: [shape("frameRect", { x: 25, y: 25, width: 550, height: 790, color: "#f4d03f" }), txt("House Warming", { y: 120, size: 30, color: "#f4d03f", weight: "bold", font: "'Playfair Display', Georgia, serif" }), shape("dividerOrnate", { x: 120, y: 180, width: 360, height: 20, color: "#f4d03f" }), txt("Mr. & Mrs. Sharma", { y: 270, size: 28, color: "#ffffff", weight: "bold" }), txt("invite you to the ceremony", { y: 330, size: 15, color: "#fce8c4" }), txt("Saturday, 15 Nov 2025", { y: 480, size: 20, color: "#f4d03f", weight: "bold" }), txt("9:00 AM", { y: 520, size: 16, color: "#ffffff" }), txt("123 Heritage Lane", { y: 620, size: 16, color: "#ffffff" }), txt("Jaipur 302001", { y: 655, size: 13, color: "#fce8c4" })] } },
+      { id: "td-2", name: "Heritage Cream", state: { background: { type: "color", value: "#f5ecd9" }, templateName: "Heritage Cream", elements: [shape("frameRect", { x: 25, y: 25, width: 550, height: 790, color: "#8b1a1a" }), txt("Griha Pravesh", { y: 130, size: 28, color: "#8b1a1a", weight: "bold", font: "'Playfair Display', Georgia, serif" }), shape("dividerOrnate", { x: 120, y: 190, width: 360, height: 20, color: "#8b1a1a" }), txt("Mr. & Mrs. Verma", { y: 280, size: 26, color: "#5c1a1a", weight: "bold" }), txt("request your presence", { y: 340, size: 15, color: "#7a4458" }), txt("Sunday, 16 Nov 2025", { y: 470, size: 19, color: "#8b1a1a", weight: "bold" }), txt("10:00 AM", { y: 510, size: 15, color: "#5c1a1a" }), txt("45 Royal Gardens", { y: 620, size: 15, color: "#5c1a1a" }), txt("Udaipur 313001", { y: 655, size: 13, color: "#7a4458" })] } },
+      { id: "td-3", name: "Cultural Elegance", state: { background: { type: "color", value: "#6b1a2c" }, templateName: "Cultural Elegance", elements: [shape("cornerFlourish", { x: 15, y: 15, width: 90, height: 90, color: "#d4af37" }), shape("cornerFlourish", { x: 495, y: 15, width: 90, height: 90, color: "#d4af37", rotation: 90 }), shape("cornerFlourish", { x: 15, y: 735, width: 90, height: 90, color: "#d4af37", rotation: 270 }), shape("cornerFlourish", { x: 495, y: 735, width: 90, height: 90, color: "#d4af37", rotation: 180 }), txt("House Warming", { y: 150, size: 28, color: "#d4af37", weight: "bold", font: "'Playfair Display', Georgia, serif" }), txt("Mr. & Mrs. Singh", { y: 280, size: 26, color: "#ffffff", weight: "bold" }), txt("invite you to celebrate", { y: 340, size: 15, color: "#f0e6d2" }), txt("Saturday, 15 Nov 2025", { y: 470, size: 19, color: "#d4af37", weight: "bold" }), txt("9:30 AM", { y: 510, size: 16, color: "#ffffff" }), txt("78 Heritage Vihar", { y: 620, size: 15, color: "#ffffff" }), txt("Amritsar 143001", { y: 655, size: 13, color: "#f0e6d2" })] } },
+      { id: "td-4", name: "Timeless Tradition", state: { background: { type: "color", value: "#4a0e1f" }, templateName: "Timeless Tradition", elements: [shape("frameRect", { x: 30, y: 30, width: 540, height: 780, color: "#c9a227" }), shape("omSymbol", { x: 270, y: 70, width: 60, height: 60, color: "#c9a227" }), txt("Griha Pravesh", { y: 160, size: 28, color: "#c9a227", weight: "bold", font: "'Playfair Display', Georgia, serif" }), txt("Mr. & Mrs. Nair", { y: 280, size: 26, color: "#ffffff", weight: "bold" }), txt("invite you to bless", { y: 340, size: 15, color: "#f0e6d2" }), txt("their new home", { y: 370, size: 17, color: "#c9a227", style: "italic" }), txt("Saturday, 15 Nov 2025", { y: 470, size: 19, color: "#c9a227", weight: "bold" }), txt("9:00 AM", { y: 510, size: 15, color: "#ffffff" }), txt("12 Coconut Grove", { y: 620, size: 15, color: "#ffffff" }), txt("Trivandrum 695001", { y: 655, size: 13, color: "#f0e6d2" })] } }
+    ],
+    "floral": [
+      { id: "fl-1", name: "Spring Bloom", state: { background: { type: "color", value: "#fce4ec" }, templateName: "Spring Bloom", elements: [shape("flowerRose", { x: 40, y: 40, width: 70, height: 70, color: "#e91e63" }), shape("flowerRose", { x: 490, y: 40, width: 70, height: 70, color: "#e91e63" }), txt("House Warming", { y: 160, size: 28, color: "#880e4f", weight: "bold", font: "'Playfair Display', Georgia, serif" }), txt("Aditya & Pooja", { y: 280, size: 28, color: "#5c1a2c", weight: "bold" }), txt("invite you to their new home", { y: 340, size: 15, color: "#ad1457" }), txt("Saturday, 15 Nov 2025", { y: 470, size: 18, color: "#880e4f", weight: "bold" }), txt("11:00 AM", { y: 510, size: 15, color: "#ad1457" }), txt("45 Rose Garden", { y: 620, size: 15, color: "#5c1a2c" }), txt("Bengaluru 560034", { y: 655, size: 13, color: "#ad1457" }), shape("flowerRose", { x: 40, y: 730, width: 70, height: 70, color: "#e91e63" }), shape("flowerRose", { x: 490, y: 730, width: 70, height: 70, color: "#e91e63" })] } },
+      { id: "fl-2", name: "Garden Party", state: { background: { type: "color", value: "#f0f9e8" }, templateName: "Garden Party", elements: [shape("leafBranch", { x: 20, y: 20, width: 120, height: 100, color: "#558b2f" }), shape("leafBranch", { x: 460, y: 20, width: 120, height: 100, color: "#558b2f", rotation: 90 }), txt("House Warming", { y: 170, size: 28, color: "#33691e", weight: "bold", font: "'Playfair Display', Georgia, serif" }), txt("Rohan & Aisha", { y: 280, size: 26, color: "#1b5e20", weight: "bold" }), txt("welcome you to celebrate", { y: 340, size: 14, color: "#558b2f" }), txt("Saturday, 15 Nov 2025", { y: 470, size: 18, color: "#33691e", weight: "bold" }), txt("11:00 AM", { y: 510, size: 15, color: "#558b2f" }), txt("88 Garden Street", { y: 620, size: 15, color: "#1b5e20" }), txt("Pune 411001", { y: 655, size: 13, color: "#558b2f" })] } },
+      { id: "fl-3", name: "Wildflower", state: { background: { type: "color", value: "#fff8e7" }, templateName: "Wildflower", elements: [shape("flowerSimple", { x: 60, y: 60, width: 50, height: 50, color: "#e91e63" }), shape("flowerSimple", { x: 490, y: 80, width: 40, height: 40, color: "#9c27b0" }), shape("flowerSimple", { x: 80, y: 730, width: 45, height: 45, color: "#ff9800" }), shape("flowerSimple", { x: 480, y: 720, width: 55, height: 55, color: "#e91e63" }), txt("House Warming", { y: 180, size: 28, color: "#5d4037", weight: "bold", font: "'Playfair Display', Georgia, serif" }), txt("Karan & Diya", { y: 280, size: 26, color: "#3e2723", weight: "bold" }), txt("invite you to their new home", { y: 340, size: 15, color: "#795548" }), txt("Saturday, 15 Nov 2025", { y: 470, size: 18, color: "#5d4037", weight: "bold" }), txt("11:00 AM", { y: 510, size: 15, color: "#795548" }), txt("33 Meadow Lane", { y: 620, size: 15, color: "#3e2723" }), txt("Goa 403001", { y: 655, size: 13, color: "#795548" })] } },
+      { id: "fl-4", name: "Bouquet Beauty", state: { background: { type: "gradient", value: "linear-gradient(180deg, #fff5f7, #ffe0ec)" }, templateName: "Bouquet Beauty", elements: [shape("flowerRose", { x: 250, y: 50, width: 100, height: 100, color: "#c4567a" }), txt("House Warming", { y: 180, size: 28, color: "#880e4f", weight: "bold", font: "'Playfair Display', Georgia, serif" }), shape("dividerOrnate", { x: 150, y: 240, width: 300, height: 20, color: "#c4567a" }), txt("Arjun & Riya", { y: 300, size: 28, color: "#5c1a2c", weight: "bold" }), txt("invite you to their new home", { y: 360, size: 15, color: "#ad1457" }), txt("Saturday, 15 Nov 2025", { y: 480, size: 18, color: "#880e4f", weight: "bold" }), txt("11:00 AM", { y: 520, size: 15, color: "#ad1457" }), txt("77 Blossom Street", { y: 620, size: 15, color: "#5c1a2c" }), txt("Mumbai 400001", { y: 655, size: 13, color: "#ad1457" }), shape("flowerRose", { x: 250, y: 730, width: 100, height: 80, color: "#c4567a" })] } }
+    ],
+    "modern": [
+      { id: "md-1", name: "Modern Minimal", state: { background: { type: "color", value: "#f5f5f5" }, templateName: "Modern Minimal", elements: [txt("HOUSE WARMING", { y: 160, size: 22, color: "#212121", spacing: 8, weight: "bold" }), txt("Rahul & Anvi", { y: 260, size: 32, color: "#000", weight: "bold", font: "'Playfair Display', Georgia, serif" }), txt("invite you to their new home", { y: 330, size: 14, color: "#616161" }), shape("dividerLine", { x: 240, y: 390, width: 120, height: 4, color: "#c9a227" }), txt("15 NOV 2025", { y: 470, size: 22, color: "#212121", weight: "bold" }), txt("11:00 AM", { y: 510, size: 16, color: "#616161" }), txt("42 Modern Avenue", { y: 620, size: 15, color: "#212121" }), txt("Delhi 110001", { y: 650, size: 13, color: "#616161" })] } },
+      { id: "md-2", name: "Geometric Modern", state: { background: { type: "color", value: "#fafafa" }, templateName: "Geometric Modern", elements: [shape("ringCircle", { x: 250, y: 50, width: 100, height: 100, color: "#c9a227" }), txt("House Warming", { y: 180, size: 26, color: "#212121", weight: "bold", font: "'Playfair Display', Georgia, serif" }), txt("Vikram & Sneha", { y: 280, size: 28, color: "#000", weight: "bold" }), txt("at their new residence", { y: 340, size: 14, color: "#616161" }), shape("dividerLine", { x: 200, y: 400, width: 200, height: 4, color: "#c9a227" }), txt("Saturday 15 Nov 2025", { y: 470, size: 18, color: "#212121", weight: "bold" }), txt("11 AM", { y: 510, size: 16, color: "#616161" }), txt("12 Geometric Park", { y: 620, size: 15, color: "#212121" }), txt("Bengaluru 560001", { y: 650, size: 13, color: "#616161" })] } },
+      { id: "md-3", name: "Urban Chic", state: { background: { type: "color", value: "#263238" }, templateName: "Urban Chic", elements: [txt("HOUSE WARMING", { y: 140, size: 18, color: "#c9a227", spacing: 6, weight: "bold" }), txt("Aarav & Kavya", { y: 240, size: 36, color: "#fff", weight: "bold", font: "'Playfair Display', Georgia, serif" }), txt("welcome you to their new home", { y: 320, size: 14, color: "#b0bec5" }), shape("dividerLine", { x: 240, y: 380, width: 120, height: 4, color: "#c9a227" }), txt("15.11.2025", { y: 460, size: 24, color: "#fff", weight: "bold" }), txt("11:00 AM", { y: 500, size: 16, color: "#c9a227" }), txt("88 Urban Tower", { y: 620, size: 15, color: "#fff" }), txt("Mumbai 400050", { y: 650, size: 13, color: "#b0bec5" })] } },
+      { id: "md-4", name: "Contemporary", state: { background: { type: "gradient", value: "linear-gradient(135deg, #eceff1, #cfd8dc)" }, templateName: "Contemporary", elements: [txt("You're Invited", { y: 140, size: 18, color: "#c2185b", spacing: 4, style: "italic" }), txt("Housewarming", { y: 190, size: 34, color: "#263238", weight: "bold", font: "'Playfair Display', Georgia, serif" }), txt("Nikhil & Rhea", { y: 290, size: 26, color: "#37474f" }), txt("at their new home", { y: 340, size: 14, color: "#607d8b" }), shape("dividerLine", { x: 180, y: 400, width: 240, height: 4, color: "#c2185b" }), txt("Saturday, 15 Nov 2025", { y: 470, size: 18, color: "#263238", weight: "bold" }), txt("11:00 AM", { y: 510, size: 15, color: "#607d8b" }), txt("12 Crescent Park", { y: 620, size: 15, color: "#263238" }), txt("Hyderabad 500001", { y: 650, size: 13, color: "#607d8b" })] } }
+    ],
+    "gold": [
+      { id: "gd-1", name: "Golden Hour", state: { background: { type: "gradient", value: "linear-gradient(160deg, #d4af37, #b8860b)" }, templateName: "Golden Hour", elements: [shape("frameRect", { x: 25, y: 25, width: 550, height: 790, color: "#4a1c1c" }), txt("House Warming", { y: 130, size: 30, color: "#4a1c1c", weight: "bold", font: "'Playfair Display', Georgia, serif" }), shape("dividerOrnate", { x: 120, y: 190, width: 360, height: 20, color: "#4a1c1c" }), txt("Mr. & Mrs. Reddy", { y: 280, size: 28, color: "#4a1c1c", weight: "bold" }), txt("invite you to celebrate", { y: 340, size: 15, color: "#4a1c1c" }), txt("Saturday, 15 Nov 2025", { y: 470, size: 19, color: "#4a1c1c", weight: "bold" }), txt("9:00 AM", { y: 510, size: 16, color: "#4a1c1c" }), txt("45 Golden Avenue", { y: 620, size: 15, color: "#4a1c1c" }), txt("Hyderabad 500033", { y: 655, size: 13, color: "#4a1c1c" })] } },
+      { id: "gd-2", name: "Luxe Gold", state: { background: { type: "color", value: "#faf6e8" }, templateName: "Luxe Gold", elements: [shape("frameRect", { x: 25, y: 25, width: 550, height: 790, color: "#c9a227" }), txt("House Warming", { y: 130, size: 28, color: "#c9a227", weight: "bold", font: "'Playfair Display', Georgia, serif" }), shape("dividerOrnate", { x: 120, y: 190, width: 360, height: 20, color: "#c9a227" }), txt("Mr. & Mrs. Agarwal", { y: 280, size: 26, color: "#5c4a1a", weight: "bold" }), txt("invite you to their new home", { y: 340, size: 15, color: "#8a7028" }), txt("Saturday, 15 Nov 2025", { y: 470, size: 18, color: "#c9a227", weight: "bold" }), txt("11:00 AM", { y: 510, size: 15, color: "#5c4a1a" }), txt("88 Luxe Gardens", { y: 620, size: 15, color: "#5c4a1a" }), txt("Delhi 110001", { y: 655, size: 13, color: "#8a7028" })] } },
+      { id: "gd-3", name: "Royal Gold", state: { background: { type: "color", value: "#1a1a1a" }, templateName: "Royal Gold", elements: [shape("frameRect", { x: 25, y: 25, width: 550, height: 790, color: "#c9a227" }), txt("House Warming", { y: 130, size: 30, color: "#c9a227", weight: "bold", font: "'Playfair Display', Georgia, serif" }), shape("dividerOrnate", { x: 120, y: 190, width: 360, height: 20, color: "#c9a227" }), txt("Mr. & Mrs. Malhotra", { y: 280, size: 28, color: "#fff", weight: "bold" }), txt("invite you to their new home", { y: 340, size: 15, color: "#c9a227" }), txt("Saturday, 15 Nov 2025", { y: 470, size: 19, color: "#c9a227", weight: "bold" }), txt("9:00 AM", { y: 510, size: 16, color: "#fff" }), txt("45 Royal Estate", { y: 620, size: 15, color: "#fff" }), txt("Chandigarh 160001", { y: 655, size: 13, color: "#c9a227" })] } },
+      { id: "gd-4", name: "Shimmering Gold", state: { background: { type: "gradient", value: "linear-gradient(135deg, #f9e79f, #d4af37)" }, templateName: "Shimmering Gold", elements: [txt("House Warming", { y: 160, size: 28, color: "#5c4a1a", weight: "bold", font: "'Playfair Display', Georgia, serif" }), shape("dividerOrnate", { x: 120, y: 220, width: 360, height: 20, color: "#5c4a1a" }), txt("Raj & Priya", { y: 290, size: 30, color: "#5c4a1a", weight: "bold" }), txt("invite you to their new home", { y: 350, size: 15, color: "#7a6020" }), txt("Saturday, 15 Nov 2025", { y: 470, size: 18, color: "#5c4a1a", weight: "bold" }), txt("11:00 AM", { y: 510, size: 15, color: "#7a6020" }), txt("77 Shimmer Lane", { y: 620, size: 15, color: "#5c4a1a" }), txt("Jaipur 302001", { y: 655, size: 13, color: "#7a6020" })] } }
+    ],
+    "sage": [
+      { id: "sg-1", name: "Sage Garden", state: { background: { type: "color", value: "#e6ead7" }, templateName: "Sage Garden", elements: [shape("leafBranch", { x: 20, y: 20, width: 120, height: 100, color: "#5f7d4a" }), shape("leafBranch", { x: 460, y: 20, width: 120, height: 100, color: "#5f7d4a", rotation: 90 }), txt("House Warming", { y: 170, size: 28, color: "#3d4f2a", weight: "bold", font: "'Playfair Display', Georgia, serif" }), txt("Arjun & Meera", { y: 280, size: 26, color: "#2c3a1f" }), txt("invite you to their new home", { y: 340, size: 14, color: "#5f7d4a" }), txt("Saturday, 15 Nov 2025", { y: 470, size: 18, color: "#3d4f2a", weight: "bold" }), txt("11:00 AM", { y: 510, size: 15, color: "#5f7d4a" }), txt("22 Sage Garden", { y: 620, size: 15, color: "#2c3a1f" }), txt("Pune 411001", { y: 655, size: 13, color: "#5f7d4a" })] } },
+      { id: "sg-2", name: "Sage Serenity", state: { background: { type: "color", value: "#dde5cb" }, templateName: "Sage Serenity", elements: [txt("House Warming", { y: 180, size: 30, color: "#5f7d4a", weight: "bold", font: "'Playfair Display', Georgia, serif" }), shape("dividerLine", { x: 220, y: 240, width: 160, height: 4, color: "#5f7d4a" }), txt("Vikram & Sneha", { y: 310, size: 26, color: "#3d4f2a" }), txt("invite you to their new home", { y: 370, size: 14, color: "#5f7d4a" }), txt("Saturday, 15 Nov 2025", { y: 490, size: 18, color: "#3d4f2a", weight: "bold" }), txt("11:00 AM", { y: 530, size: 15, color: "#5f7d4a" }), txt("33 Serenity Lane", { y: 640, size: 15, color: "#3d4f2a" }), txt("Bengaluru 560001", { y: 675, size: 13, color: "#5f7d4a" })] } },
+      { id: "sg-3", name: "Sage Style", state: { background: { type: "gradient", value: "linear-gradient(180deg, #eef2e2, #c8d4a8)" }, templateName: "Sage Style", elements: [shape("leaf", { x: 280, y: 60, width: 40, height: 60, color: "#5f7d4a" }), txt("House Warming", { y: 170, size: 28, color: "#3d4f2a", weight: "bold", font: "'Playfair Display', Georgia, serif" }), txt("Aarav & Diya", { y: 280, size: 26, color: "#2c3a1f" }), txt("welcome you to their new home", { y: 340, size: 14, color: "#5f7d4a" }), txt("Sat, 15 Nov 2025", { y: 470, size: 18, color: "#3d4f2a", weight: "bold" }), txt("11 AM", { y: 510, size: 15, color: "#5f7d4a" }), txt("44 Sage Street", { y: 620, size: 15, color: "#2c3a1f" }), txt("Hyderabad 500034", { y: 655, size: 13, color: "#5f7d4a" })] } },
+      { id: "sg-4", name: "Sage Story", state: { background: { type: "color", value: "#d9e0c5" }, templateName: "Sage Story", elements: [shape("leafBranch", { x: 250, y: 50, width: 100, height: 130, color: "#5f7d4a" }), txt("HOUSE WARMING", { y: 220, size: 18, color: "#5f7d4a", spacing: 8, weight: "bold" }), txt("Nikhil & Rhea", { y: 280, size: 28, color: "#2c3a1f", font: "'Playfair Display', Georgia, serif" }), txt("at their new home", { y: 340, size: 15, color: "#5f7d4a", style: "italic" }), txt("15 NOV 2025", { y: 470, size: 20, color: "#2c3a1f", weight: "bold", spacing: 2 }), txt("11:00 AM", { y: 510, size: 16, color: "#5f7d4a" }), txt("18 Sage Avenue", { y: 620, size: 15, color: "#2c3a1f" }), txt("Chennai 600034", { y: 655, size: 13, color: "#5f7d4a" })] } }
+    ],
+    "minimal": [
+      { id: "mn-1", name: "Pure Minimal", state: { background: { type: "color", value: "#ffffff" }, templateName: "Pure Minimal", elements: [txt("House Warming", { y: 220, size: 28, color: "#212121", weight: "bold", font: "'Playfair Display', Georgia, serif" }), shape("dividerLine", { x: 240, y: 280, width: 120, height: 4, color: "#212121" }), txt("Rahul & Anvi", { y: 330, size: 24, color: "#000" }), txt("invite you to their new home", { y: 380, size: 14, color: "#616161" }), txt("15 Nov 2025", { y: 490, size: 20, color: "#212121", weight: "bold" }), txt("11:00 AM", { y: 530, size: 16, color: "#616161" }), txt("42 White Street", { y: 630, size: 15, color: "#212121" }), txt("Delhi 110001", { y: 660, size: 13, color: "#616161" })] } },
+      { id: "mn-2", name: "Less is More", state: { background: { type: "color", value: "#fafafa" }, templateName: "Less is More", elements: [txt("You're Invited", { y: 200, size: 16, color: "#9e9e9e", spacing: 4 }), txt("Housewarming", { y: 250, size: 32, color: "#212121", weight: "bold", font: "'Playfair Display', Georgia, serif" }), txt("Karan & Riya", { y: 330, size: 22, color: "#424242" }), txt("at their new home", { y: 370, size: 14, color: "#757575" }), txt("Saturday 15 Nov 2025", { y: 490, size: 18, color: "#212121", weight: "bold" }), txt("11 AM", { y: 530, size: 15, color: "#757575" }), txt("12 Simple Lane", { y: 630, size: 15, color: "#212121" }), txt("Mumbai 400001", { y: 660, size: 13, color: "#757575" })] } },
+      { id: "mn-3", name: "Simple Statement", state: { background: { type: "color", value: "#f5f5f5" }, templateName: "Simple Statement", elements: [txt("HOUSE WARMING", { y: 220, size: 20, color: "#212121", spacing: 10, weight: "bold" }), shape("dividerLine", { x: 240, y: 270, width: 120, height: 4, color: "#212121" }), txt("Aarav & Kavya", { y: 320, size: 26, color: "#000", font: "'Playfair Display', Georgia, serif" }), txt("at their new residence", { y: 380, size: 14, color: "#616161" }), txt("15.11.2025", { y: 490, size: 22, color: "#212121", weight: "bold" }), txt("11:00", { y: 530, size: 18, color: "#616161" }), txt("7 Clean Avenue", { y: 630, size: 15, color: "#212121" }), txt("Bengaluru 560001", { y: 660, size: 13, color: "#616161" })] } },
+      { id: "mn-4", name: "Clean Slate", state: { background: { type: "color", value: "#ffffff" }, templateName: "Clean Slate", elements: [shape("dividerLine", { x: 0, y: 100, width: 600, height: 2, color: "#212121" }), txt("House Warming", { y: 160, size: 26, color: "#212121", weight: "bold", font: "'Playfair Display', Georgia, serif" }), txt("Vikram & Sneha", { y: 280, size: 24, color: "#000" }), txt("invite you to their new home", { y: 340, size: 14, color: "#757575" }), txt("Saturday, 15 Nov 2025", { y: 470, size: 18, color: "#212121", weight: "bold" }), txt("11:00 AM", { y: 510, size: 15, color: "#757575" }), txt("22 Slate Street", { y: 620, size: 15, color: "#212121" }), txt("Pune 411001", { y: 650, size: 13, color: "#757575" }), shape("dividerLine", { x: 0, y: 740, width: 600, height: 2, color: "#212121" })] } }
+    ]
+  };
+
+  /* ============================================================
+     COLOR PALETTES
+     ============================================================ */
+  const TEXT_COLORS = ["#2c2c2c", "#ffffff", "#c9a227", "#d4af37", "#9d2449", "#6b1a2c", "#5f7d4a", "#3d4f2a", "#1a1a2e", "#c2185b", "#880e4f", "#e91e63", "#263238", "#f0e6d2", "#fce8c4", "#b8860b", "#4a1c1c", "#7a4458"];
+  const BG_COLORS = ["#ffffff", "#faf6f0", "#f5ecd9", "#fde4ec", "#e6ead7", "#e8dcc4", "#1a1a2e", "#6b1a2c", "#4a0e1f", "#263238", "#5c1a1b", "#101010", "#fff8fa", "#f4f5ee", "#dde5cb", "#eceff1", "#fce4ec", "#f0f9e8"];
+  const GRADIENTS = [
+    "linear-gradient(160deg, #c9a227 0%, #d4af37 40%, #b8860b 100%)",
+    "linear-gradient(180deg, #fff5f7 0%, #fde4ec 100%)",
+    "linear-gradient(180deg, #eef2e2 0%, #d9e0c5 100%)",
+    "linear-gradient(135deg, #2c2c2c, #1a1a1a)",
+    "linear-gradient(135deg, #f9e79f, #d4af37)",
+    "linear-gradient(180deg, #fff8e7, #ffe0ec)",
+    "linear-gradient(135deg, #6b1a2c, #9d2449)",
+    "linear-gradient(135deg, #eef2e2, #c8d4a8)",
+    "linear-gradient(135deg, #eceff1, #cfd8dc)"
+  ];
+
+  /* ============================================================
+     DOM REFERENCES
+     ============================================================ */
+  const $ = (s, root) => (root || document).querySelector(s);
+  const $$ = (s, root) => Array.prototype.slice.call((root || document).querySelectorAll(s));
+
+  const pages = {
+    create: $("#page-create"),
+    templates: $("#page-templates"),
+    editor: $("#page-editor")
+  };
+
+  const canvas = $("#canvas");
+  const templatesGrid = $("#templatesGrid");
+
+  /* ============================================================
+     NAVIGATION
+     ============================================================ */
+  function showPage(name) {
+    Object.keys(pages).forEach(k => {
+      pages[k].classList.toggle("active", k === name);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function goToTemplates(theme) {
+    currentTheme = theme;
+    const list = TEMPLATES[theme] || [];
+    const titleMap = {
+      "traditional-gold": "Traditional Gold Templates",
+      "floral-home": "Floral Home Templates",
+      "sage-minimal": "Sage Minimal Templates",
+      "modern-home": "Modern Home Templates",
+      "traditional": "Traditional Templates",
+      "floral": "Floral Templates",
+      "modern": "Modern Templates",
+      "gold": "Gold Templates",
+      "sage": "Sage Templates",
+      "minimal": "Minimal Templates"
+    };
+    $("#templateThemeTitle").textContent = titleMap[theme] || "Templates";
+    $("#templateThemeSubtitle").textContent = "Choose a template below to start editing.";
+    renderTemplateCards(list);
+    showPage("templates");
+  }
+
+  function goToEditor(template) {
+    currentTemplate = template;
+    // Deep clone the template state
+    const tplState = JSON.parse(JSON.stringify(template.state));
+    state = {
+      background: tplState.background || { type: "color", value: "#faf6f0" },
+      elements: tplState.elements || [],
+      selectedId: null,
+      templateName: tplState.templateName || template.name
+    };
+    // Assign ids
+    elementIdCounter = 1;
+    state.elements.forEach(el => { el.id = "el-" + (elementIdCounter++); });
+    history.past = [];
+    history.future = [];
+    $("#editorTemplateName").textContent = state.templateName;
+    renderCanvas();
+    updatePropsPanel();
+    showPage("editor");
+  }
+
+  /* ============================================================
+     TEMPLATE CARDS RENDERING
+     ============================================================ */
+  function renderTemplateCards(list) {
+    templatesGrid.innerHTML = "";
+    list.forEach(tpl => {
+      const card = document.createElement("div");
+      card.className = "template-card";
+      card.innerHTML = `
+        <div class="template-preview">
+          <div class="mini-canvas"></div>
+        </div>
+        <div class="template-info">
+          <span class="template-name">${escapeHtml(tpl.name)}</span>
+          <button class="template-choose" data-id="${tpl.id}">Choose</button>
+        </div>
+      `;
+      const mini = $(".mini-canvas", card);
+      renderMiniPreview(mini, tpl.state);
+      $(".template-choose", card).addEventListener("click", () => goToEditor(tpl));
+      templatesGrid.appendChild(card);
+    });
+  }
+
+  function renderMiniPreview(container, tplState) {
+    // Scale to fit container
+    container.style.position = "relative";
+    container.style.width = CANVAS_W + "px";
+    container.style.height = CANVAS_H + "px";
+    container.style.transformOrigin = "top left";
+    // Apply bg
+    applyBackground(container, tplState.background);
+    // Render elements
+    container.innerHTML = "";
+    (tplState.elements || []).forEach(el => {
+      const node = buildElementNode(el);
+      node.style.pointerEvents = "none";
+      container.appendChild(node);
+    });
+    // Scale down to fit card
+    requestAnimationFrame(() => {
+      const w = container.parentElement.offsetWidth;
+      const scale = w / CANVAS_W;
+      container.style.transform = `scale(${scale})`;
+      container.parentElement.style.height = (CANVAS_H * scale) + "px";
+    });
+  }
+
+  function applyBackground(node, bg) {
+    if (!bg) return;
+    if (bg.type === "color") {
+      node.style.background = bg.value;
+      node.style.backgroundImage = "";
+    } else if (bg.type === "gradient") {
+      node.style.background = bg.value;
+      node.style.backgroundImage = "";
+    } else if (bg.type === "image") {
+      node.style.backgroundColor = "#fff";
+      node.style.backgroundImage = `url("${bg.value}")`;
+      node.style.backgroundSize = "cover";
+      node.style.backgroundPosition = "center";
+    }
+  }
+
+  /* ============================================================
+     ELEMENT NODE BUILDING
+     ============================================================ */
+  function buildElementNode(el) {
+    const node = document.createElement("div");
+    node.className = "inv-element";
+    if (el.type === "text") node.classList.add("text-element");
+    node.dataset.id = el.id;
+    node.style.left = el.x + "px";
+    node.style.top = el.y + "px";
+    node.style.width = el.width + "px";
+    node.style.height = el.height + "px";
+    node.style.transform = `rotate(${el.rotation || 0}deg)`;
+    node.style.opacity = el.opacity != null ? el.opacity : 1;
+
+    if (el.type === "text") {
+      const inner = document.createElement("div");
+      inner.className = "el-text";
+      inner.textContent = el.content || "";
+      const s = el.styles || {};
+      inner.style.fontFamily = s.fontFamily || "Georgia, serif";
+      inner.style.fontSize = (s.fontSize || 24) + "px";
+      inner.style.fontWeight = s.fontWeight || "normal";
+      inner.style.fontStyle = s.fontStyle || "normal";
+      inner.style.textDecoration = s.textDecoration || "none";
+      inner.style.textAlign = s.textAlign || "center";
+      inner.style.color = s.color || "#2c2c2c";
+      inner.style.letterSpacing = (s.letterSpacing || 0) + "px";
+      node.appendChild(inner);
+    } else if (el.type === "image") {
+      const img = document.createElement("img");
+      img.src = el.content;
+      img.draggable = false;
+      node.appendChild(img);
+    } else if (el.type === "shape") {
+      const svgStr = SVG_LIB[el.content] || SVG_LIB.leaf;
+      const color = (el.styles && el.styles.color) || "#c9a227";
+      const wrapped = document.createElement("div");
+      wrapped.className = "el-svg";
+      wrapped.innerHTML = svgStr.replace(/CURRENTCOLOR/g, color);
+      node.appendChild(wrapped);
+    }
+    return node;
+  }
+
+  /* ============================================================
+     CANVAS RENDERING
+     ============================================================ */
+  function renderCanvas() {
+    applyBackground(canvas, state.background);
+    canvas.innerHTML = "";
+    state.elements.forEach(el => {
+      const node = buildElementNode(el);
+      if (el.id === state.selectedId) {
+        attachHandles(node);
+        node.classList.add("selected");
+      }
+      canvas.appendChild(node);
+    });
+  }
+
+  function attachHandles(node) {
+    if ($(".handle-resize", node)) return;
+    const resize = document.createElement("div");
+    resize.className = "handle handle-resize";
+    node.appendChild(resize);
+    const rotate = document.createElement("div");
+    rotate.className = "handle handle-rotate";
+    node.appendChild(rotate);
+  }
+
+  /* ============================================================
+     HISTORY (UNDO / REDO)
+     ============================================================ */
+  function snapshot() {
+    history.past.push(JSON.stringify(state));
+    if (history.past.length > MAX_HISTORY) history.past.shift();
+    history.future = [];
+  }
+
+  function undo() {
+    if (history.past.length === 0) return;
+    history.future.push(JSON.stringify(state));
+    state = JSON.parse(history.past.pop());
+    renderCanvas();
+    updatePropsPanel();
+    syncTextPanel();
+  }
+
+  function redo() {
+    if (history.future.length === 0) return;
+    history.past.push(JSON.stringify(state));
+    state = JSON.parse(history.future.pop());
+    renderCanvas();
+    updatePropsPanel();
+    syncTextPanel();
+  }
+
+  /* ============================================================
+     SELECTION & INTERACTION
+     ============================================================ */
+  function getSelected() {
+    if (!state.selectedId) return null;
+    return state.elements.find(e => e.id === state.selectedId);
+  }
+
+  function selectElement(id) {
+    state.selectedId = id;
+    renderCanvas();
+    updatePropsPanel();
+    syncTextPanel();
+    syncFontPanel();
+  }
+
+  function deselect() {
+    state.selectedId = null;
+    renderCanvas();
+    updatePropsPanel();
+  }
+
+  canvas.addEventListener("mousedown", function (e) {
+    // If clicked on canvas background (not an element), deselect
+    if (e.target === canvas) {
+      deselect();
+      return;
+    }
+    // Find element node
+    const elNode = e.target.closest(".inv-element");
+    if (!elNode) return;
+    const id = elNode.dataset.id;
+    const el = state.elements.find(x => x.id === id);
+    if (!el) return;
+
+    // If clicking a handle, start that interaction
+    if (e.target.classList.contains("handle-resize")) {
+      startResize(e, el);
+    } else if (e.target.classList.contains("handle-rotate")) {
+      startRotate(e, el);
+    } else {
+      // If not selected, select it first
+      if (state.selectedId !== id) {
+        selectElement(id);
+      }
+      startDrag(e, el);
+    }
+    e.preventDefault();
+  });
+
+  function startDrag(e, el) {
+    interaction = {
+      type: "drag",
+      startX: e.clientX,
+      startY: e.clientY,
+      el: el,
+      origX: el.x,
+      origY: el.y
+    };
+    document.addEventListener("mousemove", onDragMove);
+    document.addEventListener("mouseup", onInteractionEnd);
+  }
+
+  function onDragMove(e) {
+    if (!interaction || interaction.type !== "drag") return;
+    const dx = e.clientX - interaction.startX;
+    const dy = e.clientY - interaction.startY;
+    interaction.el.x = Math.max(0, Math.min(CANVAS_W - interaction.el.width, interaction.origX + dx));
+    interaction.el.y = Math.max(0, Math.min(CANVAS_H - interaction.el.height, interaction.origY + dy));
+    // Update DOM directly for performance
+    const node = canvas.querySelector(`[data-id="${interaction.el.id}"]`);
+    if (node) {
+      node.style.left = interaction.el.x + "px";
+      node.style.top = interaction.el.y + "px";
+    }
+    updatePropsValues();
+  }
+
+  function startResize(e, el) {
+    interaction = {
+      type: "resize",
+      startX: e.clientX,
+      startY: e.clientY,
+      el: el,
+      origW: el.width,
+      origH: el.height,
+      origX: el.x,
+      origY: el.y,
+      origFontSize: el.type === "text" ? el.styles.fontSize : null
+    };
+    document.addEventListener("mousemove", onResizeMove);
+    document.addEventListener("mouseup", onInteractionEnd);
+  }
+
+  function onResizeMove(e) {
+    if (!interaction || interaction.type !== "resize") return;
+    const dx = e.clientX - interaction.startX;
+    const dy = e.clientY - interaction.startY;
+    const el = interaction.el;
+    const newW = Math.max(20, Math.min(CANVAS_W - el.x, interaction.origW + dx));
+    const newH = Math.max(20, Math.min(CANVAS_H - el.y, interaction.origH + dy));
+    el.width = newW;
+    el.height = newH;
+    // For text, also scale font size proportionally with height change
+    if (el.type === "text" && interaction.origFontSize) {
+      const ratio = newH / interaction.origH;
+      el.styles.fontSize = Math.max(8, Math.round(interaction.origFontSize * ratio));
+    }
+    const node = canvas.querySelector(`[data-id="${el.id}"]`);
+    if (node) {
+      node.style.width = newW + "px";
+      node.style.height = newH + "px";
+      if (el.type === "text") {
+        const inner = $(".el-text", node);
+        if (inner) inner.style.fontSize = el.styles.fontSize + "px";
+      }
+    }
+    updatePropsValues();
+    if (el.type === "text") syncFontPanel();
+  }
+
+  function startRotate(e, el) {
+    const node = canvas.querySelector(`[data-id="${el.id}"]`);
+    const rect = node.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    interaction = {
+      type: "rotate",
+      el: el,
+      cx: cx,
+      cy: cy,
+      origRot: el.rotation || 0,
+      startAngle: Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI
+    };
+    document.addEventListener("mousemove", onRotateMove);
+    document.addEventListener("mouseup", onInteractionEnd);
+  }
+
+  function onRotateMove(e) {
+    if (!interaction || interaction.type !== "rotate") return;
+    const angle = Math.atan2(e.clientY - interaction.cy, e.clientX - interaction.cx) * 180 / Math.PI;
+    let newRot = interaction.origRot + (angle - interaction.startAngle);
+    // snap to 15 degree increments if shift
+    if (e.shiftKey) newRot = Math.round(newRot / 15) * 15;
+    newRot = ((newRot + 180) % 360 + 360) % 360 - 180;
+    interaction.el.rotation = newRot;
+    const node = canvas.querySelector(`[data-id="${interaction.el.id}"]`);
+    if (node) node.style.transform = `rotate(${newRot}deg)`;
+    updatePropsValues();
+  }
+
+  function onInteractionEnd() {
+    if (interaction) {
+      // Snap to history on end
+      snapshot();
+    }
+    interaction = null;
+    document.removeEventListener("mousemove", onDragMove);
+    document.removeEventListener("mousemove", onResizeMove);
+    document.removeEventListener("mousemove", onRotateMove);
+    document.removeEventListener("mouseup", onInteractionEnd);
+  }
+
+  /* ============================================================
+     DOUBLE-CLICK TO EDIT TEXT
+     ============================================================ */
+  canvas.addEventListener("dblclick", function (e) {
+    const elNode = e.target.closest(".inv-element.text-element");
+    if (!elNode) return;
+    const id = elNode.dataset.id;
+    const el = state.elements.find(x => x.id === id);
+    if (!el || el.type !== "text") return;
+    selectElement(id);
+    const inner = $(".el-text", elNode);
+    if (!inner) return;
+    inner.contentEditable = "true";
+    elNode.classList.add("editing");
+    inner.focus();
+    // Select all
+    const range = document.createRange();
+    range.selectNodeContents(inner);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+
+    function onBlur() {
+      inner.contentEditable = "false";
+      elNode.classList.remove("editing");
+      const newText = inner.textContent;
+      if (el.content !== newText) {
+        snapshot();
+        el.content = newText;
+        syncTextPanel();
+      }
+      inner.removeEventListener("blur", onBlur);
+    }
+    inner.addEventListener("blur", onBlur);
+  });
+
+  /* ============================================================
+     PROPERTY PANEL
+     ============================================================ */
+  const propsEmpty = $("#propsEmpty");
+  const propsContent = $("#propsContent");
+
+  function updatePropsPanel() {
+    const el = getSelected();
+    if (!el) {
+      propsEmpty.classList.remove("hidden");
+      propsContent.classList.add("hidden");
+      return;
+    }
+    propsEmpty.classList.add("hidden");
+    propsContent.classList.remove("hidden");
+    updatePropsValues();
+  }
+
+  function updatePropsValues() {
+    const el = getSelected();
+    if (!el) return;
+    $("#propX").value = el.x;
+    $("#propXVal").textContent = Math.round(el.x);
+    $("#propY").value = el.y;
+    $("#propYVal").textContent = Math.round(el.y);
+    $("#propW").value = el.width;
+    $("#propWVal").textContent = Math.round(el.width);
+    $("#propH").value = el.height;
+    $("#propHVal").textContent = Math.round(el.height);
+    $("#propRot").value = el.rotation || 0;
+    $("#propRotVal").textContent = Math.round(el.rotation || 0);
+    $("#propOpacity").value = Math.round((el.opacity != null ? el.opacity : 1) * 100);
+    $("#propOpVal").textContent = Math.round((el.opacity != null ? el.opacity : 1) * 100);
+  }
+
+  function bindPropInput(id, valId, prop, transform) {
+    $(id).addEventListener("input", function () {
+      const el = getSelected();
+      if (!el) return;
+      const v = transform ? transform(parseFloat(this.value)) : parseFloat(this.value);
+      el[prop] = v;
+      $(valId).textContent = Math.round(this.value);
+      const node = canvas.querySelector(`[data-id="${el.id}"]`);
+      if (node) {
+        if (prop === "opacity") node.style.opacity = v;
+        else if (prop === "rotation") node.style.transform = `rotate(${v}deg)`;
+        else if (prop === "x") node.style.left = v + "px";
+        else if (prop === "y") node.style.top = v + "px";
+        else if (prop === "width") node.style.width = v + "px";
+        else if (prop === "height") node.style.height = v + "px";
+      }
+    });
+    $(id).addEventListener("change", function () {
+      snapshot();
+    });
+  }
+
+  bindPropInput("#propX", "#propXVal", "x");
+  bindPropInput("#propY", "#propYVal", "y");
+  bindPropInput("#propW", "#propWVal", "width");
+  bindPropInput("#propH", "#propHVal", "height");
+  bindPropInput("#propRot", "#propRotVal", "rotation");
+  bindPropInput("#propOpacity", "#propOpVal", "opacity", v => v / 100);
+
+  /* ============================================================
+     ADD / DELETE / DUPLICATE ELEMENTS
+     ============================================================ */
+  function addTextElement() {
+    snapshot();
+    const el = txt("Your Text Here", { x: 150, y: 400, width: 300, height: 60, size: 28, color: "#2c2c2c" });
+    el.id = "el-" + (elementIdCounter++);
+    state.elements.push(el);
+    selectElement(el.id);
+  }
+
+  function addImageElement(src) {
+    snapshot();
+    const el = {
+      id: "el-" + (elementIdCounter++),
+      type: "image",
+      content: src,
+      x: 180,
+      y: 360,
+      width: 240,
+      height: 180,
+      rotation: 0,
+      opacity: 1,
+      styles: {}
+    };
+    state.elements.push(el);
+    selectElement(el.id);
+  }
+
+  function addShapeElement(svgKey) {
+    snapshot();
+    const el = shape(svgKey, { x: 240, y: 380, width: 120, height: 120, color: "#c9a227" });
+    el.id = "el-" + (elementIdCounter++);
+    state.elements.push(el);
+    selectElement(el.id);
+  }
+
+  function deleteSelected() {
+    if (!state.selectedId) return;
+    snapshot();
+    state.elements = state.elements.filter(e => e.id !== state.selectedId);
+    state.selectedId = null;
+    renderCanvas();
+    updatePropsPanel();
+    syncTextPanel();
+  }
+
+  function duplicateSelected() {
+    const el = getSelected();
+    if (!el) return;
+    snapshot();
+    const clone = JSON.parse(JSON.stringify(el));
+    clone.id = "el-" + (elementIdCounter++);
+    clone.x += 20;
+    clone.y += 20;
+    state.elements.push(clone);
+    selectElement(clone.id);
+  }
+
+  function bringToFront() {
+    const el = getSelected();
+    if (!el) return;
+    snapshot();
+    state.elements = state.elements.filter(e => e.id !== el.id);
+    state.elements.push(el);
+    renderCanvas();
+  }
+
+  function sendToBack() {
+    const el = getSelected();
+    if (!el) return;
+    snapshot();
+    state.elements = state.elements.filter(e => e.id !== el.id);
+    state.elements.unshift(el);
+    renderCanvas();
+  }
+
+  /* ============================================================
+     TEXT EDITING (SIDE PANEL)
+     ============================================================ */
+  $("#textContentInput").addEventListener("input", function () {
+    const el = getSelected();
+    if (!el || el.type !== "text") return;
+    el.content = this.value;
+    const node = canvas.querySelector(`[data-id="${el.id}"] .el-text`);
+    if (node) node.textContent = this.value;
+  });
+  $("#textContentInput").addEventListener("change", function () {
+    if (getSelected()) snapshot();
+  });
+
+  function syncTextPanel() {
+    const el = getSelected();
+    if (el && el.type === "text") {
+      $("#textContentInput").value = el.content || "";
+      $("#textContentInput").disabled = false;
+    } else {
+      $("#textContentInput").value = "";
+      $("#textContentInput").disabled = true;
+    }
+  }
+
+  /* ============================================================
+     FONT OPTIONS
+     ============================================================ */
+  $("#fontFamilySelect").addEventListener("change", function () {
+    const el = getSelected();
+    if (!el || el.type !== "text") return;
+    snapshot();
+    el.styles.fontFamily = this.value;
+    renderCanvas();
+  });
+
+  $("#fontSizeRange").addEventListener("input", function () {
+    const el = getSelected();
+    if (!el || el.type !== "text") return;
+    el.styles.fontSize = parseInt(this.value, 10);
+    $("#fontSizeValue").textContent = this.value;
+    const inner = canvas.querySelector(`[data-id="${el.id}"] .el-text`);
+    if (inner) inner.style.fontSize = this.value + "px";
+  });
+  $("#fontSizeRange").addEventListener("change", function () {
+    if (getSelected()) snapshot();
+  });
+
+  $("#letterSpacingRange").addEventListener("input", function () {
+    const el = getSelected();
+    if (!el || el.type !== "text") return;
+    el.styles.letterSpacing = parseFloat(this.value);
+    $("#letterSpacingValue").textContent = this.value;
+    const inner = canvas.querySelector(`[data-id="${el.id}"] .el-text`);
+    if (inner) inner.style.letterSpacing = this.value + "px";
+  });
+  $("#letterSpacingRange").addEventListener("change", function () {
+    if (getSelected()) snapshot();
+  });
+
+  function toggleStyle(prop, btnId, value, offValue) {
+    const el = getSelected();
+    if (!el || el.type !== "text") return;
+    snapshot();
+    const cur = el.styles[prop] || offValue;
+    el.styles[prop] = cur === value ? offValue : value;
+    $(btnId).classList.toggle("active", el.styles[prop] === value);
+    renderCanvas();
+  }
+
+  $("#btnBold").addEventListener("click", () => toggleStyle("fontWeight", "#btnBold", "bold", "normal"));
+  $("#btnItalic").addEventListener("click", () => toggleStyle("fontStyle", "#btnItalic", "italic", "normal"));
+  $("#btnUnderline").addEventListener("click", () => toggleStyle("textDecoration", "#btnUnderline", "underline", "none"));
+
+  $$(".align-btn").forEach(btn => {
+    btn.addEventListener("click", function () {
+      const el = getSelected();
+      if (!el || el.type !== "text") return;
+      snapshot();
+      const align = this.dataset.align;
+      el.styles.textAlign = align;
+      $$(".align-btn").forEach(b => b.classList.remove("active"));
+      this.classList.add("active");
+      renderCanvas();
+    });
+  });
+
+  function syncFontPanel() {
+    const el = getSelected();
+    if (!el || el.type !== "text") {
+      $("#fontSizeRange").value = 24;
+      $("#fontSizeValue").textContent = "24";
+      $("#letterSpacingRange").value = 0;
+      $("#letterSpacingValue").textContent = "0";
+      return;
+    }
+    $("#fontFamilySelect").value = el.styles.fontFamily || "Georgia, serif";
+    $("#fontSizeRange").value = el.styles.fontSize || 24;
+    $("#fontSizeValue").textContent = el.styles.fontSize || 24;
+    $("#letterSpacingRange").value = el.styles.letterSpacing || 0;
+    $("#letterSpacingValue").textContent = el.styles.letterSpacing || 0;
+    $("#btnBold").classList.toggle("active", el.styles.fontWeight === "bold");
+    $("#btnItalic").classList.toggle("active", el.styles.fontStyle === "italic");
+    $("#btnUnderline").classList.toggle("active", el.styles.textDecoration === "underline");
+    $$(".align-btn").forEach(b => b.classList.toggle("active", b.dataset.align === el.styles.textAlign));
+  }
+
+  /* ============================================================
+     COLOR PICKERS & SWATCHES
+     ============================================================ */
+  $("#textColorPicker").addEventListener("input", function () {
+    const el = getSelected();
+    if (!el || el.type !== "text") return;
+    el.styles.color = this.value;
+    const inner = canvas.querySelector(`[data-id="${el.id}"] .el-text`);
+    if (inner) inner.style.color = this.value;
+  });
+  $("#textColorPicker").addEventListener("change", function () {
+    if (getSelected()) snapshot();
+  });
+
+  $("#shapeColorPicker").addEventListener("input", function () {
+    const el = getSelected();
+    if (!el || el.type !== "shape") return;
+    el.styles.color = this.value;
+    const node = canvas.querySelector(`[data-id="${el.id}"] .el-svg`);
+    if (node) {
+      const svgStr = SVG_LIB[el.content] || SVG_LIB.leaf;
+      node.innerHTML = svgStr.replace(/CURRENTCOLOR/g, this.value);
+    }
+  });
+  $("#shapeColorPicker").addEventListener("change", function () {
+    if (getSelected()) snapshot();
+  });
+
+  function buildSwatches(container, colors, onPick) {
+    container.innerHTML = "";
+    colors.forEach(c => {
+      const sw = document.createElement("div");
+      sw.className = "swatch";
+      sw.style.background = c;
+      sw.title = c;
+      sw.addEventListener("click", () => onPick(c));
+      container.appendChild(sw);
+    });
+  }
+
+  buildSwatches($("#textSwatchGrid"), TEXT_COLORS, function (c) {
+    const el = getSelected();
+    if (!el || el.type !== "text") return;
+    snapshot();
+    el.styles.color = c;
+    $("#textColorPicker").value = c;
+    renderCanvas();
+  });
+
+  buildSwatches($("#shapeSwatchGrid"), TEXT_COLORS.concat(["#87a96b", "#558b2f"]), function (c) {
+    const el = getSelected();
+    if (!el || el.type !== "shape") return;
+    snapshot();
+    el.styles.color = c;
+    $("#shapeColorPicker").value = c;
+    renderCanvas();
+  });
+
+  /* ============================================================
+     BACKGROUND
+     ============================================================ */
+  $("#bgColorPicker").addEventListener("input", function () {
+    state.background = { type: "color", value: this.value };
+    applyBackground(canvas, state.background);
+  });
+  $("#bgColorPicker").addEventListener("change", function () {
+    snapshot();
+  });
+
+  buildSwatches($("#bgSwatchGrid"), BG_COLORS, function (c) {
+    snapshot();
+    state.background = { type: "color", value: c };
+    $("#bgColorPicker").value = c;
+    applyBackground(canvas, state.background);
+  });
+
+  // Gradient grid
+  (function buildGradients() {
+    const grid = $("#gradientGrid");
+    grid.innerHTML = "";
+    GRADIENTS.forEach(g => {
+      const sw = document.createElement("div");
+      sw.className = "gradient-swatch";
+      sw.style.background = g;
+      sw.addEventListener("click", () => {
+        snapshot();
+        state.background = { type: "gradient", value: g };
+        applyBackground(canvas, state.background);
+      });
+      grid.appendChild(sw);
+    });
+  })();
+
+  $("#bgImageUpload").addEventListener("change", function (e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      snapshot();
+      state.background = { type: "image", value: ev.target.result };
+      applyBackground(canvas, state.background);
+    };
+    reader.readAsDataURL(file);
+    this.value = "";
+  });
+
+  $("#btnClearBgImage").addEventListener("click", function () {
+    snapshot();
+    state.background = { type: "color", value: "#faf6f0" };
+    $("#bgColorPicker").value = "#faf6f0";
+    applyBackground(canvas, state.background);
+  });
+
+  /* ============================================================
+     DECORATIVE ELEMENTS LIBRARY
+     ============================================================ */
+  (function buildElementGrids() {
+    const floral = ["flowerRose", "flowerSimple", "leaf", "leafBranch", "petals"];
+    const frames = ["dividerLine", "dividerOrnate", "cornerFlourish", "frameRect", "ringCircle"];
+    const icons = ["heart", "star", "diamond", "omSymbol", "peacock", "homeIcon"];
+
+    function buildGrid(containerId, keys) {
+      const container = $("#" + containerId);
+      container.innerHTML = "";
+      keys.forEach(k => {
+        const item = document.createElement("div");
+        item.className = "element-item";
+        item.innerHTML = SVG_LIB[k].replace(/CURRENTCOLOR/g, "#c9a227");
+        item.title = k;
+        item.addEventListener("click", () => addShapeElement(k));
+        container.appendChild(item);
+      });
+    }
+    buildGrid("elementGridFloral", floral);
+    buildGrid("elementGridFrames", frames);
+    buildGrid("elementGridIcons", icons);
+  })();
+
+  /* ============================================================
+     IMAGE UPLOAD
+     ============================================================ */
+  $("#imageUpload").addEventListener("change", function (e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      addImageElement(ev.target.result);
+    };
+    reader.readAsDataURL(file);
+    this.value = "";
+  });
+
+  $("#btnDeleteImage").addEventListener("click", deleteSelected);
+
+  /* ============================================================
+     SIDE TAB SWITCHING
+     ============================================================ */
+  $$(".side-tab").forEach(tab => {
+    tab.addEventListener("click", function () {
+      const target = this.dataset.tab;
+      $$(".side-tab").forEach(t => t.classList.remove("active"));
+      this.classList.add("active");
+      $$(".side-panel").forEach(p => p.classList.remove("active"));
+      const panel = $(`.side-panel[data-panel="${target}"]`);
+      if (panel) panel.classList.add("active");
+    });
+  });
+
+  // Mobile side toggle
+  // (add a floating button if needed)
+  if (!document.querySelector(".side-toggle")) {
+    const toggle = document.createElement("button");
+    toggle.className = "side-toggle";
+    toggle.innerHTML = "&#9776;";
+    toggle.addEventListener("click", () => $("#editorSide").classList.toggle("open"));
+    document.body.appendChild(toggle);
+  }
+
+  /* ============================================================
+     TOP TOOLBAR BUTTONS
+     ============================================================ */
+  $("#btnAddText").addEventListener("click", addTextElement);
+  $("#btnDeleteElement").addEventListener("click", deleteSelected);
+  $("#btnDuplicate").addEventListener("click", duplicateSelected);
+  $("#btnBringFront").addEventListener("click", bringToFront);
+  $("#btnSendBack").addEventListener("click", sendToBack);
+  $("#btnDeleteElementProps").addEventListener("click", deleteSelected);
+
+  $("#btnUndo").addEventListener("click", undo);
+  $("#btnRedo").addEventListener("click", redo);
+
+  $("#backToCreate").addEventListener("click", () => showPage("create"));
+  $("#backToTemplates").addEventListener("click", () => {
+    if (currentTheme) goToTemplates(currentTheme);
+    else showPage("create");
+  });
+  $("#backToCreateFromEditor").addEventListener("click", () => showPage("create"));
+
+  /* ============================================================
+     THEME BUTTON CLICKS (Page 1)
+     ============================================================ */
+  $$(".style-card").forEach(btn => {
+    btn.addEventListener("click", () => goToTemplates(btn.dataset.theme));
+  });
+  $$(".theme-pill").forEach(btn => {
+    btn.addEventListener("click", () => goToTemplates(btn.dataset.theme));
+  });
+
+  /* ============================================================
+     KEYBOARD SHORTCUTS
+     ============================================================ */
+  document.addEventListener("keydown", function (e) {
+    // Only when on editor page
+    if (!pages.editor.classList.contains("active")) return;
+    // Ignore if typing in an input/textarea
+    const tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || e.target.isContentEditable) {
+      // Allow undo/redo shortcuts though
+      if ((e.ctrlKey || e.metaKey) && (e.key === "z" || e.key === "y")) {
+        if (e.key === "z" && !e.shiftKey) { e.preventDefault(); undo(); }
+        else if (e.key === "y" || (e.key === "z" && e.shiftKey)) { e.preventDefault(); redo(); }
+      }
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key === "z") {
+      e.preventDefault();
+      if (e.shiftKey) redo(); else undo();
+    } else if ((e.ctrlKey || e.metaKey) && e.key === "y") {
+      e.preventDefault();
+      redo();
+    } else if ((e.ctrlKey || e.metaKey) && e.key === "d") {
+      e.preventDefault();
+      duplicateSelected();
+    } else if (e.key === "Delete" || e.key === "Backspace") {
+      if (state.selectedId) {
+        e.preventDefault();
+        deleteSelected();
+      }
+    }
+  });
+
+  /* ============================================================
+     DOWNLOAD (PNG & PDF)
+     ============================================================ */
+  function prepareCanvasForExport() {
+    // Deselect before export so handles don't appear
+    const prevSelected = state.selectedId;
+    state.selectedId = null;
+    renderCanvas();
+    return prevSelected;
+  }
+
+  function restoreAfterExport(prevSelected) {
+    state.selectedId = prevSelected;
+    renderCanvas();
+  }
+
+  $("#btnDownloadPng").addEventListener("click", function () {
+    const prev = prepareCanvasForExport();
+    html2canvas(canvas, {
+      backgroundColor: null,
+      scale: 2,
+      useCORS: true,
+      logging: false
+    }).then(function (c) {
+      const link = document.createElement("a");
+      link.download = (state.templateName || "invitation").replace(/\s+/g, "_") + ".png";
+      link.href = c.toDataURL("image/png");
+      link.click();
+      restoreAfterExport(prev);
+    }).catch(function (err) {
+      console.error(err);
+      alert("Could not export PNG. Please try again.");
+      restoreAfterExport(prev);
+    });
+  });
+
+  $("#btnDownloadPdf").addEventListener("click", function () {
+    const prev = prepareCanvasForExport();
+    html2canvas(canvas, {
+      backgroundColor: null,
+      scale: 2,
+      useCORS: true,
+      logging: false
+    }).then(function (c) {
+      const imgData = c.toDataURL("image/png");
+      const orientation = CANVAS_W > CANVAS_H ? "landscape" : "portrait";
+      const pdf = new window.jspdf.jsPDF({
+        orientation: orientation,
+        unit: "px",
+        format: [CANVAS_W, CANVAS_H]
+      });
+      pdf.addImage(imgData, "PNG", 0, 0, CANVAS_W, CANVAS_H);
+      pdf.save((state.templateName || "invitation").replace(/\s+/g, "_") + ".pdf");
+      restoreAfterExport(prev);
+    }).catch(function (err) {
+      console.error(err);
+      alert("Could not export PDF. Please try again.");
+      restoreAfterExport(prev);
+    });
+  });
+
+  /* ============================================================
+     UTILITIES
+     ============================================================ */
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /* ============================================================
+     INITIAL STATE
+     ============================================================ */
+  // Start on Create Invitation page
+  showPage("create");
+
+  // Expose for debugging
+  window.__mayura = { state, history, undo, redo, selectElement, renderCanvas };
+})();
+
+
+</script>
+
+</body>
+</html>

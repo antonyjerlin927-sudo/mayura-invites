@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Invitation | Mayura Invites</title>
+
+    <link rel="stylesheet" href="weddingtemplate.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Arapey&family=Zilla+Slab&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<section class="miw-editor-page">
+
+    <!-- HEADING -->
+
+    <div class="miw-editor-heading">
+
+        <span>MAYURA INVITES</span>
+
+        <h1>Customize Your Invitation</h1>
+
+        <p>Make your special invitation memorable.</p>
+
+    </div>
+
+
+    <div class="miw-editor-container">
+
+        <!-- LEFT SIDE EDITING PANEL -->
+
+        <div class="miw-edit-panel">
+
+            <h2>Edit Your Details</h2>
+
+            <label for="bride-name">Bride Name</label>
+            <input type="text" id="bride-name" value="Olivia">
+
+            <label for="groom-name">Groom Name</label>
+            <input type="text" id="groom-name" value="Noah">
+
+            <label for="wedding-date">Wedding Date</label>
+            <input type="text" id="wedding-date" value="12 December 2026">
+
+            <label for="wedding-time">Wedding Time</label>
+            <input type="text" id="wedding-time" value="10:30 AM">
+
+            <label for="wedding-venue">Wedding Venue</label>
+            <textarea id="wedding-venue">Royal Palace, Chennai</textarea>
+
+            <label for="wedding-message">Invitation Message</label>
+            <textarea id="wedding-message">Together with our families, we invite you to celebrate our special day.</textarea>
+
+            <button class="miw-download-btn" id="download-invitation">
+                Download Invitation
+            </button>
+
+        </div>
+
+
+        <!-- RIGHT SIDE LIVE PREVIEW -->
+
+        <div class="miw-preview-panel">
+
+            <h2>Live Preview</h2>
+
+            <div class="miw-invitation-card" id="invitation-preview">
+
+                <div class="miw-invitation-border">
+
+                    <span class="miw-small-title">
+                        YOU ARE CORDIALLY INVITED
+                    </span>
+
+                    <h2>Wedding Invitation</h2>
+
+                    <p id="preview-message">
+                        Together with our families, we invite you to celebrate our special day.
+                    </p>
+
+                    <div class="miw-couple-names">
+
+                        <span id="preview-bride">Olivia</span>
+
+                        <span class="miw-and">&</span>
+
+                        <span id="preview-groom">Noah</span>
+
+                    </div>
+
+                    <p class="miw-date-text">
+                        JOIN US ON
+                    </p>
+
+                    <h3 id="preview-date">
+                        12 December 2026
+                    </h3>
+
+                    <p id="preview-time">
+                        10:30 AM
+                    </p>
+
+                    <div class="miw-preview-divider"></div>
+
+                    <p class="miw-venue-title">
+                        WEDDING VENUE
+                    </p>
+
+                    <p id="preview-venue">
+                        Royal Palace, Chennai
+                    </p>
+
+                    <span class="miw-preview-flower">✿</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BACK BUTTON -->
+
+    <div class="miw-back-area">
+
+        <a href="javascript:history.back()">
+            ← Back to Templates
+        </a>
+
+    </div>
+
+</section>
+
+
+<script src="wedding.js"></script>
+
+</body>
+</html>

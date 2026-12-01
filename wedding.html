@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- boostrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.min.js" integrity="sha384-BJf/nQgxZJU68GxBse97Vdlc8Rh+z9PzzXiS3/BjV+1nQPR7IKn+iJnD3DJvCMaU" crossorigin="anonymous"></script>
+
+
+    <!-- css link -->
+<link rel="stylesheet" href="wedding.css">
+
+<script src="script.js"></script>
+
+</head>
+<body>
+
+  <!-- navbar -->
+     <nav class="navbar sm:navbar-expand bg-1 fg-2 nav-contain">
+  <div class="container-fluid">
+    <!-- <a class="navbar-brand" href="#">Navbar</a> -->
+     <img src="logo.png" alt="" width="80px" height="80px">
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body"  id="navbarNav">
+        <ul class="navbar-nav nav-list">
+          <li class="nav-item ">
+            <a class="nav-link nav-list" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-list" href="about.html">About Us</a>
+          </li>
+       <li class="invitation-dropdown">
+            <a class="nav-link nav-list" href="invitations.html">Invitations
+            
+
+            </a>
+          </li>
+            <li class="nav-item invitation-dropdown">
+            <a class="nav-link nav-list" href="#">Gallery</a>
+    <ul class="invitation-menu">
+        <li><a href="wedding.html">Wedding Invitations</a></li>
+        <li><a href="birthday.html">Birthday Invitations</a></li>
+        <li><a href="engagement.html">Engagement Invitations</a></li>
+        <li><a href="babyshower.html">Baby Shower Invitations</a></li>
+        <li><a href="housewarming.html">Housewarming Invitations</a></li>
+    </ul>
+          </li>  <li class="nav-item">
+            <a class="nav-link nav-list" href="createinvitation.html">Create Invitation</a>
+          </li>  <li class="nav-item">
+            <a class="nav-link nav-list" href="contact.html">Contact Us</a>
+          </li>
+        </ul>
+            <button type="button" id="exploreBtn" class="nav-btn">
+    Explore
+</button>
+      </div>
+    </dialog>
+  </div>
+</nav>
+
+    <!-- breadcrumb -->
+
+<section class="jer">
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a class="breadcrumb-link" href="index.html">Home</a>
+    </li>
+    <li class="breadcrumb-divider"></li>
+    <li class="breadcrumb-item" aria-current="page">
+      <a class="breadcrumb-link active" href="wedding.html">Wedding</a>
+    </li>
+  </ol>
+</nav>
+</section>
+
+<section class="mayura-wedding-gallery">
+
+    <div class="wedding-heading">
+        <span class="wedding-label">MAYURA INVITES</span>
+        <h2>Wedding Invitations</h2>
+        <p>Elegant invitations for your beautiful beginning.</p>
+    </div>
+
+    <!-- Search -->
+    <div class="wedding-toolbar">
+
+        <div class="wedding-search">
+            <span>⌕</span>
+            <input
+                type="search"
+                id="weddingSearch"
+                placeholder="Search wedding invitations..."
+            >
+        </div>
+
+        <!-- Filters -->
+        <div class="wedding-filters">
+
+            <select id="weddingDesign">
+                <option value="">All Designs</option>
+                <option value="floral">Floral</option>
+                <option value="royal">Royal</option>
+                <option value="traditional">Traditional</option>
+                <option value="minimal">Minimal</option>
+                <option value="modern">Modern</option>
+                <option value="romantic">Romantic</option>
+                <option value="temple">Temple Style</option>
+                <option value="destination">Destination</option>
+                <option value="illustrated">Illustrated</option>
+                <option value="luxury">Luxury</option>
+            </select>
+
+            <select id="weddingColor">
+                <option value="">All Colors</option>
+                <option value="pink">Pink</option>
+                <option value="gold">Gold</option>
+                <option value="cream">Cream</option>
+                <option value="red">Red</option>
+                <option value="green">Green</option>
+                <option value="purple">Purple</option>
+                <option value="blue">Blue</option>
+                <option value="white">White</option>
+                <option value="brown">Brown</option>
+                <option value="black">Black</option>
+            </select>
+
+            <select id="weddingStyle">
+                <option value="">All Wedding Styles</option>
+                <option value="south-indian">South Indian</option>
+                <option value="north-indian">North Indian</option>
+                <option value="christian">Christian</option>
+                <option value="muslim">Muslim</option>
+                <option value="hindu">Hindu</option>
+                <option value="western">Western</option>
+                <option value="interfaith">Interfaith</option>
+            </select>
+
+            <select id="weddingFormat">
+                <option value="">All Formats</option>
+                <option value="portrait">Portrait</option>
+                <option value="landscape">Landscape</option>
+                <option value="square">Square</option>
+            </select>
+
+            <select id="weddingPrice">
+                <option value="">All Price Ranges</option>
+                <option value="budget">Budget — Below ₹500</option>
+                <option value="standard">Standard — ₹500–₹999</option>
+                <option value="premium">Premium — ₹1000 & Above</option>
+            </select>
+
+            <select id="weddingSort">
+                <option value="latest">Sort: Latest</option>
+                <option value="az">Name: A–Z</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+            </select>
+
+            <button type="button" id="weddingReset" class="wedding-reset">
+                Reset
+            </button>
+
+        </div>
+    </div>
+
+    <div class="wedding-results">
+        <span id="weddingResultCount">12 invitations</span>
+    </div>
+
+    <!-- Wedding Invitation Cards -->
+    <div class="wedding-card-grid" id="weddingCardGrid">
+
+        <article class="wedding-card anim-float"
+            data-name="Blush Floral Wedding"
+            data-design="floral"
+            data-color="pink"
+            data-style="western"
+            data-format="portrait"
+            data-price="450"
+            data-date="12">
+
+            <div class="wedding-image">
+                <img src="wedding1.jpg" alt="Blush floral wedding invitation">
+                <span class="wedding-tag">Floral</span>
+            </div>
+            <div class="wedding-card-info">
+                <h3>Blush Floral</h3>
+                <p>Soft floral details with elegant typography.</p>
+                <div class="wedding-card-bottom">
+                    <span class="wedding-card-price">₹450</span>
+                    <a href="wedding-order.html?img=wedding1.jpg&name=Blush%20Floral%20Wedding&price=450">
+                    <button type="button" class="wedding-choose">Choose</button></a>
+                </div>
+            </div>
+        </article>
+
+        <article class="wedding-card anim-zoom"
+            data-name="Royal Gold Wedding"
+            data-design="royal"
+            data-color="gold"
+            data-style="north-indian"
+            data-format="portrait"
+            data-price="1500"
+            data-date="11">
+
+            <div class="wedding-image">
+                <img src="wedding2.png" alt="Royal gold wedding invitation">
+                <span class="wedding-tag">Royal</span>
+            </div>
+            <div class="wedding-card-info">
+                <h3>Royal Gold</h3>
+                <p>Luxury gold accents for a grand celebration.</p>
+                <div class="wedding-card-bottom">
+                    <span class="wedding-card-price">₹1,500</span>
+                      <a href="wedding-order.html?img=wedding2.png&name=Royal%20Gold%20Wedding&price=1500">
+                    <button type="button" class="wedding-choose">Choose</button></a>
+                </div>
+            </div>
+        </article>
+
+        <article class="wedding-card anim-tilt"
+            data-name="Traditional Red Wedding"
+            data-design="traditional"
+            data-color="red"
+            data-style="south-indian"
+            data-format="portrait"
+            data-price="850"
+            data-date="10">
+
+            <div class="wedding-image">
+                <img src="wedding3.jpg" alt="Traditional red wedding invitation">
+                <span class="wedding-tag">Traditional</span>
+            </div>
+            <div class="wedding-card-info">
+                <h3>Traditional Red</h3>
+                <p>Classic traditional details and rich colors.</p>
+                <div class="wedding-card-bottom">
+                    <span class="wedding-card-price">₹850</span>
+                    <a href="weddingform.html">
+                      <a href="wedding-order.html?img=wedding3.jpg&name=Traditional%20Red%20Wedding&price=850">
+                    <button type="button" class="wedding-choose">Choose</button></a>
+                </div>
+            </div>
+        </article>
+
+        <article class="wedding-card anim-slide"
+            data-name="Minimal Cream Wedding"
+            data-design="minimal"
+            data-color="cream"
+            data-style="western"
+            data-format="square"
+            data-price="550"
+            data-date="9">
+
+            <div class="wedding-image">
+                <img src="wedding4.jpg" alt="Minimal cream wedding invitation">
+                <span class="wedding-tag">Minimal</span>
+            </div>
+            <div class="wedding-card-info">
+                <h3>Minimal Cream</h3>
+                <p>Simple, clean and timeless wedding design.</p>
+                <div class="wedding-card-bottom">
+                    <span class="wedding-card-price">₹550</span>
+                      <a href="wedding-order.html?img=wedding4.jpg&name=Minimal%20Cream%20Wedding&price=550">
+                    <button type="button" class="wedding-choose">Choose</button></a>
+                </div>
+            </div>
+        </article>
+
+        <article class="wedding-card anim-glow"
+            data-name="Sage Green Wedding"
+            data-design="modern"
+            data-color="green"
+            data-style="western"
+            data-format="landscape"
+            data-price="700"
+            data-date="8">
+
+            <div class="wedding-image">
+                <img src="wedding5.jpg" alt="Sage green wedding invitation">
+                <span class="wedding-tag">Modern</span>
+            </div>
+            <div class="wedding-card-info">
+                <h3>Sage Green</h3>
+                <p>Fresh greenery with a modern elegant look.</p>
+                <div class="wedding-card-bottom">
+                    <span class="wedding-card-price">₹700</span>
+                      <a href="wedding-order.html?img=wedding5.jpg&name=Saga%20Green%20Wedding&price=700">
+                    <button type="button" class="wedding-choose">Choose</button></a>
+                </div>
+            </div>
+        </article>
+
+        <article class="wedding-card anim-flip"
+            data-name="Romantic Purple Wedding"
+            data-design="romantic"
+            data-color="purple"
+            data-style="western"
+            data-format="portrait"
+            data-price="950"
+            data-date="7">
+
+            <div class="wedding-image">
+                <img src="wedding6.jpg" alt="Romantic purple wedding invitation">
+                <span class="wedding-tag">Romantic</span>
+            </div>
+            <div class="wedding-card-info">
+                <h3>Purple Romance</h3>
+                <p>A dreamy design for your special day.</p>
+                <div class="wedding-card-bottom">
+                    <span class="wedding-card-price">₹950</span>
+                      <a href="wedding-order.html?img=wedding6.jpg&name=Purple%20Romance%20Wedding&price=950">
+                    <button type="button" class="wedding-choose">Choose</button></a>
+                </div>
+            </div>
+        </article>
+
+        <article class="wedding-card anim-rise"
+            data-name="South Indian Temple Wedding"
+            data-design="temple"
+            data-color="gold"
+            data-style="south-indian"
+            data-format="portrait"
+            data-price="1200"
+            data-date="6">
+
+            <div class="wedding-image">
+                <img src="wedding7.png" alt="South Indian temple wedding invitation">
+                <span class="wedding-tag">Temple Style</span>
+            </div>
+            <div class="wedding-card-info">
+                <h3>Temple Wedding</h3>
+                <p>Traditional temple-inspired wedding artwork.</p>
+                <div class="wedding-card-bottom">
+                    <span class="wedding-card-price">₹1,200</span>
+                     <a href="wedding-order.html?img=wedding7.jpg&name=Temple%20Wedding&price=1200">
+                    <button type="button" class="wedding-choose">Choose</button></a>
+                </div>
+            </div>
+        </article>
+
+        <article class="wedding-card anim-soft"
+            data-name="Elegant White Christian Wedding"
+            data-design="minimal"
+            data-color="white"
+            data-style="christian"
+            data-format="portrait"
+            data-price="800"
+            data-date="5">
+
+            <div class="wedding-image">
+                <img src="wedding8.jpg" alt="White Christian wedding invitation">
+                <span class="wedding-tag">Elegant</span>
+            </div>
+            <div class="wedding-card-info">
+                <h3>Elegant White</h3>
+                <p>Graceful white design for a wedding ceremony.</p>
+                <div class="wedding-card-bottom">
+                    <span class="wedding-card-price">₹800</span>
+                      <a href="wedding-order.html?img=wedding2.jpg&name=Elegant%20White%20Wedding&price=800">
+                    <button type="button" class="wedding-choose">Choose</button></a>
+                </div>
+            </div>
+        </article>
+
+        <article class="wedding-card anim-swing"
+            data-name="Destination Beach Wedding"
+            data-design="destination"
+            data-color="blue"
+            data-style="western"
+            data-format="landscape"
+            data-price="1000"
+            data-date="4">
+
+            <div class="wedding-image">
+                <img src="wedding9.jpg" alt="Destination beach wedding invitation">
+                <span class="wedding-tag">Destination</span>
+            </div>
+            <div class="wedding-card-info">
+                <h3>Beach Destination</h3>
+                <p>Beautiful ocean-inspired wedding invitation.</p>
+                <div class="wedding-card-bottom">
+                    <span class="wedding-card-price">₹1,000</span>
+                      <a href="wedding-order.html?img=wedding9.jpg&name=Beach%20Destination%20Wedding&price=1000">
+                    <button type="button" class="wedding-choose">Choose</button></a>
+                </div>
+            </div>
+        </article>
+
+        <article class="wedding-card anim-pop"
+            data-name="Illustrated Couple Wedding"
+            data-design="illustrated"
+            data-color="pink"
+            data-style="western"
+            data-format="square"
+            data-price="650"
+            data-date="3">
+
+            <div class="wedding-image">
+                <img src="wedding10.jpg" alt="Illustrated couple wedding invitation">
+                <span class="wedding-tag">Illustrated</span>
+            </div>
+            <div class="wedding-card-info">
+                <h3>Illustrated Couple</h3>
+                <p>A custom illustrated couple invitation.</p>
+                <div class="wedding-card-bottom">
+                    <span class="wedding-card-price">₹650</span>
+                      <a href="wedding-order.html?img=wedding10.jpg&name=Illustrated%20Couple%20Wedding&price=650">
+                    <button type="button" class="wedding-choose">Choose</button></a>
+                </div>
+            </div>
+        </article>
+
+        <article class="wedding-card anim-rotate"
+            data-name="Luxury Black Wedding"
+            data-design="luxury"
+            data-color="black"
+            data-style="western"
+            data-format="landscape"
+            data-price="1800"
+            data-date="2">
+
+            <div class="wedding-image">
+                <img src="wedding11.jpg" alt="Luxury black wedding invitation">
+                <span class="wedding-tag">Luxury</span>
+            </div>
+            <div class="wedding-card-info">
+                <h3>Luxury Black</h3>
+                <p>Bold and premium invitation for a grand wedding.</p>
+                <div class="wedding-card-bottom">
+                    <span class="wedding-card-price">₹1,800</span>
+                      <a href="wedding-order.html?img=wedding11.jpg&name=Luxury%20Black%20Wedding&price=1800">
+                    <button type="button" class="wedding-choose">Choose</button></a>
+                </div>
+            </div>
+        </article>
+
+        <article class="wedding-card anim-bounce"
+            data-name="Rustic Brown Wedding"
+            data-design="romantic"
+            data-color="brown"
+            data-style="western"
+            data-format="portrait"
+            data-price="750"
+            data-date="1">
+
+            <div class="wedding-image">
+                <img src="wedding12.jpg" alt="Rustic brown wedding invitation">
+                <span class="wedding-tag">Rustic</span>
+            </div>
+            <div class="wedding-card-info">
+                <h3>Rustic Brown</h3>
+                <p>Warm earthy tones with natural details.</p>
+                <div class="wedding-card-bottom">
+                    <span class="wedding-card-price">₹750</span>
+                      <a href="wedding-order.html?img=wedding12.jpg&name=Rustic%20Brown%20Wedding&price=750">
+                    <button type="button" class="wedding-choose">Choose</button></a>
+                </div>
+            </div>
+        </article>
+
+    </div>
+
+    <p class="wedding-no-results" id="weddingNoResults">
+        No invitations found. Try another search or filter.
+    </p>
+
+</section>
+
+<!-- <script src="wedding.js"></script> -->
+
+
+<!-- footer -->
+
+<footer class="mayura-footer">
+    <div class="container">
+
+        <div class="row mayura-footer-row">
+
+            <!-- 1. Logo + About -->
+            <div class="col-md-3 col-sm-6 mayura-footer-item">
+
+                <h3 class="mayura-footer-logo">
+                    <img src="logo.png" alt="Mayura Invites Logo">
+                </h3>
+
+                <p class="mayura-footer-about">
+                    Every celebration begins with a beautiful invitation.
+                    We create elegant and personalized invitations for
+                    your special moments.
+                </p>
+
+                <!-- Social Media Icons -->
+                <div class="mayura-footer-social">
+
+                    <a href="#" target="_blank" aria-label="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+
+                    <a href="#" target="_blank" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" target="_blank" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                    <a href="#" target="_blank" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- 2. Quick Links -->
+            <div class="col-md-3 col-sm-6 mayura-footer-item">
+
+                <h4 class="mayura-footer-title">Quick Links</h4>
+
+                <ul class="mayura-footer-links">
+
+                    <li>
+                        <a href="index.html">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>About Us</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="invitations.html">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                            <span>Invitation</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-images"></i>
+                            <span>Gallery</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="createinvitation.html">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <span>Create Invitation</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">
+                            <i class="fa-solid fa-headset"></i>
+                            <span>Contact Us</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- 3. Contact -->
+            <div class="col-md-3 col-sm-6 mayura-footer-item">
+
+                <h4 class="mayura-footer-title">Contact Us</h4>
+
+                <!-- Email -->
+                <p class="mayura-footer-contact">
+                    <span>
+                        <i class="fa-solid fa-envelope"></i>
+                        Email
+                    </span>
+                    <a href="mailto:mayurainvites@example.com">
+                        mayurainvites@example.com
+                    </a>
+                </p>
+
+                <!-- Phone -->
+                <p class="mayura-footer-contact">
+                    <span>
+                        <i class="fa-solid fa-phone"></i>
+                        Phone
+                    </span>
+                    <a href="tel:+919876543210">
+                        +91 98765 43210
+                    </a>
+                </p>
+
+                <!-- Working Hours -->
+                 <p class="mayura-footer-contact">
+                    <span>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Address
+                    </span>
+                    T.Nagar,<br>
+Chennai,<br>
+Tamil Nadu, India
+                </p>
+
+            </div>
+
+
+            <!-- 4. Location Map -->
+            <div class="col-md-3 col-sm-6 mayura-footer-item">
+
+                <h4 class="mayura-footer-title">Our Location</h4>
+
+                <p class="mayura-footer-about">
+                    Visit us for your beautiful invitation designs.
+                </p>
+
+                <div class="mayura-footer-map">
+
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15547.563685543884!2d80.22835408264365!3d13.042614550756037!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526655a5da2371%3A0x4954f49743f04af0!2sT.%20Nagar%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1794386612356!5m2!1sen!2sin"
+                        loading="lazy"
+                        allowfullscreen
+                        title="Mayura Invites Location">
+                    </iframe>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer Bottom -->
+        <div class="mayura-footer-bottom">
+
+            <p>
+                © <span id="mayura-footer-year"></span>
+                Mayura Invites. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+</footer>
+
+<!-- popup -->
+
+
+<!-- MAYURA EXPLORE POPUP -->
+
+<div class="mayura-explore-overlay" id="mayuraExplorePopup">
+
+    <div class="mayura-explore-box">
+
+        <!-- CLOSE BUTTON -->
+        <button type="button"
+                class="mayura-explore-close"
+                id="mayuraExploreClose">
+            &times;
+        </button>
+
+        <!-- HEADER -->
+        <div class="mayura-explore-header">
+
+            <span class="mayura-explore-tag">
+                MAYURA INVITES
+            </span>
+
+            <h2>
+                Let's Talk
+                <span>About Your Ideas</span>
+            </h2>
+
+            <div class="mayura-explore-divider">
+                <span></span> ✦ <span></span>
+            </div>
+
+            <!-- <p>
+                Have something beautiful in mind?
+                Share your thoughts with us.
+            </p> -->
+
+        </div>
+
+        <!-- FORM -->
+        <form id="mayuraExploreForm">
+
+            <!-- NAME -->
+            <div class="mayura-explore-group">
+                <label for="exploreName">Your Name</label>
+
+                <input type="text"
+                       id="exploreName"
+                       name="name"
+                       placeholder="Enter your name"
+                       required>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="mayura-explore-group">
+                <label for="exploreEmail">Email Address</label>
+
+                <input type="email"
+                       id="exploreEmail"
+                       name="email"
+                       placeholder="Enter your email address"
+                       required>
+            </div>
+
+            <!-- MESSAGE -->
+            <div class="mayura-explore-group">
+                <label for="exploreMessage">Your Message</label>
+
+                <textarea id="exploreMessage"
+                          name="message"
+                          rows="4"
+                          placeholder="Tell us what you're looking for..."
+                          required></textarea>
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="mayura-explore-buttons">
+
+                <button type="button"
+                        class="mayura-explore-cancel"
+                        id="mayuraExploreCancel">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="mayura-explore-send">
+                    Send Message <span>→</span>
+                </button>
+
+            </div>
+
+            <!-- SUCCESS MESSAGE -->
+            <div class="mayura-explore-success"
+                 id="mayuraExploreSuccess">
+                Thank you! Your message has been submitted.
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- Font Awesome CDN -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+
+<!-- Footer Year -->
+<script>
+    document.getElementById("mayura-footer-year").textContent =
+        new Date().getFullYear();
+
+        // popup
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const popup = document.getElementById("mayuraExplorePopup");
+    const openBtn = document.getElementById("exploreBtn");
+    const closeBtn = document.getElementById("mayuraExploreClose");
+    const cancelBtn = document.getElementById("mayuraExploreCancel");
+
+    const form = document.getElementById("mayuraExploreForm");
+    const successMessage = document.getElementById("mayuraExploreSuccess");
+
+    // OPEN POPUP
+    openBtn.addEventListener("click", function () {
+        popup.classList.add("active");
+    });
+
+
+    // CLOSE POPUP FUNCTION
+    function closePopup() {
+        popup.classList.remove("active");
+
+        setTimeout(function () {
+            form.reset();
+            successMessage.classList.remove("show");
+        }, 400);
+    }
+
+
+    // CLOSE BUTTON
+    closeBtn.addEventListener("click", closePopup);
+
+
+    // CANCEL BUTTON
+    cancelBtn.addEventListener("click", closePopup);
+
+
+    // CLICK OUTSIDE POPUP
+    popup.addEventListener("click", function (event) {
+
+        if (event.target === popup) {
+            closePopup();
+        }
+
+    });
+
+
+    // ESCAPE KEY
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape" && popup.classList.contains("active")) {
+            closePopup();
+        }
+
+    });
+
+
+    // SEND MESSAGE
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const formData = {
+            name: document.getElementById("exploreName").value,
+            email: document.getElementById("exploreEmail").value,
+            message: document.getElementById("exploreMessage").value
+        };
+
+        console.log("Explore Form Details:", formData);
+
+        // Hide form and show success message
+        successMessage.classList.add("show");
+
+        // Close popup after success
+        setTimeout(function () {
+            closePopup();
+        }, 2000);
+
+    });
+
+});
+
+
+
+</script>
+
+
+
+</body>
+</html>

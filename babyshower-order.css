@@ -1,0 +1,601 @@
+/* =================================================================
+   Mayura Invites - Baby Shower Order Page
+   Theme:
+     Cream:       #FFF8F0
+     Soft Pink:   #F4C2C2 / #E8A0A0
+     Soft Brown:  #9A7660
+     Gold:        #C9A227
+     Dark Text:   #3E3430
+   Fonts:
+     Arapey      - headings
+     Zilla Slab  - body
+   ================================================================= */
+
+:root {
+  --cream: #FFF8F0;
+  --soft-pink: #F4C2C2;
+  --soft-pink-deep: #E8A0A0;
+  --soft-brown: #9A7660;
+  --gold: #C9A227;
+  --gold-soft: #E6CF8A;
+  --dark-text: #3E3430;
+  --muted: #7a6b62;
+  --white: #ffffff;
+  --border: #EAD9C9;
+  --shadow-sm: 0 2px 6px rgba(154, 118, 96, 0.10);
+  --shadow-md: 0 8px 24px rgba(154, 118, 96, 0.16);
+  --shadow-lg: 0 16px 44px rgba(154, 118, 96, 0.22);
+  --radius: 14px;
+  --radius-lg: 22px;
+  --transition: 0.3s ease;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Zilla Slab', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--dark-text);
+  background: var(--cream);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(244, 194, 194, 0.35) 0, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(201, 162, 39, 0.18) 0, transparent 50%);
+  min-height: 100vh;
+}
+
+h1, h2, h3, .brand-name, .form-heading {
+  font-family: 'Arapey', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--dark-text);
+}
+
+a { color: var(--soft-brown); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--gold); }
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-name {
+  font-size: 28px;
+  color: var(--soft-brown);
+}
+
+.brand-tag {
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.site-nav {
+  display: flex;
+  gap: 24px;
+}
+
+.site-nav a {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--dark-text);
+  position: relative;
+  padding: 4px 2px;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width var(--transition);
+}
+
+.site-nav a:hover::after,
+.site-nav a.active::after {
+  width: 100%;
+}
+
+.site-nav a.active {
+  color: var(--soft-brown);
+}
+
+/* ---------- Section Title ---------- */
+.order-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 60px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-title h1 {
+  font-size: 40px;
+  color: var(--soft-brown);
+  margin-bottom: 8px;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+/* ---------- Order Grid ---------- */
+.order-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* ---------- LEFT: Selected Invitation ---------- */
+.selected-invitation {
+  position: sticky;
+  top: 96px;
+}
+
+.invitation-card-large {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.invitation-card-large:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.invitation-image-wrap {
+  position: relative;
+  background: linear-gradient(135deg, var(--soft-pink) 0%, var(--gold-soft) 100%);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.invitation-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.invitation-card-large:hover .invitation-image-wrap img {
+  transform: scale(1.04);
+}
+
+.ribbon {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  text-transform: uppercase;
+}
+
+.invitation-meta {
+  padding: 24px 26px 28px;
+}
+
+.invitation-meta h2 {
+  font-size: 30px;
+  color: var(--soft-brown);
+  margin-bottom: 14px;
+}
+
+.invitation-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  background: var(--cream);
+  border: 1px dashed var(--gold);
+  border-radius: var(--radius);
+  padding: 12px 18px;
+  margin-bottom: 14px;
+}
+
+.price-label {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.price-value {
+  font-family: 'Arapey', serif;
+  font-size: 26px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.invitation-note {
+  font-size: 14px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ---------- RIGHT: Order Form ---------- */
+.order-form-wrap {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 34px 36px 38px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+}
+
+.form-heading {
+  font-size: 32px;
+  color: var(--soft-brown);
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--gold-soft);
+}
+
+.field {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field label {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--dark-text);
+}
+
+.req {
+  color: var(--soft-pink-deep);
+}
+
+.field input,
+.field select {
+  font-family: 'Zilla Slab', serif;
+  font-size: 16px;
+  color: var(--dark-text);
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+  width: 100%;
+}
+
+.field input::placeholder {
+  color: #b6a89e;
+}
+
+.field input:hover,
+.field select:hover {
+  border-color: var(--soft-pink-deep);
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.18);
+}
+
+.field.invalid input,
+.field.invalid select {
+  border-color: var(--soft-pink-deep);
+  background: #fff5f5;
+}
+
+.error-text {
+  color: var(--soft-pink-deep);
+  font-size: 13px;
+  min-height: 16px;
+  margin-top: 4px;
+}
+
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path fill='%239A7660' d='M7 9L2 4h10z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+/* ---------- Price Summary ---------- */
+.price-summary {
+  margin: 22px 0 24px;
+  background: linear-gradient(135deg, var(--cream) 0%, #fdefd9 100%);
+  border: 1px solid var(--gold-soft);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 15px;
+  color: var(--dark-text);
+  border-bottom: 1px dotted var(--border);
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-row.total {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 2px solid var(--gold);
+  font-family: 'Arapey', serif;
+  font-size: 22px;
+  color: var(--soft-brown);
+  font-weight: 700;
+}
+
+.summary-row.total span:last-child {
+  color: var(--gold);
+}
+
+/* ---------- Submit Button ---------- */
+.submit-btn {
+  width: 100%;
+  font-family: 'Arapey', serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--soft-brown) 0%, var(--gold) 100%);
+  border: none;
+  border-radius: 50px;
+  padding: 15px 30px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  filter: brightness(1.05);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* ---------- Thank You Section ---------- */
+.thankyou-section {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+}
+
+.thankyou-section[hidden] {
+  display: none;
+}
+
+.thankyou-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 50px 48px;
+  max-width: 640px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  animation: fadeUp 0.6s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.logo-wrap {
+  margin-bottom: 20px;
+}
+
+.logo {
+  max-width: 130px;
+  max-height: 130px;
+  object-fit: contain;
+  display: inline-block;
+}
+
+.thankyou-card h1 {
+  font-size: 36px;
+  color: var(--soft-brown);
+  margin-bottom: 18px;
+  line-height: 1.25;
+}
+
+.thankyou-message {
+  font-size: 17px;
+  color: var(--dark-text);
+  margin-bottom: 22px;
+}
+
+.order-recap {
+  background: var(--cream);
+  border: 1px dashed var(--gold);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 26px;
+  text-align: left;
+  font-size: 15px;
+}
+
+.order-recap .recap-title {
+  font-family: 'Arapey', serif;
+  font-size: 20px;
+  color: var(--soft-brown);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.order-recap .recap-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--border);
+}
+
+.order-recap .recap-line:last-child {
+  border-bottom: none;
+}
+
+.order-recap .recap-line span:first-child {
+  color: var(--muted);
+}
+
+.order-recap .recap-line span:last-child {
+  font-weight: 600;
+  color: var(--dark-text);
+}
+
+.home-btn {
+  display: inline-block;
+  font-family: 'Arapey', serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--soft-brown) 0%, var(--gold) 100%);
+  border-radius: 50px;
+  padding: 13px 38px;
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+
+.home-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  filter: brightness(1.05);
+  color: var(--white);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  text-align: center;
+  padding: 24px 16px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Empty-state for selected invitation ---------- */
+.selected-invitation.empty .invitation-image-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--soft-brown);
+  font-family: 'Arapey', serif;
+  font-size: 20px;
+  text-align: center;
+  padding: 30px;
+}
+
+.selected-invitation.empty .invitation-image-wrap img { display: none; }
+
+/* =================================================================
+   Responsive
+   ================================================================= */
+
+@media (max-width: 992px) {
+  .order-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .selected-invitation {
+    position: static;
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .section-title h1 { font-size: 34px; }
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    text-align: center;
+    padding: 14px 18px;
+  }
+  .site-nav { flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .order-section { padding: 32px 18px 48px; }
+  .section-title h1 { font-size: 30px; }
+  .order-form-wrap { padding: 26px 22px 30px; }
+  .form-heading { font-size: 27px; }
+  .thankyou-card { padding: 38px 24px; }
+  .thankyou-card h1 { font-size: 28px; }
+}
+
+@media (max-width: 540px) {
+  body { font-size: 16px; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .section-title h1 { font-size: 26px; }
+  .invitation-meta h2 { font-size: 24px; }
+  .order-form-wrap { padding: 22px 16px 26px; }
+  .form-heading { font-size: 24px; }
+  .submit-btn { font-size: 19px; padding: 13px 22px; }
+  .thankyou-card { padding: 30px 18px; }
+  .thankyou-card h1 { font-size: 24px; }
+  .brand-name { font-size: 24px; }
+}
+
+/* ---------- Print friendliness (optional) ---------- */
+@media print {
+  .site-header, .site-footer, .submit-btn, .home-btn { display: none; }
+  body { background: #fff; }
+}

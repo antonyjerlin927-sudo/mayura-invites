@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Mayura Invites — Create Invitation</title>
+<link rel="stylesheet" href="invitationedit.css"/>
+</head>
+<body>
+
+<!-- ================================================================
+     VIEW 1 · CREATE INVITATION (landing / theme picker)
+     ================================================================ -->
+<section class="view" id="view-home">
+  <a class="btn btn-ghost btn-sm btn-home" href="createinvitation.html">← Back</a>
+  <!-- <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🦚</span>
+      <span class="brand-name">Mayura <b>Invites</b></span>
+    </div>
+    <span class="header-tag">Design studio</span>
+  </header> -->
+
+  <div class="hero">
+    <p class="hero-eyebrow">✦&nbsp; MAYURA INVITES STUDIO &nbsp;✦</p>
+    <h1>Create Invitation</h1>
+    <p class="hero-sub">Pick an invitation style or a general theme below — you will get a curated set of
+      invitation templates, plus a full editor to make every detail your own. Download your design
+      as an image or PDF when you are done.</p>
+    <div class="hero-steps">
+      <div class="step"><span class="step-num">1</span><span>Choose a theme</span></div>
+      <div class="step-arrow">→</div>
+      <div class="step"><span class="step-num">2</span><span>Pick a template</span></div>
+      <div class="step-arrow">→</div>
+      <div class="step"><span class="step-num">3</span><span>Customize &amp; download</span></div>
+    </div>
+  </div>
+
+  <section class="style-group">
+    <div class="group-head">
+      <h2>Invitation Styles</h2>
+      <p>Hand-crafted looks, each with its own personality</p>
+    </div>
+    <div class="tile-row" id="styleTiles"></div>
+  </section>
+
+  <section class="style-group">
+    <div class="group-head">
+      <h2>General Themes</h2>
+      <p>Broad palettes and moods — browse at leisure</p>
+    </div>
+    <div class="tile-row" id="themeTiles"></div>
+  </section>
+
+  <footer class="site-footer">Mayura Invites · crafted with love, one celebration at a time</footer>
+</section>
+
+<!-- ================================================================
+     VIEW 2 · TEMPLATE SELECTION PAGE
+     ================================================================ -->
+<section class="view hidden" id="view-templates">
+  <header class="page-header">
+    <a class="btn btn-ghost btn-sm" href="#home">← Back</a>
+    <div class="page-header-title">
+      <h1 id="galleryTitle">Templates</h1>
+      <p id="gallerySub"></p>
+    </div>
+    <a class="btn btn-gold btn-sm" href="#home">Change theme</a>
+  </header>
+
+  <div class="chip-row" id="themeChips"></div>
+  <div class="template-grid" id="templateGrid"></div>
+  <div class="empty-note hidden" id="galleryEmpty">
+    <p>No templates found for this theme.</p>
+    <a class="btn btn-gold btn-sm" href="#home">Browse all themes</a>
+  </div>
+</section>
+
+<!-- ================================================================
+     VIEW 3 · INVITATION EDITOR
+     ================================================================ -->
+<section class="view hidden" id="view-editor">
+  <div class="editor-topbar">
+    <div class="topbar-left">
+      <a class="btn btn-ghost btn-sm" id="editorBack" href="#home">← Templates</a>
+      <div class="editor-title">
+        <b id="editorTplName">Template</b>
+        <span class="editor-theme" id="editorThemeName"></span>
+      </div>
+    </div>
+    <div class="editor-actions">
+      <button id="btnUndo" class="btn btn-ghost btn-sm" title="Undo (Ctrl+Z)">↶ Undo</button>
+      <button id="btnRedo" class="btn btn-ghost btn-sm" title="Redo (Ctrl+Y)">↷ Redo</button>
+      <button id="btnDelete" class="btn btn-danger btn-sm" title="Delete selection (Del)">🗑 Delete</button>
+      <span class="topbar-sep"></span>
+      <button id="btnDownloadPng" class="btn btn-gold btn-sm" title="Download as image">⬇ PNG</button>
+      <button id="btnDownloadPdf" class="btn btn-gold btn-sm" title="Download as PDF">⬇ PDF</button>
+    </div>
+  </div>
+
+  <div class="editor-body">
+    <aside class="editor-sidebar">
+      <!-- floating card for the currently selected element -->
+      <div class="sel-card hidden" id="selCard"></div>
+
+      <nav class="tabs" id="editorTabs">
+        <button class="tab active" data-tab="details">Details</button>
+        <button class="tab" data-tab="text">Text</button>
+        <button class="tab" data-tab="background">Background</button>
+        <button class="tab" data-tab="elements">Elements</button>
+        <button class="tab" data-tab="images">Images</button>
+      </nav>
+
+      <!-- ---- panel: invitation details (text editing) ---- -->
+      <div class="panel active" data-panel="details">
+        <h3>Invitation details</h3>
+        <p class="hint">These fields fill the matching text on the template. You can also
+          double-click any text on the canvas to edit it directly.</p>
+        <label class="field"><span>Heading</span><input id="inp-heading" type="text" placeholder="Wedding Invitation"/></label>
+        <label class="field"><span>Bride's name</span><input id="inp-bride" type="text" placeholder="Bride"/></label>
+        <label class="field"><span>Groom's name</span><input id="inp-groom" type="text" placeholder="Groom"/></label>
+        <label class="field"><span>Date</span><input id="inp-date" type="text" placeholder="Saturday, 21 February 2026"/></label>
+        <label class="field"><span>Time</span><input id="inp-time" type="text" placeholder="7:00 PM onwards"/></label>
+        <label class="field"><span>Venue</span><input id="inp-venue" type="text" placeholder="Venue name, city"/></label>
+        <label class="field"><span>Address</span><input id="inp-address" type="text" placeholder="Street, city, state"/></label>
+        <label class="field"><span>Message line</span><input id="inp-message" type="text" placeholder="Together with their families"/></label>
+      </div>
+
+      <!-- ---- panel: fonts & text style (works on selected text) ---- -->
+      <div class="panel" data-panel="text">
+        <h3>Text styling</h3>
+        <p class="hint" id="textPanelHint">Select a text on the canvas (or double-click to edit its words), then style it here.</p>
+        <div id="textControls" class="hidden">
+          <button id="btnEditText" class="btn btn-gold btn-sm full">✎ &nbsp;Edit words</button>
+          <label class="field"><span>Font family</span>
+            <select id="selFont"></select>
+          </label>
+          <label class="field"><span>Font size <b id="lblSize"></b></span>
+            <input type="range" id="rngSize" min="10" max="120" step="1"/>
+          </label>
+          <div class="seg-row">
+            <div class="seg" id="segStyle">
+              <button id="togBold" data-on="bold" title="Bold"><b>B</b></button>
+              <button id="togItalic" data-on="italic" title="Italic"><i>I</i></button>
+            </div>
+            <div class="seg" id="segAlign">
+              <button data-align="left" title="Align left">⬤<small>L</small></button>
+              <button data-align="center" title="Align center">⬤</button>
+              <button data-align="right" title="Align right">⬤<small>R</small></button>
+            </div>
+          </div>
+          <label class="field"><span>Letter spacing <b id="lblLs"></b></span>
+            <input type="range" id="rngLs" min="-2" max="16" step="0.5"/>
+          </label>
+          <label class="field"><span>Line height <b id="lblLh"></b></span>
+            <input type="range" id="rngLh" min="1" max="2.2" step="0.05"/>
+          </label>
+          <label class="field"><span>Text color</span>
+            <input type="color" id="inpTextColor" value="#333333"/>
+          </label>
+          <div class="swatches" id="textColorSwatches"></div>
+        </div>
+      </div>
+
+      <!-- ---- panel: background ---- -->
+      <div class="panel" data-panel="background">
+        <h3>Background</h3>
+        <p class="hint">Change the base color, apply a ready gradient or pattern, or use your own photo as the backdrop.</p>
+        <label class="field"><span>Background color</span>
+          <input type="color" id="inpBgColor" value="#ffffff"/>
+        </label>
+        <div class="swatches" id="bgSwatches"></div>
+        <div class="field-row">
+          <button id="btnBgUpload" class="btn btn-ghost btn-sm">🖼 &nbsp;Upload background image</button>
+          <button id="btnBgRemove" class="btn btn-danger btn-sm hidden">✕ Remove image</button>
+        </div>
+        <input type="file" id="fileBg" accept="image/*" hidden/>
+      </div>
+
+      <!-- ---- panel: decorative elements / stickers ---- -->
+      <div class="panel" data-panel="elements">
+        <h3>Elements &amp; stickers</h3>
+        <p class="hint">Click any graphic to drop it onto the invitation, then drag, rotate and resize it on the canvas.</p>
+        <label class="field"><span>Element color</span>
+          <input type="color" id="inpElemColor" value="#c2527c"/>
+        </label>
+        <div class="swatches" id="elemColorSwatches"></div>
+        <div class="chip-row" id="elemCats"></div>
+        <div class="elem-grid" id="elemGrid"></div>
+      </div>
+
+      <!-- ---- panel: images ---- -->
+      <div class="panel" data-panel="images">
+        <h3>Photos &amp; images</h3>
+        <p class="hint">Add a photo of the couple, a mehndi pattern, a logo — anything. Once placed you can
+          drag it, resize it with the corner handle, rotate it, or delete it.</p>
+        <button id="btnImgUpload" class="btn btn-gold full">🖼 &nbsp;Add image from device</button>
+        <input type="file" id="fileImage" accept="image/*" hidden/>
+        <div class="tips">
+          <p><b>Canvas shortcuts</b></p>
+          <p>• Drag = move &nbsp;·&nbsp; Top dot = rotate &nbsp;·&nbsp; Corner square = resize</p>
+          <p>• Double-click text = edit words</p>
+          <p>• <b>Delete</b> key removes the selection · <b>Ctrl+Z / Ctrl+Y</b> undo &amp; redo</p>
+        </div>
+      </div>
+    </aside>
+
+    <main class="editor-stage">
+      <div class="canvas-wrap" id="canvasWrap">
+        <svg id="editorSvg" viewBox="0 0 750 1050" xmlns="http://www.w3.org/2000/svg">
+          <defs id="editorDefs"></defs>
+          <g id="baseLayer"></g>
+          <g id="elemLayer"></g>
+          <g id="overlayLayer"></g>
+        </svg>
+      </div>
+      <p class="stage-note">Live preview · your invitation updates as you edit</p>
+    </main>
+  </div>
+</section>
+
+<!-- ================================================================
+     TEXT EDIT MODAL
+     ================================================================ -->
+<div class="modal hidden" id="textModal">
+  <div class="modal-box">
+    <h3>Edit text</h3>
+    <p class="hint">Type the words for this text. Press Enter for a new line.</p>
+    <textarea id="textArea" rows="4" spellcheck="false"></textarea>
+    <div class="modal-actions">
+      <button id="textCancel" class="btn btn-ghost">Cancel</button>
+      <button id="textSave" class="btn btn-gold">Save text</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="invitationedit.js"></script>
+</body>
+</html>

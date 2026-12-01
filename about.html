@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- boostrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.min.js" integrity="sha384-BJf/nQgxZJU68GxBse97Vdlc8Rh+z9PzzXiS3/BjV+1nQPR7IKn+iJnD3DJvCMaU" crossorigin="anonymous"></script>
+
+<!-- csslink -->
+<link rel="stylesheet" href="about.css">
+
+<!-- js link -->
+ <script src="script.js"></script>
+
+</head>
+<body>
+     <!-- navbar -->
+     <nav class="navbar sm:navbar-expand bg-1 fg-2 nav-contain">
+  <div class="container-fluid">
+    <!-- <a class="navbar-brand" href="#">Navbar</a> -->
+     <img src="logo.png" alt="" width="80px" height="80px">
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body"  id="navbarNav">
+        <ul class="navbar-nav nav-list">
+          <li class="nav-item ">
+            <a class="nav-link nav-list" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-list" href="about.html">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-list" href="invitations.html">Invitations</a>
+          </li>
+             <li class="nav-item">
+         
+          </li> <li class="nav-item invitation-dropdown">
+
+    <a class="nav-link nav-list" href="#">Gallery 
+        
+        <!-- <span class="dropdown-arrow">▼</span> -->
+    </a>
+
+    <ul class="invitation-menu">
+
+        <li>
+            <a href="wedding.html">Wedding Invitations</a>
+        </li>
+
+        <li>
+            <a href="birthday.html">Birthday Invitations</a>
+        </li>
+
+        <li>
+            <a href="engagement.html">Engagement Invitations</a>
+        </li>
+
+        <li>
+            <a href="babyshower.html">Baby Shower Invitations</a>
+        </li>
+
+        <li>
+            <a href="housewarming.html">Housewarming Invitations</a>
+        </li>
+
+
+    </ul>
+
+</li> <li class="nav-item">
+            <a class="nav-link nav-list" href="createinvitation.html">Create Invitation</a>
+          </li>  <li class="nav-item">
+            <a class="nav-link nav-list" href="contact.html">Contact Us</a>
+          </li>
+        </ul>
+           <button type="button" id="exploreBtn" class="nav-btn">
+    Explore
+</button>
+      </div>
+    </dialog>
+  </div>
+</nav>
+
+<!-- breadcrumb -->
+<section class="jer">
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item">
+      <a class="breadcrumb-link" href="index.html">Home</a>
+    </li>
+    <li class="breadcrumb-divider"></li>
+    <li class="breadcrumb-item" aria-current="page">
+      <a class="breadcrumb-link active" href="about.html">About</a>
+    </li>
+  </ol>
+</nav>
+</section>
+
+
+
+
+<!-- About -->
+
+<section class="mayura-about-section" id="about">
+
+    <div class="mayura-about-container">
+
+        <!-- LEFT SIDE IMAGE -->
+        <div class="mayura-about-image">
+            <div class="mayura-about-image-frame">
+                <img
+                    src="about.png"
+                    alt="Elegant Mayura wedding invitation">
+            </div>
+
+            <div class="mayura-about-image-badge">
+                <span>♡</span>
+                <p>Made with<br>Love</p>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE CONTENT -->
+        <div class="mayura-about-content">
+
+            <!-- <span class="mayura-about-subtitle">
+                ABOUT MAYURA INVITES
+            </span> -->
+
+            <h2>
+                Every Celebration
+                <span>Begins With an Invitation!</span>
+            </h2>
+
+            <div class="mayura-about-divider">
+                <span></span>
+                ✦
+                <span></span>
+            </div>
+
+            <p>
+                At Mayura Invites, we believe every special moment deserves
+                a beautiful beginning. An invitation is more than just a card;
+                it is the first glimpse of your unforgettable celebration.
+            </p>
+
+            <p>
+                We create elegant and personalized invitations for weddings,
+                birthdays, engagements, baby showers, housewarmings,
+                anniversaries, baptisms, and many more special occasions.
+            </p>
+
+            <p>
+                With creativity, care, and attention to every little detail,
+                we turn your ideas into lovely invitations that reflect
+                your style and make your moments even more memorable.
+            </p>
+
+            <a href="invitations.html" class="mayura-about-button">
+                Explore Invitations
+                <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- vision mission -->
+
+<!-- MAYURA INVITES - VISION & MISSION -->
+<section class="mayura-vm-section" id="vision-mission">
+
+    <div class="mayura-vm-container">
+
+        <!-- SECTION HEADING -->
+        <div class="mayura-vm-heading">
+            <span class="mayura-vm-eyebrow">MAYURA INVITES</span>
+
+            <h2>
+                Our Purpose,
+                <span>Your Celebration</span>
+            </h2>
+
+            <div class="mayura-vm-divider">
+                <span></span>
+                <b>✦</b>
+                <span></span>
+            </div>
+
+            <p>
+                Every beautiful celebration begins with a meaningful purpose.
+            </p>
+        </div>
+
+
+        <!-- BOTH CARDS - SAME ROW -->
+        <div class="mayura-vm-cards">
+
+            <!-- VISION CARD -->
+            <article class="mayura-vm-card mayura-vm-vision">
+
+                <div class="mayura-vm-card-top">
+                    <span class="mayura-vm-number">01</span>
+
+                    <div class="mayura-vm-icon">
+                        <svg viewBox="0 0 64 64" aria-hidden="true">
+                            <path d="M5 32C12 20 21 14 32 14s20 6 27 18C52 44 43 50 32 50S12 44 5 32Z"/>
+                            <circle cx="32" cy="32" r="10"/>
+                            <circle cx="32" cy="32" r="3"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <span class="mayura-vm-card-label">OUR DREAM</span>
+
+                <h3>Our <span>Vision</span></h3>
+
+                <div class="mayura-vm-small-line"></div>
+
+                <p>
+                    To become a trusted and inspiring invitation design brand
+                    that adds beauty, creativity, and a personal touch to
+                    every special celebration.
+                </p>
+
+                <div class="mayura-vm-card-bottom">
+                    <span>Creating beautiful beginnings</span>
+                    <span class="mayura-vm-arrow">↗</span>
+                </div>
+
+            </article>
+
+
+            <!-- MISSION CARD -->
+            <article class="mayura-vm-card mayura-vm-mission">
+
+                <div class="mayura-vm-card-top">
+                    <span class="mayura-vm-number">02</span>
+
+                    <div class="mayura-vm-icon">
+                        <svg viewBox="0 0 64 64" aria-hidden="true">
+                            <circle cx="32" cy="32" r="23"/>
+                            <circle cx="32" cy="32" r="15"/>
+                            <circle cx="32" cy="32" r="6"/>
+                            <path d="M36 28 53 11M43 11h10v10"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <span class="mayura-vm-card-label">OUR PROMISE</span>
+
+                <h3>Our <span>Mission</span></h3>
+
+                <div class="mayura-vm-small-line"></div>
+
+                <p>
+                    To create beautiful, personalized, and high-quality
+                    invitations that reflect every customer’s unique style
+                    and make every occasion memorable and meaningful.
+                </p>
+
+                <div class="mayura-vm-card-bottom">
+                    <span>Designed with care and creativity</span>
+                    <span class="mayura-vm-arrow">↗</span>
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- CLOSING TEXT -->
+        <div class="mayura-vm-footer">
+            <span>✦</span>
+            Designed with love, for your special moments.
+            <span>✦</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- count -->
+
+<!-- Mayura Invites Count Section -->
+<section class="mayura-count-section" id="mayura-count">
+
+    <div class="mayura-count-container">
+
+        <div class="mayura-count-heading">
+            <span class="mayura-count-subtitle">OUR LITTLE MILESTONES</span>
+
+            <h2>Celebrations Made <span>Beautiful</span></h2>
+
+            <p>
+                Every invitation holds a beautiful story.
+                Thank you for making Mayura Invites part of your special moments.
+            </p>
+        </div>
+
+        <div class="mayura-count-grid">
+
+            <!-- Happy Celebrations -->
+            <div class="mayura-count-card">
+                <div class="mayura-count-icon">♡</div>
+
+                <h3>
+                    <span class="mayura-counter" data-target="500">500</span>+
+                </h3>
+
+                <p>Happy Celebrations</p>
+                <span class="mayura-count-decoration">✦</span>
+            </div>
+
+            <!-- Beautiful Invitations -->
+            <div class="mayura-count-card">
+                <div class="mayura-count-icon">✉</div>
+
+                <h3>
+                    <span class="mayura-counter" data-target="350">350</span>+
+                </h3>
+
+                <p>Beautiful Invitations</p>
+                <span class="mayura-count-decoration">✦</span>
+            </div>
+
+            <!-- Unique Designs -->
+            <div class="mayura-count-card">
+                <div class="mayura-count-icon">✧</div>
+
+                <h3>
+                    <span class="mayura-counter" data-target="100">100</span>+
+                </h3>
+
+                <p>Unique Designs</p>
+                <span class="mayura-count-decoration">✦</span>
+            </div>
+
+            <!-- Happy Customers -->
+            <div class="mayura-count-card">
+                <div class="mayura-count-icon">❀</div>
+
+                <h3>
+                    <span class="mayura-counter" data-target="98">98</span>%
+                </h3>
+
+                <p>Happy Customers</p>
+                <span class="mayura-count-decoration">✦</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- footer -->
+<!-- footer -->
+
+<footer class="mayura-footer">
+    <div class="container">
+
+        <div class="row mayura-footer-row">
+
+            <!-- 1. Logo + About -->
+            <div class="col-md-3 col-sm-6 mayura-footer-item">
+
+                <h3 class="mayura-footer-logo">
+                    <img src="logo.png" alt="Mayura Invites Logo">
+                </h3>
+
+                <p class="mayura-footer-about">
+                    Every celebration begins with a beautiful invitation.
+                    We create elegant and personalized invitations for
+                    your special moments.
+                </p>
+
+                <!-- Social Media Icons -->
+                <div class="mayura-footer-social">
+
+                    <a href="#" target="_blank" aria-label="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+
+                    <a href="#" target="_blank" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" target="_blank" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                    <a href="#" target="_blank" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- 2. Quick Links -->
+            <div class="col-md-3 col-sm-6 mayura-footer-item">
+
+                <h4 class="mayura-footer-title">Quick Links</h4>
+
+                <ul class="mayura-footer-links">
+
+                    <li>
+                        <a href="index.html">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <span>About Us</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="invitations.html">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                            <span>Invitation</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-images"></i>
+                            <span>Gallery</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="createinvitation.html">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <span>Create Invitation</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">
+                            <i class="fa-solid fa-headset"></i>
+                            <span>Contact Us</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- 3. Contact -->
+            <div class="col-md-3 col-sm-6 mayura-footer-item">
+
+                <h4 class="mayura-footer-title">Contact Us</h4>
+
+                <!-- Email -->
+                <p class="mayura-footer-contact">
+                    <span>
+                        <i class="fa-solid fa-envelope"></i>
+                        Email
+                    </span>
+                    <a href="mailto:mayurainvites@example.com">
+                        mayurainvites@example.com
+                    </a>
+                </p>
+
+                <!-- Phone -->
+                <p class="mayura-footer-contact">
+                    <span>
+                        <i class="fa-solid fa-phone"></i>
+                        Phone
+                    </span>
+                    <a href="tel:+919876543210">
+                        +91 98765 43210
+                    </a>
+                </p>
+
+                <!-- Working Hours -->
+               <p class="mayura-footer-contact">
+                    <span>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Address
+                    </span>
+                    T.Nagar,<br>
+Chennai,<br>
+Tamil Nadu, India
+                </p>
+
+            </div>
+
+
+            <!-- 4. Location Map -->
+            <div class="col-md-3 col-sm-6 mayura-footer-item">
+
+                <h4 class="mayura-footer-title">Our Location</h4>
+
+                <p class="mayura-footer-about">
+                    Visit us for your beautiful invitation designs.
+                </p>
+
+                <div class="mayura-footer-map">
+
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15547.563685543884!2d80.22835408264365!3d13.042614550756037!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526655a5da2371%3A0x4954f49743f04af0!2sT.%20Nagar%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1794386612356!5m2!1sen!2sin"
+                        loading="lazy"
+                        allowfullscreen
+                        title="Mayura Invites Location">
+                    </iframe>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer Bottom -->
+        <div class="mayura-footer-bottom">
+
+            <p>
+                © <span id="mayura-footer-year"></span>
+                Mayura Invites. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+</footer>
+
+<!-- popup -->
+
+
+<!-- MAYURA EXPLORE POPUP -->
+
+<div class="mayura-explore-overlay" id="mayuraExplorePopup">
+
+    <div class="mayura-explore-box">
+
+        <!-- CLOSE BUTTON -->
+        <button type="button"
+                class="mayura-explore-close"
+                id="mayuraExploreClose">
+            &times;
+        </button>
+
+        <!-- HEADER -->
+        <div class="mayura-explore-header">
+
+            <span class="mayura-explore-tag">
+                MAYURA INVITES
+            </span>
+
+            <h2>
+                Let's Talk
+                <span>About Your Ideas</span>
+            </h2>
+
+            <div class="mayura-explore-divider">
+                <span></span> ✦ <span></span>
+            </div>
+
+            <!-- <p>
+                Have something beautiful in mind?
+                Share your thoughts with us.
+            </p> -->
+
+        </div>
+
+        <!-- FORM -->
+        <form id="mayuraExploreForm">
+
+            <!-- NAME -->
+            <div class="mayura-explore-group">
+                <label for="exploreName">Your Name</label>
+
+                <input type="text"
+                       id="exploreName"
+                       name="name"
+                       placeholder="Enter your name"
+                       required>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="mayura-explore-group">
+                <label for="exploreEmail">Email Address</label>
+
+                <input type="email"
+                       id="exploreEmail"
+                       name="email"
+                       placeholder="Enter your email address"
+                       required>
+            </div>
+
+            <!-- MESSAGE -->
+            <div class="mayura-explore-group">
+                <label for="exploreMessage">Your Message</label>
+
+                <textarea id="exploreMessage"
+                          name="message"
+                          rows="4"
+                          placeholder="Tell us what you're looking for..."
+                          required></textarea>
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="mayura-explore-buttons">
+
+                <button type="button"
+                        class="mayura-explore-cancel"
+                        id="mayuraExploreCancel">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="mayura-explore-send">
+                    Send Message <span>→</span>
+                </button>
+
+            </div>
+
+            <!-- SUCCESS MESSAGE -->
+            <div class="mayura-explore-success"
+                 id="mayuraExploreSuccess">
+                Thank you! Your message has been submitted.
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- Font Awesome CDN -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<!-- Footer Year -->
+<script>
+    document.getElementById("mayura-footer-year").textContent =
+        new Date().getFullYear();
+
+// popup
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const popup = document.getElementById("mayuraExplorePopup");
+    const openBtn = document.getElementById("exploreBtn");
+    const closeBtn = document.getElementById("mayuraExploreClose");
+    const cancelBtn = document.getElementById("mayuraExploreCancel");
+
+    const form = document.getElementById("mayuraExploreForm");
+    const successMessage = document.getElementById("mayuraExploreSuccess");
+
+    // OPEN POPUP
+    openBtn.addEventListener("click", function () {
+        popup.classList.add("active");
+    });
+
+
+    // CLOSE POPUP FUNCTION
+    function closePopup() {
+        popup.classList.remove("active");
+
+        setTimeout(function () {
+            form.reset();
+            successMessage.classList.remove("show");
+        }, 400);
+    }
+
+
+    // CLOSE BUTTON
+    closeBtn.addEventListener("click", closePopup);
+
+
+    // CANCEL BUTTON
+    cancelBtn.addEventListener("click", closePopup);
+
+
+    // CLICK OUTSIDE POPUP
+    popup.addEventListener("click", function (event) {
+
+        if (event.target === popup) {
+            closePopup();
+        }
+
+    });
+
+
+    // ESCAPE KEY
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape" && popup.classList.contains("active")) {
+            closePopup();
+        }
+
+    });
+
+
+    // SEND MESSAGE
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const formData = {
+            name: document.getElementById("exploreName").value,
+            email: document.getElementById("exploreEmail").value,
+            message: document.getElementById("exploreMessage").value
+        };
+
+        console.log("Explore Form Details:", formData);
+
+        // Hide form and show success message
+        successMessage.classList.add("show");
+
+        // Close popup after success
+        setTimeout(function () {
+            closePopup();
+        }, 2000);
+
+    });
+
+});
+
+
+</script>
+
+
+
+</body>
+</html>
