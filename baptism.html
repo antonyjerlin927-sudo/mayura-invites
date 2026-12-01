@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- links -->
+
+<link rel="stylesheet" href="baptism.css">
+
+<script src="script.js"></script>
+
+</head>
+<body>
+    <section class="mayura-baptism-gallery">
+
+    <div class="baptism-heading">
+        <span class="baptism-eyebrow">MAYURA INVITES</span>
+        <h2>Baptism Invitations</h2>
+        <p>Celebrate your little one's special day with beautiful invitations</p>
+    </div>
+
+    <!-- Search -->
+    <div class="baptism-search">
+        <input type="text" id="baptismSearch"
+            placeholder="Search baptism invitations...">
+    </div>
+
+    <!-- Filters -->
+    <div class="baptism-filters">
+
+        <select id="baptismTheme">
+            <option value="all">All Themes</option>
+            <option value="floral">Floral</option>
+            <option value="cross">Cross</option>
+            <option value="angel">Angel</option>
+            <option value="church">Church</option>
+            <option value="minimal">Minimal</option>
+            <option value="royal">Royal</option>
+            <option value="dove">Dove</option>
+            <option value="nature">Nature</option>
+        </select>
+
+        <select id="baptismColor">
+            <option value="all">All Colors</option>
+            <option value="white">White</option>
+            <option value="blue">Blue</option>
+            <option value="pink">Pink</option>
+            <option value="gold">Gold</option>
+            <option value="cream">Cream</option>
+            <option value="green">Green</option>
+            <option value="purple">Purple</option>
+        </select>
+
+        <select id="baptismStyle">
+            <option value="all">All Styles</option>
+            <option value="boy">Baby Boy</option>
+            <option value="girl">Baby Girl</option>
+            <option value="neutral">Gender Neutral</option>
+        </select>
+
+        <select id="baptismFormat">
+            <option value="all">All Formats</option>
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Landscape</option>
+            <option value="square">Square</option>
+        </select>
+
+        <select id="baptismPrice">
+            <option value="all">All Prices</option>
+            <option value="budget">Below ₹500</option>
+            <option value="standard">₹500 – ₹999</option>
+            <option value="premium">₹1000 & Above</option>
+        </select>
+
+        <select id="baptismSort">
+            <option value="latest">Sort: Latest</option>
+            <option value="name">Name: A–Z</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
+        </select>
+
+        <button type="button" id="baptismReset">Reset</button>
+
+    </div>
+
+    <p class="baptism-result-count" id="baptismCount"></p>
+
+    <!-- Cards -->
+    <div class="baptism-grid" id="baptismGrid">
+
+        <article class="baptism-card anim-float"
+            data-name="Little Angel"
+            data-theme="angel" data-color="white"
+            data-style="neutral" data-format="portrait"
+            data-price="450">
+
+            <div class="baptism-image">
+                <img src="images/baptism1.jpg" alt="Little Angel Baptism Invitation">
+                <span class="baptism-price">₹450</span>
+            </div>
+
+            <div class="baptism-info">
+                <h3>Little Angel</h3>
+                <p>Soft angel-inspired invitation</p><a href="baptismorder.html">
+                <button class="baptism-choose" type="button">Choose </button></a>
+            </div>
+        </article>
+
+        <article class="baptism-card anim-zoom"
+            data-name="Elegant Floral Cross"
+            data-theme="floral" data-color="pink"
+            data-style="girl" data-format="portrait"
+            data-price="550">
+
+            <div class="baptism-image">
+                <img src="images/baptism2.jpg" alt="Elegant Floral Cross Invitation">
+                <span class="baptism-price">₹550</span>
+            </div>
+
+            <div class="baptism-info">
+                <h3>Elegant Floral Cross</h3>
+                <p>Beautiful floral cross design</p>
+                <button class="baptism-choose" type="button">Choose Design</button>
+            </div>
+        </article>
+
+        <article class="baptism-card anim-tilt"
+            data-name="Heavenly Blessings"
+            data-theme="dove" data-color="blue"
+            data-style="boy" data-format="landscape"
+            data-price="650">
+
+            <div class="baptism-image">
+                <img src="images/baptism3.jpg" alt="Heavenly Blessings Invitation">
+                <span class="baptism-price">₹650</span>
+            </div>
+
+            <div class="baptism-info">
+                <h3>Heavenly Blessings</h3>
+                <p>Peaceful dove and sky theme</p>
+                <button class="baptism-choose" type="button">Choose Design</button>
+            </div>
+        </article>
+
+        <article class="baptism-card anim-slide"
+            data-name="Royal Baptism"
+            data-theme="royal" data-color="gold"
+            data-style="neutral" data-format="portrait"
+            data-price="1200">
+
+            <div class="baptism-image">
+                <img src="images/baptism4.jpg" alt="Royal Baptism Invitation">
+                <span class="baptism-price">₹1,200</span>
+            </div>
+
+            <div class="baptism-info">
+                <h3>Royal Baptism</h3>
+                <p>Premium golden invitation</p>
+                <button class="baptism-choose" type="button">Choose Design</button>
+            </div>
+        </article>
+
+        <article class="baptism-card anim-glow"
+            data-name="Holy Cross Blessings"
+            data-theme="cross" data-color="cream"
+            data-style="boy" data-format="square"
+            data-price="500">
+
+            <div class="baptism-image">
+                <img src="images/baptism5.jpg" alt="Holy Cross Blessings Invitation">
+                <span class="baptism-price">₹500</span>
+            </div>
+
+            <div class="baptism-info">
+                <h3>Holy Cross Blessings</h3>
+                <p>Classic cross-themed design</p>
+                <button class="baptism-choose" type="button">Choose Design</button>
+            </div>
+        </article>
+
+        <article class="baptism-card anim-rise"
+            data-name="Pure White Baptism"
+            data-theme="minimal" data-color="white"
+            data-style="neutral" data-format="portrait"
+            data-price="400">
+
+            <div class="baptism-image">
+                <img src="images/baptism6.jpg" alt="Pure White Baptism Invitation">
+                <span class="baptism-price">₹400</span>
+            </div>
+
+            <div class="baptism-info">
+                <h3>Pure White Baptism</h3>
+                <p>Simple and elegant design</p>
+                <button class="baptism-choose" type="button">Choose Design</button>
+            </div>
+        </article>
+
+        <article class="baptism-card anim-soft"
+            data-name="Garden of Blessings"
+            data-theme="nature" data-color="green"
+            data-style="neutral" data-format="landscape"
+            data-price="750">
+
+            <div class="baptism-image">
+                <img src="images/baptism7.jpg" alt="Garden of Blessings Invitation">
+                <span class="baptism-price">₹750</span>
+            </div>
+
+            <div class="baptism-info">
+                <h3>Garden of Blessings</h3>
+                <p>Fresh greenery and floral theme</p>
+                <button class="baptism-choose" type="button">Choose Design</button>
+            </div>
+        </article>
+
+        <article class="baptism-card anim-swing"
+            data-name="Blue Heavenly Dreams"
+            data-theme="angel" data-color="blue"
+            data-style="boy" data-format="portrait"
+            data-price="850">
+
+            <div class="baptism-image">
+                <img src="images/baptism8.jpg" alt="Blue Heavenly Dreams Invitation">
+                <span class="baptism-price">₹850</span>
+            </div>
+
+            <div class="baptism-info">
+                <h3>Blue Heavenly Dreams</h3>
+                <p>Beautiful baby boy invitation</p>
+                <button class="baptism-choose" type="button">Choose Design</button>
+            </div>
+        </article>
+
+        <article class="baptism-card anim-pop"
+            data-name="Church Celebration"
+            data-theme="church" data-color="cream"
+            data-style="neutral" data-format="square"
+            data-price="800">
+
+            <div class="baptism-image">
+                <img src="images/baptism9.jpg" alt="Church Celebration Invitation">
+                <span class="baptism-price">₹800</span>
+            </div>
+
+            <div class="baptism-info">
+                <h3>Church Celebration</h3>
+                <p>Beautiful church illustration</p>
+                <button class="baptism-choose" type="button">Choose Design</button>
+            </div>
+        </article>
+
+        <article class="baptism-card anim-rotate"
+            data-name="Pink Angel Dreams"
+            data-theme="angel" data-color="pink"
+            data-style="girl" data-format="portrait"
+            data-price="900">
+
+            <div class="baptism-image">
+                <img src="images/baptism10.jpg" alt="Pink Angel Dreams Invitation">
+                <span class="baptism-price">₹900</span>
+            </div>
+
+            <div class="baptism-info">
+                <h3>Pink Angel Dreams</h3>
+                <p>Soft pink angel design</p>
+                <button class="baptism-choose" type="button">Choose Design</button>
+            </div>
+        </article>
+
+        <article class="baptism-card anim-bounce"
+            data-name="Golden Holy Moments"
+            data-theme="cross" data-color="gold"
+            data-style="neutral" data-format="landscape"
+            data-price="1100">
+
+            <div class="baptism-image">
+                <img src="images/baptism11.jpg" alt="Golden Holy Moments Invitation">
+                <span class="baptism-price">₹1,100</span>
+            </div>
+
+            <div class="baptism-info">
+                <h3>Golden Holy Moments</h3>
+                <p>Elegant premium gold theme</p>
+                <button class="baptism-choose" type="button">Choose Design</button>
+            </div>
+        </article>
+
+        <article class="baptism-card anim-float"
+            data-name="Luxury Baptism Celebration"
+            data-theme="royal" data-color="purple"
+            data-style="neutral" data-format="portrait"
+            data-price="1500">
+
+            <div class="baptism-image">
+                <img src="images/baptism12.jpg" alt="Luxury Baptism Celebration Invitation">
+                <span class="baptism-price">₹1,500</span>
+            </div>
+
+            <div class="baptism-info">
+                <h3>Luxury Baptism Celebration</h3>
+                <p>Premium elegant invitation</p>
+                <button class="baptism-choose" type="button">Choose Design</button>
+            </div>
+        </article>
+
+    </div>
+
+    <p class="baptism-no-results" id="baptismNoResults">
+        No invitations found. Try another filter.
+    </p>
+
+</section>
+</body>
+</html>

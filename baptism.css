@@ -1,0 +1,514 @@
+
+
+/* baptism */
+
+/* =================================
+   BAPTISM GALLERY
+================================= */
+
+.mayura-baptism-gallery {
+    padding: 65px 6%;
+    background: #FFF8F0;
+    color: #3E3430;
+    font-family: 'Poppins', sans-serif;
+}
+
+.baptism-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.baptism-eyebrow {
+    color: #B77B8B;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.baptism-heading h2 {
+    font-family: 'Arapey', serif;
+    font-size: 38px;
+    color: #9A7660;
+    margin: 12px 0;
+}
+
+.baptism-heading p {
+    color: #806D63;
+    font-size: 14px;
+}
+
+.baptism-search {
+    max-width: 450px;
+    margin: 0 auto 22px;
+}
+
+.baptism-search input {
+    width: 100%;
+    padding: 13px 18px;
+    border: 1px solid #E6C8CC;
+    border-radius: 25px;
+    background: #fff;
+    outline: none;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.baptism-search input:focus {
+    border-color: #C58C9B;
+    box-shadow: 0 0 0 3px #FCEEF0;
+}
+
+.baptism-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.baptism-filters select,
+.baptism-filters button {
+    padding: 10px 13px;
+    border: 1px solid #E6C8CC;
+    border-radius: 20px;
+    background: #fff;
+    color: #5D4B43;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.baptism-filters button {
+    background: #B77B8B;
+    color: #fff;
+    border-color: #B77B8B;
+    transition: 0.3s;
+}
+
+.baptism-filters button:hover {
+    background: #9A7660;
+}
+
+.baptism-result-count {
+    text-align: center;
+    color: #9A7660;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.baptism-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.baptism-card {
+    background: #fff;
+    border: 1px solid #F0DDE0;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(105, 75, 65, 0.08);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.baptism-card:hover {
+    box-shadow: 0 12px 25px rgba(105, 75, 65, 0.16);
+}
+
+.baptism-image {
+    height: 235px;
+    position: relative;
+    overflow: hidden;
+    background: #FCEEF0;
+}
+
+.baptism-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.baptism-card:hover .baptism-image img {
+    transform: scale(1.06);
+}
+
+.baptism-price {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    background: #FFF8F0;
+    color: #9A7660;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.baptism-info {
+    padding: 17px 15px 18px;
+    text-align: center;
+}
+
+.baptism-info h3 {
+    font-family: 'Arapey', serif;
+    color: #9A7660;
+    font-size: 19px;
+    margin: 0 0 8px;
+}
+
+.baptism-info p {
+    font-size: 12px;
+    color: #8A7770;
+    margin: 0 0 15px;
+}
+
+.baptism-choose {
+    border: none;
+    border-radius: 20px;
+    background: #C58C9B;
+    color: white;
+    padding: 9px 17px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.baptism-choose:hover {
+    background: #9A7660;
+    transform: translateY(-2px);
+}
+
+.baptism-no-results {
+    display: none;
+    text-align: center;
+    color: #9A7660;
+    padding: 30px 0;
+}
+
+/* Card animations */
+
+.anim-float:hover { transform: translateY(-9px); }
+.anim-zoom:hover { transform: scale(1.03); }
+.anim-tilt:hover { transform: rotate(2deg) translateY(-5px); }
+.anim-slide:hover { transform: translateX(5px); }
+.anim-glow:hover { box-shadow: 0 0 20px rgba(197,140,155,0.35); }
+.anim-rise:hover { transform: translateY(-12px) scale(1.02); }
+.anim-soft:hover { transform: scale(1.025); }
+.anim-swing:hover { transform: rotate(-2deg); }
+.anim-pop:hover { transform: translateY(-6px) scale(1.04); }
+.anim-rotate:hover { transform: rotate(1deg) translateY(-5px); }
+.anim-bounce:hover { transform: translateY(-8px); }
+
+
+/* =================================
+   BOOKING PAGE
+================================= */
+
+.mayura-baptism-order {
+    padding: 65px 6%;
+    background: #FFF8F0;
+    font-family: 'Poppins', sans-serif;
+    color: #3E3430;
+}
+
+.order-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.order-heading span,
+.thankyou-brand {
+    color: #B77B8B;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.order-heading h2 {
+    font-family: 'Arapey', serif;
+    font-size: 38px;
+    color: #9A7660;
+    margin: 12px 0;
+}
+
+.order-heading p {
+    color: #806D63;
+    font-size: 14px;
+}
+
+.baptism-order-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.selected-design,
+.baptism-order-form {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #F0DDE0;
+    box-shadow: 0 5px 20px rgba(105,75,65,0.08);
+}
+
+.selected-design h3,
+.baptism-order-form h3 {
+    font-family: 'Arapey', serif;
+    font-size: 24px;
+    color: #9A7660;
+    margin-top: 0;
+}
+
+.selected-image {
+    width: 100%;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #FCEEF0;
+    margin: 20px 0;
+}
+
+.selected-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.selected-details p {
+    font-size: 12px;
+    color: #8A7770;
+    margin: 15px 0 4px;
+}
+
+.selected-details h3 {
+    font-size: 21px;
+    margin: 0;
+}
+
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #EEDDE0;
+    padding-top: 18px;
+    margin-top: 22px;
+    color: #806D63;
+}
+
+.order-total strong {
+    color: #B77B8B;
+    font-size: 24px;
+}
+
+.form-description {
+    font-size: 13px;
+    color: #8A7770;
+    margin-bottom: 22px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    color: #5D4B43;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #E6C8CC;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    color: #3E3430;
+    background: #FFFCFA;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #C58C9B;
+    box-shadow: 0 0 0 3px #FCEEF0;
+}
+
+.form-group input[readonly] {
+    background: #FCEEF0;
+    color: #806D63;
+    cursor: not-allowed;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.baptism-submit-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 25px;
+    background: #B77B8B;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.baptism-submit-btn:hover {
+    background: #9A7660;
+    transform: translateY(-2px);
+}
+
+
+/* =================================
+   THANK YOU PAGE
+================================= */
+
+.mayura-thankyou {
+    min-height: 80vh;
+    padding: 60px 20px;
+    background: #FFF8F0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+}
+
+.thankyou-content {
+    max-width: 700px;
+    background: #fff;
+    padding: 55px 45px;
+    border: 1px solid #F0DDE0;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(105,75,65,0.09);
+}
+
+.thankyou-icon {
+    width: 75px;
+    height: 75px;
+    background: #FCEEF0;
+    color: #B77B8B;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    font-size: 38px;
+}
+
+.thankyou-content h1 {
+    font-family: 'Arapey', serif;
+    font-size: 42px;
+    color: #9A7660;
+    margin: 18px 0;
+}
+
+.thankyou-main {
+    color: #5D4B43;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.thankyou-sub,
+.thankyou-footer {
+    color: #8A7770;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 18px;
+}
+
+.thankyou-content h3 {
+    color: #B77B8B;
+    font-family: 'Arapey', serif;
+    font-size: 23px;
+    margin-top: 28px;
+}
+
+.thankyou-home-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 28px;
+    border-radius: 25px;
+    background: #B77B8B;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.thankyou-home-btn:hover {
+    background: #9A7660;
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 1100px) {
+    .baptism-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+
+    .baptism-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .baptism-image {
+        height: 200px;
+    }
+
+    .baptism-order-container {
+        grid-template-columns: 1fr;
+    }
+
+    .order-heading h2 {
+        font-size: 30px;
+    }
+
+    .selected-image {
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .baptism-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .baptism-image {
+        height: 260px;
+    }
+
+    .baptism-filters select,
+    .baptism-filters button {
+        flex: 1 1 42%;
+    }
+
+    .thankyou-content {
+        padding: 40px 20px;
+    }
+
+    .thankyou-content h1 {
+        font-size: 32px;
+    }
+}

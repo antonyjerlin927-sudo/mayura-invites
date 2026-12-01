@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baptism Invitation Order | Mayura Invites</title>
+  <meta name="description" content="Order your baptism invitation with Mayura Invites - elegant, personalized, and memorable.">
+
+  <!-- Google Fonts: Arapey for headings, Zilla Slab for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arapey:ital,wght@0,400;0,700;1,400&family=Zilla+Slab:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="baptism-order.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo" aria-label="Mayura Invites Home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <path d="M16 4 L20 14 L30 14 L22 20 L25 30 L16 24 L7 30 L10 20 L2 14 L12 14 Z"
+                  fill="none" stroke="#C9A227" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="logo-text">Mayura Invites</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="baptism-gallery.html">Gallery</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Order Page ===== -->
+  <main class="order-page" id="orderPage">
+
+    <!-- Page heading with baptism-themed decorative ornaments -->
+    <div class="page-header">
+      <div class="ornament ornament-left" aria-hidden="true">
+        <svg viewBox="0 0 80 20" width="80" height="20">
+          <path d="M0 10 L30 10 M30 10 Q40 4 50 10 Q40 16 30 10 M50 10 L80 10"
+                fill="none" stroke="#C9A227" stroke-width="1"/>
+          <circle cx="40" cy="10" r="2" fill="#C9A227"/>
+        </svg>
+      </div>
+      <h1 class="page-title">Baptism Invitation Order</h1>
+      <p class="page-subtitle">A graceful beginning to a blessed celebration</p>
+      <div class="ornament ornament-right" aria-hidden="true">
+        <svg viewBox="0 0 80 20" width="80" height="20">
+          <path d="M0 10 L30 10 M30 10 Q40 4 50 10 Q40 16 30 10 M50 10 L80 10"
+                fill="none" stroke="#C9A227" stroke-width="1"/>
+          <circle cx="40" cy="10" r="2" fill="#C9A227"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="order-container">
+
+      <!-- ===== LEFT: Selected Invitation Preview + Order Summary ===== -->
+      <section class="selected-invitation-section" aria-label="Selected Invitation">
+
+        <div class="invitation-card-preview">
+          <div class="invitation-image-wrapper">
+            <img id="selectedImage" src="" alt="Selected Baptism Invitation"
+                 class="invitation-image"
+                 onerror="this.onerror=null;this.src='https://placehold.co/600x450/FFF8F0/9A7660?text=Mayura+Invites';">
+            <div class="image-overlay"></div>
+            <span class="selected-badge">Your Selection</span>
+          </div>
+
+          <div class="invitation-info">
+            <h2 id="selectedName" class="invitation-name">—</h2>
+            <div class="invitation-price-block">
+              <span class="price-label">Base Price</span>
+              <span id="selectedPrice" class="invitation-price">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary" id="orderSummary" aria-live="polite">
+          <h3 class="summary-title">Order Summary</h3>
+
+          <div class="summary-row">
+            <span class="summary-label">Selected Model</span>
+            <span class="summary-value" id="summaryModel">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Price per Invitation</span>
+            <span class="summary-value" id="summaryPrice">&#8377;0</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Quantity</span>
+            <span class="summary-value" id="summaryQuantity">0</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row total-row">
+            <span class="summary-label">Total Price</span>
+            <span class="summary-value" id="summaryTotal">&#8377;0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== RIGHT: Order Form ===== -->
+      <section class="order-form-section" aria-label="Order Form">
+        <div class="form-header">
+          <h2 class="form-title">Order Form</h2>
+          <p class="form-subtitle">Please fill in your details to complete the order</p>
+        </div>
+
+        <form id="baptismOrderForm" class="order-form" novalidate>
+
+          <!-- 1. Customer Name -->
+          <div class="form-group">
+            <label for="customerName">Customer Name <span class="required">*</span></label>
+            <input type="text" id="customerName" name="customerName"
+                   placeholder="Enter your full name" required autocomplete="name">
+            <span class="error-message" id="customerNameError" role="alert"></span>
+          </div>
+
+          <!-- 2. Email Address -->
+          <div class="form-group">
+            <label for="emailAddress">Email Address <span class="required">*</span></label>
+            <input type="email" id="emailAddress" name="emailAddress"
+                   placeholder="you@example.com" required autocomplete="email">
+            <span class="error-message" id="emailAddressError" role="alert"></span>
+          </div>
+
+          <!-- 3. Baby Name -->
+          <div class="form-group">
+            <label for="babyName">Baby Name <span class="required">*</span></label>
+            <input type="text" id="babyName" name="babyName"
+                   placeholder="Enter the baby's name" required>
+            <span class="error-message" id="babyNameError" role="alert"></span>
+          </div>
+
+          <!-- 4. Select Invitation Model (each with own price) -->
+          <div class="form-group">
+            <label for="invitationModel">Select Invitation Model <span class="required">*</span></label>
+            <select id="invitationModel" name="invitationModel" required>
+              <option value="">— Please select a model —</option>
+              <option value="classic"    data-price="150">Classic Elegance — &#8377;150 each</option>
+              <option value="royal"      data-price="250">Royal Bloom — &#8377;250 each</option>
+              <option value="vintage"    data-price="200">Vintage Charm — &#8377;200 each</option>
+              <option value="modern"     data-price="180">Modern Minimalist — &#8377;180 each</option>
+              <option value="floral"     data-price="220">Floral Delight — &#8377;220 each</option>
+              <option value="golden"     data-price="300">Golden Cross — &#8377;300 each</option>
+              <option value="heavenly"   data-price="350">Heavenly Angels — &#8377;350 each</option>
+              <option value="premium"    data-price="500">Premium Pearls — &#8377;500 each</option>
+            </select>
+            <span class="model-price-hint" id="modelPriceHint"></span>
+            <span class="error-message" id="invitationModelError" role="alert"></span>
+          </div>
+
+          <!-- 5. Select Invitation Theme -->
+          <div class="form-group">
+            <label for="invitationTheme">Select Invitation Theme <span class="required">*</span></label>
+            <select id="invitationTheme" name="invitationTheme" required>
+              <option value="">— Please select a theme —</option>
+              <option value="angelic">Angelic Bliss</option>
+              <option value="floral-garden">Floral Garden</option>
+              <option value="cross-dove">Cross &amp; Dove</option>
+              <option value="vintage-lace">Vintage Lace</option>
+              <option value="modern-elegance">Modern Elegance</option>
+              <option value="heavenly-clouds">Heavenly Clouds</option>
+              <option value="rose-petals">Rose Petals</option>
+              <option value="golden-blessing">Golden Blessing</option>
+            </select>
+            <span class="error-message" id="invitationThemeError" role="alert"></span>
+          </div>
+
+          <!-- 6. Number of Invitations -->
+          <div class="form-group">
+            <label for="invitationQuantity">Number of Invitations Required <span class="required">*</span></label>
+            <input type="number" id="invitationQuantity" name="invitationQuantity"
+                   min="1" step="1" placeholder="e.g., 50" required>
+            <span class="error-message" id="invitationQuantityError" role="alert"></span>
+          </div>
+
+          <!-- 7. Select Invitation Color -->
+          <div class="form-group">
+            <label for="invitationColor">Select Invitation Color <span class="required">*</span></label>
+            <select id="invitationColor" name="invitationColor" required>
+              <option value="">— Please select a color —</option>
+              <option value="cream-white">Cream White</option>
+              <option value="soft-pink">Soft Pink</option>
+              <option value="gold">Gold</option>
+              <option value="soft-brown">Soft Brown</option>
+              <option value="ivory">Ivory</option>
+              <option value="peach">Peach</option>
+              <option value="lavender">Lavender</option>
+              <option value="mint">Mint Green</option>
+            </select>
+            <span class="error-message" id="invitationColorError" role="alert"></span>
+          </div>
+
+          <button type="submit" class="submit-btn">Submit Order</button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== Thank You Section (hidden until form is submitted) ===== -->
+  <section class="thank-you-section" id="thankYouSection" style="display:none;" aria-hidden="true">
+    <!-- Decorative baptism elements -->
+    <div class="ty-decor ty-decor-top-left" aria-hidden="true"></div>
+    <div class="ty-decor ty-decor-bottom-right" aria-hidden="true"></div>
+    <div class="ty-dove ty-dove-1" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="48" height="48">
+        <path d="M8 40 Q20 20 36 28 Q44 18 56 22 Q48 30 40 30 Q44 40 36 44 Q24 48 16 44 Q12 44 8 40 Z"
+              fill="#E8B4B8" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="ty-dove ty-dove-2" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="36" height="36">
+        <path d="M8 40 Q20 20 36 28 Q44 18 56 22 Q48 30 40 30 Q44 40 36 44 Q24 48 16 44 Q12 44 8 40 Z"
+              fill="#C9A227" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <div class="thank-you-content">
+      <!-- Logo at top of thank-you section (user replaces logo.png with their own) -->
+      <div class="thank-you-logo-wrapper">
+        <img src="logo.png" alt="Mayura Invites Logo" class="thank-you-logo"
+             onerror="this.style.display='none';">
+      </div>
+
+      <div class="ty-ornament" aria-hidden="true">
+        <svg viewBox="0 0 120 20" width="120" height="20">
+          <path d="M0 10 L45 10 M55 10 L120 10" fill="none" stroke="#C9A227" stroke-width="1"/>
+          <path d="M45 10 Q50 4 55 10 Q50 16 45 10" fill="none" stroke="#C9A227" stroke-width="1"/>
+          <circle cx="50" cy="10" r="2.5" fill="#C9A227"/>
+        </svg>
+      </div>
+
+      <h1 class="thank-you-title">Thank You for Visiting Mayura Invites!</h1>
+
+      <p class="thank-you-message">
+        Thank you for choosing Mayura Invites to make your baptism celebration even more special.
+        We truly appreciate your interest and look forward to creating beautiful invitations
+        for your memorable occasion.
+      </p>
+
+      <div class="ty-ornament" aria-hidden="true">
+        <svg viewBox="0 0 120 20" width="120" height="20">
+          <path d="M0 10 L45 10 M55 10 L120 10" fill="none" stroke="#C9A227" stroke-width="1"/>
+          <path d="M45 10 Q50 4 55 10 Q50 16 45 10" fill="none" stroke="#C9A227" stroke-width="1"/>
+          <circle cx="50" cy="10" r="2.5" fill="#C9A227"/>
+        </svg>
+      </div>
+
+      <a href="index.html" class="back-home-btn">Back to Home</a>
+    </div>
+  </section>
+
+  <script src="baptism-order.js"></script>
+</body>
+</html>

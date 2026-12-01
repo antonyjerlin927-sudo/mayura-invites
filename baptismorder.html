@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<!-- links -->
+
+<link rel="stylesheet" href="baptism.css">
+
+<script src="script.js"></script>
+
+</head>
+<body>
+    <section class="mayura-baptism-order">
+
+    <div class="order-heading">
+        <span>MAYURA INVITES</span>
+        <h2>Book Your Baptism Invitation</h2>
+        <p>Share your details to personalize your invitation</p>
+    </div>
+
+    <div class="baptism-order-container">
+
+        <!-- Selected Design -->
+        <div class="selected-design">
+
+            <h3>Your Selected Design</h3>
+
+            <div class="selected-image">
+                <img id="selectedImage" src="" alt="Selected Baptism Design">
+            </div>
+
+            <div class="selected-details">
+                <p>Design Name</p>
+                <h3 id="selectedName">Loading...</h3>
+
+                <p>Price Per Invitation</p>
+                <h3 id="selectedPrice">₹0</h3>
+            </div>
+
+            <div class="order-total">
+                <span>Total Amount</span>
+                <strong id="totalAmount">₹0</strong>
+            </div>
+
+        </div>
+
+        <!-- Booking Form -->
+        <div class="baptism-order-form">
+
+            <h3>Invitation Details</h3>
+            <p class="form-description">
+                Fill in the details below to continue.
+            </p>
+
+            <form id="baptismBookingForm">
+
+                <div class="form-group">
+                    <label for="customerName">Your Name *</label>
+                    <input type="text" id="customerName"
+                        placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerEmail">Email Address *</label>
+                    <input type="email" id="customerEmail"
+                        placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="babyName">Baby Name *</label>
+                    <input type="text" id="babyName"
+                        placeholder="Enter baby's name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="invitationDate">Baptism Date *</label>
+                    <input type="date" id="invitationDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="invitationQuantity">Number of Invitations *</label>
+                    <input type="number" id="invitationQuantity"
+                        min="1" max="1000" value="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="selectedDesignInput">Selected Design</label>
+                    <input type="text" id="selectedDesignInput" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="selectedPriceInput">Price Per Invitation</label>
+                    <input type="text" id="selectedPriceInput" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialMessage">Special Message / Requirements</label>
+                    <textarea id="specialMessage" rows="4"
+                        placeholder="Enter your invitation message or any special requirements..."></textarea>
+                </div>
+
+                <!-- Hidden data -->
+                <input type="hidden" id="hiddenDesign">
+                <input type="hidden" id="hiddenPrice">
+
+              <a href="thankyou.html">
+                <button type="submit" class="baptism-submit-btn">
+                    Submit Your Request
+                </button></a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+</body>
+</html>

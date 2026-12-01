@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayura Invites - Baptism Invitation Editor</title>
+  <link rel="stylesheet" href="baptismedit.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700;900&family=Great+Vibes&family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;500;600&family=Lora:wght@400;600&family=Lobster&family=Marcellus&family=Italianno&family=Tangerine:wght@700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <!-- ================= VIEW 1: CREATE INVITATION ================= -->
+  <section id="view-create" class="view active">
+    <!-- <header class="top-header">
+      <div class="brand">
+        <span class="brand-mark">M</span>
+        <span class="brand-name">Mayura Invites</span>
+      </div>
+      <nav class="top-nav">
+        <a href="#">Home</a>
+        <a href="#" class="active">Create Invitation</a>
+        <a href="#">Templates</a>
+        <a href="#">About</a>
+      </nav>
+    </header> -->
+
+    <div class="hero-banner">
+      <h1>Create Invitation</h1>
+      <p>Pick an invitation style and a general theme to begin designing a beautiful baptism invitation.</p>
+    </div>
+
+    <main class="create-container">
+      <!-- Invitation Style -->
+      <section class="theme-block">
+        <div class="block-head">
+          <h2>Invitation Style</h2>
+          <span class="block-sub">Choose a signature look for your invitation</span>
+        </div>
+        <div class="theme-cards style-cards">
+          <button class="theme-card style-card" data-theme="classic-gold" data-category="style">
+            <span class="card-glyph">✦</span>
+            <span class="card-label">Classic Gold</span>
+          </button>
+          <button class="theme-card style-card" data-theme="floral-blessing" data-category="style">
+            <span class="card-glyph">❀</span>
+            <span class="card-label">Floral Blessing</span>
+          </button>
+          <button class="theme-card style-card" data-theme="pure-white" data-category="style">
+            <span class="card-glyph">✧</span>
+            <span class="card-label">Pure White</span>
+          </button>
+          <button class="theme-card style-card" data-theme="angel-dreams" data-category="style">
+            <span class="card-glyph">⚜</span>
+            <span class="card-label">Angel Dreams</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- General Theme -->
+      <section class="theme-block">
+        <div class="block-head">
+          <h2>General Theme</h2>
+          <span class="block-sub">Refine the mood of your invitation</span>
+        </div>
+        <div class="theme-cards general-cards">
+          <button class="theme-card general-card" data-theme="classic" data-category="general">Classic</button>
+          <button class="theme-card general-card" data-theme="floral" data-category="general">Floral</button>
+          <button class="theme-card general-card" data-theme="cross" data-category="general">Cross</button>
+          <button class="theme-card general-card" data-theme="angel" data-category="general">Angel</button>
+          <button class="theme-card general-card" data-theme="white-gold" data-category="general">White Gold</button>
+          <button class="theme-card general-card" data-theme="elegant" data-category="general">Elegant</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- <footer class="page-footer">
+      <p>&copy; 2026 Mayura Invites · Crafted with love</p>
+    </footer> -->
+  </section>
+
+  <!-- ================= VIEW 2: TEMPLATE SELECTION ================= -->
+  <section id="view-templates" class="view">
+    <!-- <header class="top-header">
+      <div class="brand">
+        <span class="brand-mark">M</span>
+        <span class="brand-name">Mayura Invites</span>
+      </div>
+      <nav class="top-nav">
+        <a href="#">Home</a>
+        <a href="#" class="active">Create Invitation</a>
+        <a href="#">Templates</a>
+        <a href="#">About</a>
+      </nav>
+    </header> -->
+
+    <div class="templates-bar">
+      <button class="ghost-btn" id="back-to-create">← Back to Themes</button>
+      <div class="templates-title">
+        <h2>Templates</h2>
+        <p>Selected theme: <span id="selected-theme-name">—</span></p>
+      </div>
+    </div>
+
+    <main class="templates-container">
+      <div id="templates-grid" class="templates-grid"></div>
+    </main>
+  </section>
+
+  <!-- ================= VIEW 3: EDITOR ================= -->
+  <section id="view-editor" class="view">
+    <header class="editor-topbar">
+      <div class="editor-topbar-left">
+        <button class="ghost-btn" id="back-to-templates">← Back</button>
+        <span class="editor-topbar-title">Invitation Editor</span>
+        <span id="editor-template-name" class="editor-template-name"></span>
+      </div>
+      <div class="editor-topbar-right">
+        <button class="tool-btn" id="btn-undo" title="Undo (Ctrl+Z)">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12.5 8c-2.6 0-5 1-6.9 2.6L2 7v9h9l-3.6-3.6c1.4-1.2 3.2-2 5.1-2 3.5 0 6.5 2.3 7.5 5.5h2.5C21.3 11.3 17.3 8 12.5 8z"/></svg>
+          <span>Undo</span>
+        </button>
+        <button class="tool-btn" id="btn-redo" title="Redo (Ctrl+Y)">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M18.4 10.6C16.5 9 14.1 8 11.5 8c-4.8 0-8.8 3.3-9.5 7.9H4.5c1-3.2 4-5.5 7.5-5.5 1.9 0 3.7.8 5.1 2L13.5 16h9V7l-4.1 3.6z"/></svg>
+          <span>Redo</span>
+        </button>
+        <button class="primary-btn" id="btn-download-image">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M5 20h14v-2H5v2zM12 2L7 9h3v6h4V9h3l-5-7z"/></svg>
+          <span>Image</span>
+        </button>
+        <button class="primary-btn" id="btn-download-pdf">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4 14H9v-2h6v2zm0-4H9v-2h6v2zm0-4H9V7h6v2z"/></svg>
+          <span>PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="editor-body">
+      <!-- LEFT SIDEBAR: TOOLS -->
+      <aside class="editor-sidebar sidebar-left">
+        <div class="sidebar-section">
+          <h3>Add Text</h3>
+          <div class="text-add-grid">
+            <button class="add-text-btn" data-text-type="title">Title</button>
+            <button class="add-text-btn" data-text-type="subtitle">Subtitle</button>
+            <button class="add-text-btn" data-text-type="body">Body</button>
+            <button class="add-text-btn" data-text-type="name">Name</button>
+            <button class="add-text-btn" data-text-type="date">Date / Time</button>
+            <button class="add-text-btn" data-text-type="venue">Venue</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>Add Image</h3>
+          <button class="full-btn" id="btn-add-image">Upload Image</button>
+          <input type="file" id="image-upload" accept="image/*" hidden />
+        </div>
+
+        <div class="sidebar-section">
+          <h3>Stickers &amp; Elements</h3>
+          <div id="sticker-library" class="sticker-library"></div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>Background</h3>
+          <div class="bg-controls">
+            <label class="control-label">Background Color</label>
+            <input type="color" id="bg-color" value="#ffffff" />
+            <label class="control-label">Background Presets</label>
+            <div id="bg-presets" class="bg-presets"></div>
+            <label class="control-label">Upload Background</label>
+            <button class="full-btn" id="btn-bg-upload">Choose Image</button>
+            <input type="file" id="bg-upload" accept="image/*" hidden />
+            <button class="ghost-btn small" id="btn-bg-remove">Remove Background Image</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER CANVAS -->
+      <div class="editor-canvas-area">
+        <div class="canvas-stage">
+          <div id="canvas" class="canvas">
+            <div id="canvas-bg" class="canvas-bg"></div>
+            <div id="canvas-elements" class="canvas-elements"></div>
+          </div>
+        </div>
+        <div class="canvas-hint">
+          Tip: click an element to select · drag to move · double-click text to edit · use handles to resize / rotate
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR: PROPERTIES -->
+      <aside class="editor-sidebar sidebar-right">
+        <div id="no-selection" class="no-selection">
+          <h3>No Element Selected</h3>
+          <p>Select an element on the canvas to edit its properties, or use the tools on the left to add new content.</p>
+          <div class="quick-tips">
+            <h4>Quick Tips</h4>
+            <ul>
+              <li>Click any text tool to add text</li>
+              <li>Upload photos with the Image tool</li>
+              <li>Drag stickers onto the canvas</li>
+              <li>Use Undo/Redo in the top bar</li>
+              <li>Press Delete key to remove selection</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="properties-panel" class="properties-panel hidden">
+          <h3>Properties</h3>
+
+          <div class="prop-group">
+            <label>Text Content</label>
+            <textarea id="prop-text" rows="3" placeholder="Enter text..."></textarea>
+          </div>
+
+          <div class="prop-group">
+            <label>Font Family</label>
+            <select id="prop-font-family">
+              <option value="Cinzel">Cinzel</option>
+              <option value="Cormorant Garamond">Cormorant Garamond</option>
+              <option value="Playfair Display">Playfair Display</option>
+              <option value="Great Vibes">Great Vibes</option>
+              <option value="Dancing Script">Dancing Script</option>
+              <option value="Montserrat">Montserrat</option>
+              <option value="Lora">Lora</option>
+              <option value="Lobster">Lobster</option>
+              <option value="Marcellus">Marcellus</option>
+              <option value="Italianno">Italianno</option>
+              <option value="Tangerine">Tangerine</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Arial">Arial</option>
+              <option value="Times New Roman">Times New Roman</option>
+            </select>
+          </div>
+
+          <div class="prop-group">
+            <label>Font Size: <span id="prop-font-size-val">24</span>px</label>
+            <input type="range" id="prop-font-size" min="8" max="120" value="24" />
+          </div>
+
+          <div class="prop-group inline-group">
+            <button class="toggle-btn" id="prop-bold" title="Bold"><b>B</b></button>
+            <button class="toggle-btn" id="prop-italic" title="Italic"><i>I</i></button>
+            <button class="toggle-btn" id="prop-underline" title="Underline"><u>U</u></button>
+          </div>
+
+          <div class="prop-group inline-group">
+            <button class="align-btn" data-align="left" title="Align Left">⯇</button>
+            <button class="align-btn" data-align="center" title="Align Center">≡</button>
+            <button class="align-btn" data-align="right" title="Align Right">⯈</button>
+          </div>
+
+          <div class="prop-group">
+            <label>Text Color</label>
+            <input type="color" id="prop-text-color" value="#000000" />
+          </div>
+
+          <div class="prop-group">
+            <label>Position (X, Y)</label>
+            <div class="two-col">
+              <input type="number" id="prop-x" placeholder="X" />
+              <input type="number" id="prop-y" placeholder="Y" />
+            </div>
+          </div>
+
+          <div class="prop-group">
+            <label>Size (W, H)</label>
+            <div class="two-col">
+              <input type="number" id="prop-w" placeholder="W" />
+              <input type="number" id="prop-h" placeholder="H" />
+            </div>
+          </div>
+
+          <div class="prop-group">
+            <label>Rotation: <span id="prop-rotation-val">0</span>°</label>
+            <input type="range" id="prop-rotation" min="-180" max="180" value="0" />
+          </div>
+
+          <div class="prop-group">
+            <label>Opacity: <span id="prop-opacity-val">100</span>%</label>
+            <input type="range" id="prop-opacity" min="0" max="100" value="100" />
+          </div>
+
+          <div class="prop-group">
+            <label>Layer Order</label>
+            <div class="layer-buttons">
+              <button class="ghost-btn small" id="btn-layer-up">Bring Forward</button>
+              <button class="ghost-btn small" id="btn-layer-down">Send Backward</button>
+            </div>
+          </div>
+
+          <div class="prop-group">
+            <button class="danger-btn" id="btn-delete-element">Delete Element</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Hidden sticker templates rendered for cloning -->
+  <div id="sticker-templates" style="display:none;"></div>
+
+  <!-- Toast notifications -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Libraries for export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  
+<script>
+/* ============================================================
+   Mayura Invites - Baptism Invitation Editor
+   File: baptismedit.js
+   ============================================================ */
+
+(function () {
+  "use strict";
+
+  /* =====================================================
+     1. STICKER / ELEMENT SVG LIBRARY
+     ===================================================== */
+  const STICKERS = [
+    // Crosses
+    { id: "cross-plain", name: "Cross", svg: '<svg viewBox="0 0 100 100"><rect x="42" y="15" width="16" height="70" fill="#8B6914"/><rect x="25" y="35" width="50" height="16" fill="#8B6914"/></svg>' },
+    { id: "cross-ornate", name: "Ornate Cross", svg: '<svg viewBox="0 0 100 100"><g fill="none" stroke="#8B6914" stroke-width="3"><rect x="44" y="12" width="12" height="76"/><rect x="22" y="38" width="56" height="12"/></g><circle cx="50" cy="44" r="6" fill="none" stroke="#8B6914" stroke-width="2"/><circle cx="50" cy="44" r="2" fill="#d4af37"/></svg>' },
+    { id: "cross-celtic", name: "Celtic Cross", svg: '<svg viewBox="0 0 100 100"><circle cx="50" cy="40" r="20" fill="none" stroke="#6b4f9b" stroke-width="3"/><rect x="46" y="20" width="8" height="68" fill="#6b4f9b"/><rect x="28" y="36" width="44" height="8" fill="#6b4f9b"/></svg>' },
+    // Flowers
+    { id: "flower-rose", name: "Rose", svg: '<svg viewBox="0 0 100 100"><g fill="#d96f8e"><circle cx="50" cy="50" r="12"/><circle cx="50" cy="32" r="10"/><circle cx="50" cy="68" r="10"/><circle cx="32" cy="50" r="10"/><circle cx="68" cy="50" r="10"/></g><circle cx="50" cy="50" r="6" fill="#f4c542"/></svg>' },
+    { id: "flower-bloom", name: "Bloom", svg: '<svg viewBox="0 0 100 100"><g fill="#f5b7c4"><ellipse cx="50" cy="30" rx="10" ry="18"/><ellipse cx="50" cy="70" rx="10" ry="18"/><ellipse cx="30" cy="50" rx="18" ry="10"/><ellipse cx="70" cy="50" rx="18" ry="10"/></g><circle cx="50" cy="50" r="8" fill="#f4c542"/></svg>' },
+    { id: "flower-leaf", name: "Leaf", svg: '<svg viewBox="0 0 100 100"><path d="M50 10 Q80 30 70 70 Q50 90 30 70 Q20 30 50 10 Z" fill="#7faf6f"/><path d="M50 15 L50 85" stroke="#4f7d3f" stroke-width="2" fill="none"/></svg>' },
+    { id: "flower-branch", name: "Branch", svg: '<svg viewBox="0 0 100 100"><path d="M10 50 Q50 50 90 50" stroke="#7faf6f" stroke-width="3" fill="none"/><circle cx="25" cy="42" r="6" fill="#d96f8e"/><circle cx="45" cy="58" r="6" fill="#f4c542"/><circle cx="65" cy="42" r="6" fill="#d96f8e"/><circle cx="80" cy="58" r="6" fill="#f4c542"/></svg>' },
+    // Angels & doves
+    { id: "dove", name: "Dove", svg: '<svg viewBox="0 0 100 100"><path d="M20 50 Q40 30 60 45 Q75 50 85 40 Q80 60 65 60 Q60 70 50 65 Q40 75 30 65 Q25 55 20 50 Z" fill="#ffffff" stroke="#cccccc" stroke-width="1"/><circle cx="70" cy="45" r="2" fill="#333"/></svg>' },
+    { id: "angel", name: "Angel", svg: '<svg viewBox="0 0 100 100"><circle cx="50" cy="25" r="10" fill="#f0d9b5"/><path d="M30 40 Q50 35 70 40 L65 70 Q50 75 35 70 Z" fill="#ffffff"/><path d="M20 35 Q35 25 35 45 Q25 50 20 35 Z" fill="#ffffff" opacity="0.8"/><path d="M80 35 Q65 25 65 45 Q75 50 80 35 Z" fill="#ffffff" opacity="0.8"/></svg>' },
+    { id: "cherub", name: "Cherub", svg: '<svg viewBox="0 0 100 100"><circle cx="50" cy="40" r="15" fill="#f0d9b5"/><path d="M30 30 Q40 15 50 25 Q60 15 70 30" fill="none" stroke="#f0d9b5" stroke-width="6"/><circle cx="45" cy="40" r="1.5" fill="#333"/><circle cx="55" cy="40" r="1.5" fill="#333"/><path d="M45 48 Q50 52 55 48" stroke="#333" stroke-width="1" fill="none"/></svg>' },
+    // Hearts & stars
+    { id: "heart", name: "Heart", svg: '<svg viewBox="0 0 100 100"><path d="M50 85 C 20 60 10 35 30 25 C 40 20 50 30 50 35 C 50 30 60 20 70 25 C 90 35 80 60 50 85 Z" fill="#d96f8e"/></svg>' },
+    { id: "star", name: "Star", svg: '<svg viewBox="0 0 100 100"><path d="M50 10 L61 38 L92 38 L67 56 L77 86 L50 68 L23 86 L33 56 L8 38 L39 38 Z" fill="#f4c542"/></svg>' },
+    { id: "sparkle", name: "Sparkle", svg: '<svg viewBox="0 0 100 100"><path d="M50 10 L55 45 L90 50 L55 55 L50 90 L45 55 L10 50 L45 45 Z" fill="#d4af37"/></svg>' },
+    // Frames & dividers
+    { id: "divider", name: "Divider", svg: '<svg viewBox="0 0 200 20"><line x1="10" y1="10" x2="80" y2="10" stroke="#8B6914" stroke-width="1"/><circle cx="100" cy="10" r="4" fill="none" stroke="#8B6914" stroke-width="1.5"/><line x1="120" y1="10" x2="190" y2="10" stroke="#8B6914" stroke-width="1"/></svg>' },
+    { id: "frame-corner", name: "Corner", svg: '<svg viewBox="0 0 100 100"><path d="M10 10 L40 10 M10 10 L10 40 M10 10 Q30 30 40 40" fill="none" stroke="#d4af37" stroke-width="2"/></svg>' },
+    { id: "border-rect", name: "Border", svg: '<svg viewBox="0 0 200 280"><rect x="6" y="6" width="188" height="268" fill="none" stroke="#d4af37" stroke-width="2"/><rect x="12" y="12" width="176" height="256" fill="none" stroke="#d4af37" stroke-width="0.5"/></svg>' },
+    { id: "wreath", name: "Wreath", svg: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" fill="none" stroke="#7faf6f" stroke-width="6" stroke-dasharray="4 3"/><circle cx="50" cy="50" r="35" fill="none" stroke="#5d8a4f" stroke-width="2"/></svg>' },
+    // Religious
+    { id: "ichthys", name: "Fish", svg: '<svg viewBox="0 0 100 60"><path d="M10 30 Q35 5 60 30 Q35 55 10 30 Z M60 30 L90 10 L85 30 L90 50 Z" fill="none" stroke="#6b4f9b" stroke-width="2"/></svg>' },
+    { id: "dove-olive", name: "Dove & Olive", svg: '<svg viewBox="0 0 100 100"><path d="M15 55 Q35 35 55 50 Q70 55 80 45 Q75 65 60 65 Q55 75 45 70 Q35 80 25 70 Q20 60 15 55 Z" fill="#ffffff" stroke="#bbb" stroke-width="1"/><path d="M80 45 Q90 40 92 30" stroke="#7faf6f" stroke-width="2" fill="none"/><ellipse cx="88" cy="35" rx="3" ry="1.5" fill="#7faf6f" transform="rotate(-30 88 35)"/></svg>' },
+    { id: "candle", name: "Candle", svg: '<svg viewBox="0 0 60 100"><rect x="22" y="30" width="16" height="60" fill="#f5e6c8"/><ellipse cx="30" cy="30" rx="8" ry="3" fill="#e8c87a"/><path d="M30 5 Q35 15 30 22 Q25 15 30 5 Z" fill="#f4c542"/></svg>' },
+    { id: "bible", name: "Bible", svg: '<svg viewBox="0 0 100 80"><rect x="10" y="10" width="80" height="60" fill="#8B4513" rx="2"/><rect x="14" y="14" width="72" height="52" fill="#f5e6c8"/><path d="M50 22 L50 58 M50 22 Q40 25 35 22 M50 22 Q60 25 65 22" stroke="#8B6914" stroke-width="1.5" fill="none"/></svg>' },
+  ];
+
+  /* =====================================================
+     2. BACKGROUND PRESETS
+     ===================================================== */
+  const BG_PRESETS = [
+    { name: "White", value: "#ffffff" },
+    { name: "Cream", value: "#faf3e0" },
+    { name: "Gold", value: "#f5e6c8" },
+    { name: "Lavender", value: "#e8e0f0" },
+    { name: "Blush", value: "#f8e0e6" },
+    { name: "Sky", value: "#e0eaf5" },
+    { name: "Mint", value: "#e0f0e6" },
+    { name: "Ivory", value: "#fffff0" },
+    { name: "Pearl", value: "#f0f0f5" },
+    { name: "Champagne", value: "#f7e7c8" },
+  ];
+
+  const BG_GRADIENTS = [
+    "linear-gradient(135deg, #f5e6c8 0%, #e8c87a 100%)",
+    "linear-gradient(135deg, #ffffff 0%, #f7e7c8 100%)",
+    "linear-gradient(135deg, #f8e0e6 0%, #ffffff 100%)",
+    "linear-gradient(135deg, #e8e0f0 0%, #ffffff 100%)",
+    "linear-gradient(180deg, #ffffff 0%, #f0e2b6 100%)",
+    "linear-gradient(135deg, #faf3e0 0%, #f5e6c8 50%, #e8c87a 100%)",
+    "radial-gradient(circle at center, #ffffff 0%, #f5e6c8 100%)",
+    "linear-gradient(135deg, #6b4f9b 0%, #a08fc7 100%)",
+  ];
+
+  /* =====================================================
+     3. THEME + TEMPLATE DATA
+     Each template defines background + default elements
+     ===================================================== */
+  const THEME_LABELS = {
+    "classic-gold": "Classic Gold",
+    "floral-blessing": "Floral Blessing",
+    "pure-white": "Pure White",
+    "angel-dreams": "Angel Dreams",
+    "classic": "Classic",
+    "floral": "Floral",
+    "cross": "Cross",
+    "angel": "Angel",
+    "white-gold": "White Gold",
+    "elegant": "Elegant",
+  };
+
+  // Helper to make text element defaults
+  function txt(content, opts) {
+    return Object.assign({
+      type: "text",
+      content: content,
+      x: 60, y: 80, width: 480, height: 40,
+      fontSize: 18, fontFamily: "Cormorant Garamond",
+      color: "#333333", bold: false, italic: false, underline: false,
+      align: "center", rotation: 0, opacity: 100
+    }, opts || {});
+  }
+
+  function stickerEl(stickerId, x, y, w, h) {
+    const s = STICKERS.find(st => st.id === stickerId);
+    return {
+      type: "sticker",
+      content: s ? s.svg : "",
+      stickerId: stickerId,
+      x: x, y: y, width: w || 80, height: h || 80,
+      rotation: 0, opacity: 100,
+      color: "#8B6914"
+    };
+  }
+
+  const TEMPLATES = {
+    /* --------- CLASSIC GOLD --------- */
+    "classic-gold": [
+      {
+        id: "cg-royal", name: "Royal Gold", theme: "classic-gold",
+        background: { type: "gradient", value: "linear-gradient(135deg, #f5e6c8 0%, #e8c87a 100%)" },
+        elements: [
+          stickerEl("border-rect", 20, 20, 560, 760),
+          stickerEl("divider", 100, 140, 400, 20),
+          txt("BAPTISM", { y: 90, fontSize: 32, fontFamily: "Cinzel", color: "#8B6914", bold: true }),
+          txt("With joy and love, we invite you to celebrate the baptism of", { y: 170, fontSize: 14, fontFamily: "Cormorant Garamond", color: "#5c4a1a", italic: true }),
+          txt("Sophia Marie", { y: 230, fontSize: 48, fontFamily: "Great Vibes", color: "#8B6914" }),
+          stickerEl("divider", 100, 320, 400, 20),
+          txt("Saturday, the 15th of June, 2026", { y: 360, fontSize: 16, fontFamily: "Cormorant Garamond", color: "#333" }),
+          txt("at half past ten in the morning", { y: 390, fontSize: 14, fontFamily: "Cormorant Garamond", color: "#5c4a1a", italic: true }),
+          txt("St. Mary's Church", { y: 460, fontSize: 20, fontFamily: "Cinzel", color: "#8B6914", bold: true }),
+          txt("42 Cathedral Avenue", { y: 490, fontSize: 14, color: "#333" }),
+          txt("Springfield, CA 90210", { y: 510, fontSize: 14, color: "#333" }),
+          stickerEl("divider", 100, 580, 400, 20),
+          txt("Parents", { y: 610, fontSize: 12, fontFamily: "Cormorant Garamond", color: "#5c4a1a" }),
+          txt("Michael & Elizabeth Hart", { y: 630, fontSize: 16, fontFamily: "Cormorant Garamond", color: "#333", bold: true }),
+          txt("Godparents", { y: 670, fontSize: 12, color: "#5c4a1a" }),
+          txt("David & Sarah Thompson", { y: 690, fontSize: 16, color: "#333", bold: true }),
+        ]
+      },
+      {
+        id: "cg-elegant", name: "Golden Elegance", theme: "classic-gold",
+        background: { type: "gradient", value: "linear-gradient(180deg, #ffffff 0%, #f7e7c8 100%)" },
+        elements: [
+          stickerEl("frame-corner", 20, 20, 100, 100),
+          stickerEl("frame-corner", 480, 20, 100, 100),
+          stickerEl("frame-corner", 20, 680, 100, 100),
+          stickerEl("frame-corner", 480, 680, 100, 100),
+          txt("~ Baptism Celebration ~", { y: 80, fontSize: 22, fontFamily: "Cinzel", color: "#8B6914", bold: true }),
+          txt("Together with their parents", { y: 160, fontSize: 14, fontFamily: "Cormorant Garamond", italic: true, color: "#5c4a1a" }),
+          txt("William James", { y: 220, fontSize: 56, fontFamily: "Great Vibes", color: "#8B6914" }),
+          stickerEl("cross-ornate", 260, 330, 80, 80),
+          txt("Sunday, July 7, 2026 · 11:00 AM", { y: 440, fontSize: 16, color: "#333" }),
+          txt("Holy Trinity Chapel", { y: 480, fontSize: 20, fontFamily: "Cinzel", color: "#8B6914", bold: true }),
+          txt("88 Grace Street, Riverside", { y: 510, fontSize: 14, color: "#333" }),
+          stickerEl("divider", 150, 580, 300, 20),
+          txt("Reception to follow", { y: 620, fontSize: 14, italic: true, color: "#5c4a1a" }),
+          txt("RSVP · (555) 123-4567", { y: 700, fontSize: 12, color: "#5c4a1a" }),
+        ]
+      },
+      {
+        id: "cg-regal", name: "Regal Blessing", theme: "classic-gold",
+        background: { type: "color", value: "#faf3e0" },
+        elements: [
+          stickerEl("wreath", 220, 50, 160, 160),
+          txt("BAPTISM", { y: 130, fontSize: 28, fontFamily: "Cinzel", color: "#8B6914", bold: true }),
+          txt("of", { y: 230, fontSize: 14, italic: true, color: "#5c4a1a" }),
+          txt("Isabella Rose", { y: 260, fontSize: 52, fontFamily: "Great Vibes", color: "#8B6914" }),
+          stickerEl("divider", 120, 340, 360, 20),
+          txt("August 18, 2026", { y: 380, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#333" }),
+          txt("at 10:30 in the morning", { y: 410, fontSize: 14, italic: true, color: "#5c4a1a" }),
+          txt("Sacred Heart Church", { y: 470, fontSize: 20, fontFamily: "Cinzel", color: "#8B6914", bold: true }),
+          txt("145 Faith Boulevard", { y: 500, fontSize: 14, color: "#333" }),
+          txt("Lakeview, NY 12080", { y: 520, fontSize: 14, color: "#333" }),
+          stickerEl("divider", 120, 580, 360, 20),
+          txt("Daniel & Anna Brooks", { y: 620, fontSize: 16, bold: true, color: "#333" }),
+          txt("proud parents", { y: 650, fontSize: 12, italic: true, color: "#5c4a1a" }),
+        ]
+      },
+    ],
+
+    /* --------- FLORAL BLESSING --------- */
+    "floral-blessing": [
+      {
+        id: "fb-bloom", name: "Floral Bloom", theme: "floral-blessing",
+        background: { type: "gradient", value: "linear-gradient(135deg, #f8e0e6 0%, #ffffff 100%)" },
+        elements: [
+          stickerEl("flower-bloom", 20, 20, 100, 100),
+          stickerEl("flower-rose", 480, 680, 100, 100),
+          stickerEl("flower-leaf", 40, 660, 80, 80),
+          stickerEl("flower-branch", 480, 30, 100, 80),
+          txt("A Floral Blessing", { y: 100, fontSize: 24, fontFamily: "Cinzel", color: "#d96f8e" }),
+          txt("We joyfully invite you to the baptism of", { y: 170, fontSize: 14, italic: true, color: "#7a4a5a" }),
+          txt("Lily Grace", { y: 240, fontSize: 56, fontFamily: "Great Vibes", color: "#d96f8e" }),
+          stickerEl("flower-rose", 260, 340, 80, 80),
+          txt("June 22, 2026 · 2:00 PM", { y: 440, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#333" }),
+          txt("Garden Chapel & Reception Hall", { y: 480, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#d96f8e", bold: true }),
+          txt("55 Rosewood Lane, Bloomfield", { y: 510, fontSize: 14, color: "#333" }),
+          stickerEl("divider", 150, 580, 300, 20),
+          txt("Reception with tea & cake to follow", { y: 620, fontSize: 13, italic: true, color: "#7a4a5a" }),
+          txt("Hosted by James & Olivia Carter", { y: 700, fontSize: 13, color: "#7a4a5a" }),
+        ]
+      },
+      {
+        id: "fb-petals", name: "Petals & Prayers", theme: "floral-blessing",
+        background: { type: "color", value: "#fff7fb" },
+        elements: [
+          stickerEl("flower-branch", 30, 30, 540, 50),
+          stickerEl("flower-branch", 30, 720, 540, 50),
+          txt("Baptism of", { y: 130, fontSize: 16, fontFamily: "Cormorant Garamond", italic: true, color: "#7a4a5a" }),
+          txt("Amelia Faith", { y: 180, fontSize: 64, fontFamily: "Great Vibes", color: "#d96f8e" }),
+          stickerEl("flower-bloom", 240, 290, 120, 120),
+          txt("Sunday, May 12, 2026", { y: 440, fontSize: 18, color: "#333" }),
+          txt("11 o'clock in the morning", { y: 470, fontSize: 14, italic: true, color: "#7a4a5a" }),
+          txt("St. Agnes Church", { y: 530, fontSize: 20, fontFamily: "Cinzel", color: "#d96f8e", bold: true }),
+          txt("210 Blossom Hill Road", { y: 560, fontSize: 14, color: "#333" }),
+          txt("Maple Grove, OR 97045", { y: 580, fontSize: 14, color: "#333" }),
+          txt("RSVP by May 1st", { y: 640, fontSize: 13, italic: true, color: "#7a4a5a" }),
+          txt("(555) 234-5678", { y: 660, fontSize: 13, color: "#7a4a5a" }),
+        ]
+      },
+      {
+        id: "fb-blossom", name: "Spring Blossom", theme: "floral-blessing",
+        background: { type: "gradient", value: "linear-gradient(180deg, #ffffff 0%, #f8e0e6 100%)" },
+        elements: [
+          stickerEl("flower-rose", 20, 20, 80, 80),
+          stickerEl("flower-rose", 500, 700, 80, 80),
+          stickerEl("flower-leaf", 30, 700, 60, 60),
+          stickerEl("flower-leaf", 510, 30, 60, 60),
+          txt("A Blessing in Bloom", { y: 110, fontSize: 22, fontFamily: "Cinzel", color: "#d96f8e" }),
+          txt("Honoring the baptism of", { y: 170, fontSize: 14, italic: true, color: "#7a4a5a" }),
+          txt("Chloe May", { y: 230, fontSize: 60, fontFamily: "Great Vibes", color: "#d96f8e" }),
+          stickerEl("flower-bloom", 250, 330, 100, 100),
+          txt("Saturday, April 5, 2026", { y: 460, fontSize: 17, color: "#333" }),
+          txt("10:00 AM", { y: 490, fontSize: 15, italic: true, color: "#7a4a5a" }),
+          txt("Our Lady of Flowers", { y: 540, fontSize: 20, fontFamily: "Cinzel", color: "#d96f8e", bold: true }),
+          txt("78 Petal Street, Floraville", { y: 570, fontSize: 14, color: "#333" }),
+          txt("Light refreshments after the service", { y: 640, fontSize: 13, italic: true, color: "#7a4a5a" }),
+        ]
+      },
+    ],
+
+    /* --------- PURE WHITE --------- */
+    "pure-white": [
+      {
+        id: "pw-minimal", name: "Pure Minimal", theme: "pure-white",
+        background: { type: "color", value: "#ffffff" },
+        elements: [
+          txt("— Baptism —", { y: 100, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#888", italic: true }),
+          txt("Emma Claire", { y: 200, fontSize: 52, fontFamily: "Playfair Display", color: "#222", bold: true }),
+          stickerEl("divider", 180, 290, 240, 20),
+          txt("June 14, 2026", { y: 340, fontSize: 16, fontFamily: "Cormorant Garamond", color: "#444" }),
+          txt("10:30 AM", { y: 370, fontSize: 14, color: "#888", italic: true }),
+          txt("First Presbyterian Church", { y: 450, fontSize: 18, fontFamily: "Playfair Display", color: "#222", bold: true }),
+          txt("200 Quiet Lane", { y: 480, fontSize: 14, color: "#444" }),
+          txt("Hillside, WA 98101", { y: 500, fontSize: 14, color: "#444" }),
+          stickerEl("divider", 180, 580, 240, 20),
+          txt("Robert & Catherine Vale", { y: 630, fontSize: 14, color: "#444" }),
+        ]
+      },
+      {
+        id: "pw-clean", name: "Clean Lines", theme: "pure-white",
+        background: { type: "color", value: "#ffffff" },
+        elements: [
+          txt("BAPTISM", { y: 80, fontSize: 14, fontFamily: "Montserrat", color: "#999", bold: true }),
+          stickerEl("divider", 150, 130, 300, 20),
+          txt("Henry James", { y: 200, fontSize: 56, fontFamily: "Playfair Display", color: "#222", bold: true }),
+          txt("July 4 · 2026", { y: 320, fontSize: 22, fontFamily: "Cormorant Garamond", color: "#444" }),
+          txt("11:00 AM", { y: 360, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#888", italic: true }),
+          stickerEl("divider", 150, 430, 300, 20),
+          txt("Grace Community Church", { y: 480, fontSize: 20, fontFamily: "Playfair Display", color: "#222", bold: true }),
+          txt("300 Simplicity Drive", { y: 510, fontSize: 14, color: "#444" }),
+          txt("Brookfield, IL 60513", { y: 530, fontSize: 14, color: "#444" }),
+          stickerEl("divider", 150, 620, 300, 20),
+          txt("Hosted by Thomas & Laura Reed", { y: 670, fontSize: 13, color: "#888" }),
+        ]
+      },
+      {
+        id: "pw-serenity", name: "Serenity", theme: "pure-white",
+        background: { type: "color", value: "#fdfdfd" },
+        elements: [
+          stickerEl("divider", 120, 80, 360, 20),
+          txt("In loving faith, we celebrate the baptism of", { y: 140, fontSize: 14, italic: true, color: "#666" }),
+          txt("Aria Noel", { y: 220, fontSize: 60, fontFamily: "Playfair Display", color: "#222", bold: true }),
+          stickerEl("divider", 120, 320, 360, 20),
+          txt("Saturday, August 9, 2026", { y: 380, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#333" }),
+          txt("at 9:30 in the morning", { y: 410, fontSize: 14, italic: true, color: "#888" }),
+          txt("St. Luke's Cathedral", { y: 490, fontSize: 22, fontFamily: "Playfair Display", color: "#222", bold: true }),
+          txt("500 Cathedral Way", { y: 520, fontSize: 14, color: "#444" }),
+          txt("Crestview, TX 75001", { y: 540, fontSize: 14, color: "#444" }),
+          stickerEl("divider", 120, 620, 360, 20),
+          txt("Andrew & Marie Bennett", { y: 670, fontSize: 14, color: "#444" }),
+          txt("invite you to share this blessed day", { y: 690, fontSize: 12, italic: true, color: "#888" }),
+        ]
+      },
+    ],
+
+    /* --------- ANGEL DREAMS --------- */
+    "angel-dreams": [
+      {
+        id: "ad-heavenly", name: "Heavenly Angel", theme: "angel-dreams",
+        background: { type: "gradient", value: "linear-gradient(135deg, #e8e0f0 0%, #ffffff 100%)" },
+        elements: [
+          stickerEl("angel", 240, 50, 120, 120),
+          txt("A Heavenly Celebration", { y: 200, fontSize: 22, fontFamily: "Cinzel", color: "#6b4f9b" }),
+          txt("the baptism of", { y: 240, fontSize: 14, italic: true, color: "#7a6a9a" }),
+          txt("Seraphina Joy", { y: 290, fontSize: 50, fontFamily: "Great Vibes", color: "#6b4f9b" }),
+          stickerEl("cherub", 260, 380, 80, 80),
+          txt("September 21, 2026", { y: 480, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#333" }),
+          txt("10:00 AM", { y: 510, fontSize: 14, italic: true, color: "#7a6a9a" }),
+          txt("Guardian Angels Church", { y: 570, fontSize: 20, fontFamily: "Cinzel", color: "#6b4f9b", bold: true }),
+          txt("333 Angelica Lane, Celestia", { y: 600, fontSize: 14, color: "#333" }),
+          stickerEl("dove", 260, 660, 80, 60),
+          txt("RSVP · (555) 345-6789", { y: 720, fontSize: 13, color: "#7a6a9a" }),
+        ]
+      },
+      {
+        id: "ad-dream", name: "Dreamland Angel", theme: "angel-dreams",
+        background: { type: "gradient", value: "linear-gradient(180deg, #ffffff 0%, #e8e0f0 100%)" },
+        elements: [
+          stickerEl("dove", 240, 60, 120, 80),
+          txt("Angel Dreams", { y: 180, fontSize: 26, fontFamily: "Cinzel", color: "#6b4f9b" }),
+          txt("Baptism of", { y: 220, fontSize: 14, italic: true, color: "#7a6a9a" }),
+          txt("Gabriel Sky", { y: 270, fontSize: 56, fontFamily: "Great Vibes", color: "#6b4f9b" }),
+          stickerEl("angel", 240, 370, 120, 120),
+          txt("October 12, 2026 · 11:30 AM", { y: 520, fontSize: 17, color: "#333" }),
+          txt("Chapel of the Angels", { y: 560, fontSize: 20, fontFamily: "Cinzel", color: "#6b4f9b", bold: true }),
+          txt("77 Heavenly Drive, Aurora", { y: 590, fontSize: 14, color: "#333" }),
+          stickerEl("sparkle", 200, 660, 60, 60),
+          stickerEl("sparkle", 340, 660, 60, 60),
+          txt("Blessed by family & friends", { y: 720, fontSize: 13, italic: true, color: "#7a6a9a" }),
+        ]
+      },
+      {
+        id: "ad-blessing", name: "Angelic Blessing", theme: "angel-dreams",
+        background: { type: "color", value: "#f5eff7" },
+        elements: [
+          stickerEl("cherub", 240, 50, 120, 100),
+          txt("An Angelic Blessing", { y: 180, fontSize: 22, fontFamily: "Cinzel", color: "#6b4f9b" }),
+          txt("We invite you to celebrate the baptism of", { y: 220, fontSize: 13, italic: true, color: "#7a6a9a" }),
+          txt("Evangeline Hope", { y: 280, fontSize: 48, fontFamily: "Great Vibes", color: "#6b4f9b" }),
+          stickerEl("dove-olive", 240, 380, 120, 100),
+          txt("November 2, 2026", { y: 510, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#333" }),
+          txt("at 10 in the morning", { y: 540, fontSize: 14, italic: true, color: "#7a6a9a" }),
+          txt("St. Michael's Church", { y: 600, fontSize: 20, fontFamily: "Cinzel", color: "#6b4f9b", bold: true }),
+          txt("450 Guardian Way", { y: 630, fontSize: 14, color: "#333" }),
+          txt("Seraphim, MN 55401", { y: 650, fontSize: 14, color: "#333" }),
+        ]
+      },
+    ],
+
+    /* --------- CLASSIC (general) --------- */
+    "classic": [
+      {
+        id: "c-traditional", name: "Traditional", theme: "classic",
+        background: { type: "color", value: "#ffffff" },
+        elements: [
+          stickerEl("border-rect", 20, 20, 560, 760),
+          txt("BAPTISM", { y: 90, fontSize: 24, fontFamily: "Cinzel", color: "#222", bold: true }),
+          stickerEl("divider", 150, 140, 300, 20),
+          txt("Mr. & Mrs. Jonathan Pierce", { y: 190, fontSize: 15, color: "#444" }),
+          txt("request the honour of your presence at the baptism of their daughter", { y: 230, fontSize: 13, italic: true, color: "#666" }),
+          txt("Charlotte Anne", { y: 290, fontSize: 44, fontFamily: "Playfair Display", color: "#222", bold: true }),
+          txt("on Saturday, the seventh of June", { y: 380, fontSize: 16, color: "#333" }),
+          txt("two thousand and twenty-six", { y: 410, fontSize: 14, italic: true, color: "#666" }),
+          txt("at half past ten", { y: 440, fontSize: 14, italic: true, color: "#666" }),
+          txt("St. John the Baptist Church", { y: 510, fontSize: 20, fontFamily: "Cinzel", color: "#222", bold: true }),
+          txt("90 Trinity Avenue", { y: 540, fontSize: 14, color: "#333" }),
+          txt("Westfield, MA 01085", { y: 560, fontSize: 14, color: "#333" }),
+          stickerEl("divider", 150, 620, 300, 20),
+          txt("Reception immediately following", { y: 670, fontSize: 13, italic: true, color: "#666" }),
+        ]
+      },
+      {
+        id: "c-formal", name: "Formal Classic", theme: "classic",
+        background: { type: "color", value: "#faf8f5" },
+        elements: [
+          stickerEl("frame-corner", 20, 20, 80, 80),
+          stickerEl("frame-corner", 500, 700, 80, 80),
+          txt("— The Sacrament of Baptism —", { y: 110, fontSize: 16, fontFamily: "Cormorant Garamond", color: "#666", italic: true }),
+          txt("Theodore James", { y: 200, fontSize: 50, fontFamily: "Playfair Display", color: "#222", bold: true }),
+          stickerEl("cross-plain", 260, 290, 80, 100),
+          txt("Sunday, July 13, 2026", { y: 420, fontSize: 17, color: "#333" }),
+          txt("at eleven o'clock", { y: 450, fontSize: 14, italic: true, color: "#666" }),
+          txt("Holy Family Parish", { y: 510, fontSize: 20, fontFamily: "Cinzel", color: "#222", bold: true }),
+          txt("110 Heritage Street", { y: 540, fontSize: 14, color: "#333" }),
+          txt("Fairhaven, OH 45103", { y: 560, fontSize: 14, color: "#333" }),
+          stickerEl("divider", 150, 620, 300, 20),
+          txt("Hosted by the Mason Family", { y: 670, fontSize: 13, color: "#666" }),
+        ]
+      },
+      {
+        id: "c-heritage", name: "Heritage", theme: "classic",
+        background: { type: "color", value: "#fffef9" },
+        elements: [
+          stickerEl("border-rect", 30, 30, 540, 740),
+          txt("In Remembrance of Faith", { y: 110, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#666", italic: true }),
+          txt("Eleanor Victoria", { y: 220, fontSize: 54, fontFamily: "Playfair Display", color: "#222", bold: true }),
+          stickerEl("divider", 150, 320, 300, 20),
+          txt("Baptized on", { y: 360, fontSize: 14, italic: true, color: "#666" }),
+          txt("August 24, 2026", { y: 390, fontSize: 20, fontFamily: "Cinzel", color: "#222" }),
+          txt("10:00 in the morning", { y: 420, fontSize: 14, italic: true, color: "#666" }),
+          txt("Cathedral of St. Peter", { y: 490, fontSize: 22, fontFamily: "Cinzel", color: "#222", bold: true }),
+          txt("65 Founders Way", { y: 520, fontSize: 14, color: "#333" }),
+          txt("Old Bridge, NJ 08857", { y: 540, fontSize: 14, color: "#333" }),
+          stickerEl("divider", 150, 600, 300, 20),
+          txt("Richard & Margaret Hale", { y: 650, fontSize: 15, color: "#333" }),
+          txt("and godparents George & Lydia Hale", { y: 680, fontSize: 12, italic: true, color: "#666" }),
+        ]
+      },
+    ],
+
+    /* --------- FLORAL (general) --------- */
+    "floral": [
+      {
+        id: "fl-garden", name: "Garden Party", theme: "floral",
+        background: { type: "gradient", value: "linear-gradient(135deg, #ffffff 0%, #f0f0e6 100%)" },
+        elements: [
+          stickerEl("flower-bloom", 30, 30, 90, 90),
+          stickerEl("flower-rose", 480, 680, 90, 90),
+          stickerEl("flower-leaf", 40, 680, 70, 70),
+          stickerEl("flower-leaf", 490, 30, 70, 70),
+          txt("A Garden of Blessings", { y: 150, fontSize: 22, fontFamily: "Cinzel", color: "#7faf6f" }),
+          txt("The baptism of", { y: 200, fontSize: 14, italic: true, color: "#4f7d3f" }),
+          txt("Violet Rose", { y: 260, fontSize: 56, fontFamily: "Great Vibes", color: "#d96f8e" }),
+          stickerEl("flower-rose", 260, 350, 80, 80),
+          txt("May 18, 2026 · 2:00 PM", { y: 460, fontSize: 17, fontFamily: "Cormorant Garamond", color: "#333" }),
+          txt("Botanical Gardens Chapel", { y: 510, fontSize: 20, fontFamily: "Cinzel", color: "#7faf6f", bold: true }),
+          txt("120 Garden Path, Roseville", { y: 540, fontSize: 14, color: "#333" }),
+          stickerEl("flower-branch", 100, 620, 400, 40),
+          txt("Refreshments in the garden to follow", { y: 680, fontSize: 13, italic: true, color: "#4f7d3f" }),
+        ]
+      },
+      {
+        id: "fl-blossom", name: "Blossom Trail", theme: "floral",
+        background: { type: "color", value: "#fafff7" },
+        elements: [
+          stickerEl("flower-branch", 20, 30, 560, 50),
+          stickerEl("flower-branch", 20, 720, 560, 50),
+          txt("Blossom Trail", { y: 130, fontSize: 24, fontFamily: "Cinzel", color: "#7faf6f" }),
+          txt("Baptism of our darling", { y: 180, fontSize: 14, italic: true, color: "#4f7d3f" }),
+          txt("Hazel Bloom", { y: 240, fontSize: 60, fontFamily: "Great Vibes", color: "#d96f8e" }),
+          stickerEl("flower-bloom", 250, 340, 100, 100),
+          stickerEl("flower-leaf", 180, 350, 60, 60),
+          stickerEl("flower-leaf", 360, 350, 60, 60),
+          txt("June 7, 2026 · 10:30 AM", { y: 480, fontSize: 17, color: "#333" }),
+          txt("St. Francis Garden Church", { y: 530, fontSize: 19, fontFamily: "Cinzel", color: "#7faf6f", bold: true }),
+          txt("77 Bloomfield Road", { y: 560, fontSize: 14, color: "#333" }),
+          txt("Floraville, CA 94025", { y: 580, fontSize: 14, color: "#333" }),
+          txt("Garden reception follows", { y: 640, fontSize: 13, italic: true, color: "#4f7d3f" }),
+        ]
+      },
+      {
+        id: "fl-tulip", name: "Tulip & Lily", theme: "floral",
+        background: { type: "gradient", value: "linear-gradient(180deg, #f0f0e6 0%, #ffffff 100%)" },
+        elements: [
+          stickerEl("flower-leaf", 30, 30, 80, 80),
+          stickerEl("flower-rose", 490, 690, 80, 80),
+          txt("Tulip & Lily", { y: 130, fontSize: 24, fontFamily: "Cinzel", color: "#d96f8e" }),
+          txt("A blessed baptism ceremony for", { y: 180, fontSize: 13, italic: true, color: "#7a4a5a" }),
+          txt("Poppy Skye", { y: 240, fontSize: 60, fontFamily: "Great Vibes", color: "#d96f8e" }),
+          stickerEl("flower-bloom", 250, 340, 100, 100),
+          txt("July 27, 2026", { y: 480, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#333" }),
+          txt("at 11 o'clock", { y: 510, fontSize: 14, italic: true, color: "#7a4a5a" }),
+          txt("Lily Pond Chapel", { y: 570, fontSize: 20, fontFamily: "Cinzel", color: "#d96f8e", bold: true }),
+          txt("33 Water Lily Way", { y: 600, fontSize: 14, color: "#333" }),
+          txt("Petaluma, CA 94952", { y: 620, fontSize: 14, color: "#333" }),
+        ]
+      },
+    ],
+
+    /* --------- CROSS (general) --------- */
+    "cross": [
+      {
+        id: "cr-faith", name: "Faith & Cross", theme: "cross",
+        background: { type: "color", value: "#ffffff" },
+        elements: [
+          stickerEl("cross-ornate", 260, 80, 80, 100),
+          txt("In Faith We Gather", { y: 220, fontSize: 22, fontFamily: "Cinzel", color: "#333", bold: true }),
+          txt("Baptism of", { y: 270, fontSize: 14, italic: true, color: "#666" }),
+          txt("Matthew Luke", { y: 320, fontSize: 48, fontFamily: "Playfair Display", color: "#222", bold: true }),
+          stickerEl("divider", 150, 410, 300, 20),
+          txt("June 29, 2026 · 10:00 AM", { y: 460, fontSize: 17, color: "#333" }),
+          txt("Holy Cross Parish", { y: 510, fontSize: 20, fontFamily: "Cinzel", color: "#333", bold: true }),
+          txt("180 Cross Street", { y: 540, fontSize: 14, color: "#333" }),
+          txt("Creston, IA 50801", { y: 560, fontSize: 14, color: "#333" }),
+          stickerEl("cross-celtic", 260, 620, 80, 100),
+          txt("Peter & Anne Walsh · hosts", { y: 730, fontSize: 13, color: "#666" }),
+        ]
+      },
+      {
+        id: "cr-blessed", name: "Blessed Cross", theme: "cross",
+        background: { type: "gradient", value: "linear-gradient(180deg, #ffffff 0%, #f5e6c8 100%)" },
+        elements: [
+          stickerEl("cross-plain", 270, 60, 60, 90),
+          txt("— A Blessed Day —", { y: 180, fontSize: 16, fontFamily: "Cormorant Garamond", color: "#8B6914", italic: true }),
+          txt("Lucas Mark", { y: 250, fontSize: 50, fontFamily: "Playfair Display", color: "#222", bold: true }),
+          stickerEl("cross-ornate", 270, 340, 60, 80),
+          txt("July 19, 2026", { y: 460, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#333" }),
+          txt("11:00 AM", { y: 490, fontSize: 14, italic: true, color: "#8B6914" }),
+          txt("Sacred Cross Church", { y: 540, fontSize: 20, fontFamily: "Cinzel", color: "#8B6914", bold: true }),
+          txt("42 Calvary Road", { y: 570, fontSize: 14, color: "#333" }),
+          txt("Crossfield, TN 37011", { y: 590, fontSize: 14, color: "#333" }),
+          stickerEl("divider", 150, 630, 300, 20),
+          txt("Celebrate with us after the service", { y: 680, fontSize: 13, italic: true, color: "#8B6914" }),
+        ]
+      },
+      {
+        id: "cr-celtic", name: "Celtic Cross", theme: "cross",
+        background: { type: "color", value: "#f7f5f1" },
+        elements: [
+          stickerEl("cross-celtic", 240, 60, 120, 130),
+          txt("Celtic Blessing", { y: 220, fontSize: 22, fontFamily: "Cinzel", color: "#6b4f9b" }),
+          txt("Baptism of", { y: 270, fontSize: 14, italic: true, color: "#7a6a9a" }),
+          txt("Fiona Maeve", { y: 320, fontSize: 48, fontFamily: "Great Vibes", color: "#6b4f9b" }),
+          stickerEl("divider", 150, 410, 300, 20),
+          txt("August 8, 2026 · 9:30 AM", { y: 460, fontSize: 17, color: "#333" }),
+          txt("St. Brigid's Church", { y: 510, fontSize: 20, fontFamily: "Cinzel", color: "#6b4f9b", bold: true }),
+          txt("25 Shamrock Lane", { y: 540, fontSize: 14, color: "#333" }),
+          txt("Shamrock Hills, PA 19107", { y: 560, fontSize: 14, color: "#333" }),
+          stickerEl("cross-celtic", 270, 620, 60, 80),
+          txt("— celebrate with the Doyle family —", { y: 720, fontSize: 12, italic: true, color: "#7a6a9a" }),
+        ]
+      },
+    ],
+
+    /* --------- ANGEL (general) --------- */
+    "angel": [
+      {
+        id: "an-guardian", name: "Guardian Angel", theme: "angel",
+        background: { type: "gradient", value: "linear-gradient(180deg, #ffffff 0%, #e8e0f0 100%)" },
+        elements: [
+          stickerEl("angel", 240, 60, 120, 120),
+          txt("Guardian Angel", { y: 210, fontSize: 24, fontFamily: "Cinzel", color: "#6b4f9b" }),
+          txt("baptism of our little angel", { y: 250, fontSize: 14, italic: true, color: "#7a6a9a" }),
+          txt("Aria Belle", { y: 300, fontSize: 56, fontFamily: "Great Vibes", color: "#6b4f9b" }),
+          stickerEl("cherub", 260, 400, 80, 80),
+          txt("September 14, 2026 · 10:30 AM", { y: 510, fontSize: 17, color: "#333" }),
+          txt("Angel Guardian Church", { y: 560, fontSize: 20, fontFamily: "Cinzel", color: "#6b4f9b", bold: true }),
+          txt("88 Angel Street", { y: 590, fontSize: 14, color: "#333" }),
+          txt("Aurora, CO 80010", { y: 610, fontSize: 14, color: "#333" }),
+          stickerEl("dove", 260, 670, 80, 60),
+          txt("Heavenly reception to follow", { y: 730, fontSize: 13, italic: true, color: "#7a6a9a" }),
+        ]
+      },
+      {
+        id: "an-little", name: "Little Angel", theme: "angel",
+        background: { type: "color", value: "#f5eff7" },
+        elements: [
+          stickerEl("cherub", 240, 60, 120, 100),
+          txt("Our Little Angel", { y: 190, fontSize: 24, fontFamily: "Cinzel", color: "#6b4f9b" }),
+          txt("is being baptized", { y: 230, fontSize: 14, italic: true, color: "#7a6a9a" }),
+          txt("Eli Samuel", { y: 280, fontSize: 52, fontFamily: "Playfair Display", color: "#222", bold: true }),
+          stickerEl("angel", 240, 370, 120, 120),
+          txt("October 5, 2026", { y: 520, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#333" }),
+          txt("11:00 AM", { y: 550, fontSize: 14, italic: true, color: "#7a6a9a" }),
+          txt("St. Raphael's Church", { y: 600, fontSize: 20, fontFamily: "Cinzel", color: "#6b4f9b", bold: true }),
+          txt("66 Raphael Road", { y: 630, fontSize: 14, color: "#333" }),
+          txt("Angel Falls, MI 48001", { y: 650, fontSize: 14, color: "#333" }),
+        ]
+      },
+      {
+        id: "an-celestial", name: "Celestial", theme: "angel",
+        background: { type: "gradient", value: "linear-gradient(135deg, #e8e0f0 0%, #ffffff 50%, #e8e0f0 100%)" },
+        elements: [
+          stickerEl("dove-olive", 240, 60, 120, 100),
+          txt("— A Celestial Day —", { y: 200, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#6b4f9b", italic: true }),
+          txt("Celeste Aurora", { y: 270, fontSize: 50, fontFamily: "Great Vibes", color: "#6b4f9b" }),
+          stickerEl("angel", 240, 360, 120, 120),
+          stickerEl("sparkle", 180, 380, 50, 50),
+          stickerEl("sparkle", 380, 380, 50, 50),
+          txt("November 11, 2026 · 10:00 AM", { y: 510, fontSize: 17, color: "#333" }),
+          txt("Holy Angels Cathedral", { y: 560, fontSize: 20, fontFamily: "Cinzel", color: "#6b4f9b", bold: true }),
+          txt("111 Celestial Way", { y: 590, fontSize: 14, color: "#333" }),
+          txt("Star City, AZ 85001", { y: 610, fontSize: 14, color: "#333" }),
+          txt("Join us for a blessed celebration", { y: 670, fontSize: 13, italic: true, color: "#7a6a9a" }),
+        ]
+      },
+    ],
+
+    /* --------- WHITE GOLD (general) --------- */
+    "white-gold": [
+      {
+        id: "wg-pearl", name: "Pearl & Gold", theme: "white-gold",
+        background: { type: "color", value: "#ffffff" },
+        elements: [
+          stickerEl("border-rect", 25, 25, 550, 750),
+          stickerEl("frame-corner", 30, 30, 80, 80),
+          stickerEl("frame-corner", 490, 690, 80, 80),
+          txt("BAPTISM", { y: 100, fontSize: 22, fontFamily: "Cinzel", color: "#d4af37", bold: true }),
+          stickerEl("divider", 150, 150, 300, 20),
+          txt("Olivia Pearl", { y: 220, fontSize: 50, fontFamily: "Playfair Display", color: "#8B6914", bold: true }),
+          stickerEl("sparkle", 240, 320, 50, 50),
+          stickerEl("sparkle", 320, 320, 50, 50),
+          txt("June 21, 2026 · 11:00 AM", { y: 400, fontSize: 17, fontFamily: "Cormorant Garamond", color: "#333" }),
+          txt("Pearl Memorial Chapel", { y: 450, fontSize: 20, fontFamily: "Cinzel", color: "#d4af37", bold: true }),
+          txt("125 Pearl Street", { y: 480, fontSize: 14, color: "#333" }),
+          txt("Goldfield, NV 89013", { y: 500, fontSize: 14, color: "#333" }),
+          stickerEl("divider", 150, 560, 300, 20),
+          txt("Hosted by Henry & Pearl Vance", { y: 610, fontSize: 14, color: "#333" }),
+          txt("Reception in the gold parlor", { y: 640, fontSize: 12, italic: true, color: "#8B6914" }),
+        ]
+      },
+      {
+        id: "wg-luxe", name: "Luxe White Gold", theme: "white-gold",
+        background: { type: "gradient", value: "linear-gradient(135deg, #ffffff 0%, #f7e7c8 100%)" },
+        elements: [
+          stickerEl("frame-corner", 30, 30, 90, 90),
+          stickerEl("frame-corner", 480, 30, 90, 90),
+          stickerEl("frame-corner", 30, 680, 90, 90),
+          stickerEl("frame-corner", 480, 680, 90, 90),
+          txt("A Luxe Celebration", { y: 130, fontSize: 20, fontFamily: "Cinzel", color: "#d4af37" }),
+          txt("Baptism of", { y: 170, fontSize: 14, italic: true, color: "#8B6914" }),
+          txt("Sebastian Cole", { y: 220, fontSize: 48, fontFamily: "Playfair Display", color: "#8B6914", bold: true }),
+          stickerEl("sparkle", 200, 320, 60, 60),
+          stickerEl("sparkle", 340, 320, 60, 60),
+          txt("July 26, 2026 · 10:30 AM", { y: 410, fontSize: 17, color: "#333" }),
+          txt("Grand Boulevard Church", { y: 460, fontSize: 20, fontFamily: "Cinzel", color: "#d4af37", bold: true }),
+          txt("500 Grand Boulevard", { y: 490, fontSize: 14, color: "#333" }),
+          txt("Lakeshore, CA 94101", { y: 510, fontSize: 14, color: "#333" }),
+          stickerEl("divider", 150, 580, 300, 20),
+          txt("Marcus & Vivian Cole · hosts", { y: 630, fontSize: 13, color: "#8B6914" }),
+        ]
+      },
+      {
+        id: "wg-regal", name: "Regal White Gold", theme: "white-gold",
+        background: { type: "color", value: "#fffef9" },
+        elements: [
+          stickerEl("border-rect", 20, 20, 560, 760),
+          stickerEl("wreath", 220, 60, 160, 160),
+          txt("BAPTISM", { y: 140, fontSize: 24, fontFamily: "Cinzel", color: "#d4af37", bold: true }),
+          txt("of our beloved", { y: 250, fontSize: 14, italic: true, color: "#8B6914" }),
+          txt("Victoria Anne", { y: 300, fontSize: 52, fontFamily: "Great Vibes", color: "#8B6914" }),
+          stickerEl("divider", 150, 390, 300, 20),
+          txt("August 16, 2026 · 10:00 AM", { y: 440, fontSize: 17, color: "#333" }),
+          txt("Royal Chapel of Grace", { y: 490, fontSize: 20, fontFamily: "Cinzel", color: "#d4af37", bold: true }),
+          txt("200 Crown Avenue", { y: 520, fontSize: 14, color: "#333" }),
+          txt("Regal Heights, FL 33101", { y: 540, fontSize: 14, color: "#333" }),
+          stickerEl("divider", 150, 600, 300, 20),
+          txt("— Celebrate with the Crown family —", { y: 650, fontSize: 13, italic: true, color: "#8B6914" }),
+          txt("Reception in the hall of gold", { y: 690, fontSize: 12, italic: true, color: "#8B6914" }),
+        ]
+      },
+    ],
+
+    /* --------- ELEGANT (general) --------- */
+    "elegant": [
+      {
+        id: "el-sophisticate", name: "Sophisticate", theme: "elegant",
+        background: { type: "color", value: "#ffffff" },
+        elements: [
+          stickerEl("border-rect", 30, 30, 540, 740),
+          txt("An Elegant Celebration", { y: 110, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#333", italic: true }),
+          txt("of", { y: 150, fontSize: 12, italic: true, color: "#888" }),
+          txt("Alexander James", { y: 200, fontSize: 48, fontFamily: "Playfair Display", color: "#222", bold: true }),
+          stickerEl("divider", 130, 290, 340, 20),
+          txt("Baptized", { y: 340, fontSize: 13, italic: true, color: "#888" }),
+          txt("Sunday, June 8, 2026", { y: 370, fontSize: 18, fontFamily: "Cormorant Garamond", color: "#333" }),
+          txt("at 11:30 in the morning", { y: 400, fontSize: 13, italic: true, color: "#888" }),
+          txt("St. Andrew's Cathedral", { y: 470, fontSize: 22, fontFamily: "Playfair Display", color: "#222", bold: true }),
+          txt("85 Cathedral Square", { y: 500, fontSize: 14, color: "#333" }),
+          txt("Elegant Hills, CT 06101", { y: 520, fontSize: 14, color: "#333" }),
+          stickerEl("divider", 130, 600, 340, 20),
+          txt("Black tie reception to follow", { y: 650, fontSize: 13, italic: true, color: "#888" }),
+          txt("Hosted by the Sterling Family", { y: 690, fontSize: 13, color: "#888" }),
+        ]
+      },
+      {
+        id: "el-refined", name: "Refined Elegance", theme: "elegant",
+        background: { type: "gradient", value: "linear-gradient(180deg, #ffffff 0%, #faf8f5 100%)" },
+        elements: [
+          stickerEl("frame-corner", 30, 30, 80, 80),
+          stickerEl("frame-corner", 490, 690, 80, 80),
+          txt("Refined Elegance", { y: 130, fontSize: 22, fontFamily: "Cinzel", color: "#333" }),
+          txt("— the baptism of —", { y: 170, fontSize: 13, italic: true, color: "#888" }),
+          txt("Penelope Grace", { y: 230, fontSize: 50, fontFamily: "Great Vibes", color: "#444" }),
+          stickerEl("divider", 130, 320, 340, 20),
+          txt("July 19, 2026", { y: 380, fontSize: 20, fontFamily: "Cormorant Garamond", color: "#333" }),
+          txt("10:00 AM · by invitation", { y: 410, fontSize: 13, italic: true, color: "#888" }),
+          txt("The Grand Hall Chapel", { y: 480, fontSize: 22, fontFamily: "Playfair Display", color: "#222", bold: true }),
+          txt("1 Grand Plaza", { y: 510, fontSize: 14, color: "#333" }),
+          txt("Sterling, VA 20166", { y: 530, fontSize: 14, color: "#333" }),
+          stickerEl("divider", 130, 600, 340, 20),
+          txt("— Charles & Helena Sterling —", { y: 650, fontSize: 14, color: "#333" }),
+          txt("Champagne reception to follow", { y: 690, fontSize: 12, italic: true, color: "#888" }),
+        ]
+      },
+      {
+        id: "el-majestic", name: "Majestic", theme: "elegant",
+        background: { type: "color", value: "#faf8f5" },
+        elements: [
+          stickerEl("border-rect", 25, 25, 550, 750),
+          stickerEl("wreath", 220, 80, 160, 160),
+          txt("Majestic Faith", { y: 260, fontSize: 20, fontFamily: "Cormorant Garamond", color: "#333", italic: true }),
+          txt("Benjamin Cole", { y: 320, fontSize: 50, fontFamily: "Playfair Display", color: "#222", bold: true }),
+          stickerEl("divider", 150, 400, 300, 20),
+          txt("August 30, 2026 · 10:30 AM", { y: 450, fontSize: 17, color: "#333" }),
+          txt("Majestic Cathedral of St. Paul", { y: 510, fontSize: 20, fontFamily: "Cinzel", color: "#222", bold: true }),
+          txt("40 Majesty Lane", { y: 540, fontSize: 14, color: "#333" }),
+          txt("Grandview, MD 21201", { y: 560, fontSize: 14, color: "#333" }),
+          stickerEl("divider", 150, 620, 300, 20),
+          txt("— Hosted by the Hartwell family —", { y: 670, fontSize: 13, italic: true, color: "#888" }),
+          txt("Cocktail reception to follow", { y: 710, fontSize: 12, italic: true, color: "#888" }),
+        ]
+      },
+    ],
+  };
+
+  /* =====================================================
+     4. STATE
+     ===================================================== */
+  const state = {
+    currentView: "create",
+    selectedTheme: null,
+    selectedTemplate: null,
+    elements: [],       // array of element objects
+    selectedId: null,   // id of selected element
+    nextId: 1,
+    background: { type: "color", value: "#ffffff" },
+    history: [],
+    historyIndex: -1,
+    isInteracting: false,
+  };
+
+  /* =====================================================
+     5. UTILITIES
+     ===================================================== */
+  function $(sel) { return document.querySelector(sel); }
+  function $all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function toast(msg, kind) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.className = "toast show" + (kind ? " " + kind : "");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => { t.className = "toast"; }, 2200);
+  }
+  function deepClone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  /* =====================================================
+     6. VIEW NAVIGATION
+     ===================================================== */
+  function showView(name) {
+    $all(".view").forEach(v => v.classList.remove("active"));
+    const v = $("#view-" + name);
+    if (v) v.classList.add("active");
+    state.currentView = name;
+    window.scrollTo(0, 0);
+  }
+
+  /* =====================================================
+     7. TEMPLATE SELECTION
+     ===================================================== */
+  function openTheme(themeKey) {
+    state.selectedTheme = themeKey;
+    $("#selected-theme-name").textContent = THEME_LABELS[themeKey] || themeKey;
+    renderTemplatesGrid(themeKey);
+    showView("templates");
+  }
+
+  function renderTemplatesGrid(themeKey) {
+    const grid = $("#templates-grid");
+    grid.innerHTML = "";
+    const list = TEMPLATES[themeKey] || [];
+    if (!list.length) {
+      grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#888;">No templates available for this theme yet.</p>';
+      return;
+    }
+    list.forEach(tpl => {
+      const card = document.createElement("div");
+      card.className = "template-card";
+      card.innerHTML =
+        '<div class="template-preview">' +
+          buildPreviewHTML(tpl) +
+        '</div>' +
+        '<div class="template-info">' +
+          '<div class="name">' + tpl.name + '</div>' +
+          '<div class="meta">Theme: ' + (THEME_LABELS[tpl.theme] || tpl.theme) + '</div>' +
+          '<button class="primary-btn choose-btn" data-template="' + tpl.id + '" data-theme="' + themeKey + '">Choose</button>' +
+        '</div>';
+      grid.appendChild(card);
+    });
+    // attach handlers
+    $all(".choose-btn", grid).forEach(btn => {
+      btn.addEventListener("click", function () {
+        const tid = this.getAttribute("data-template");
+        const th = this.getAttribute("data-theme");
+        openEditor(th, tid);
+      });
+    });
+  }
+
+  // Build a static, scaled preview of the template
+  function buildPreviewHTML(tpl) {
+    const wrap = document.createElement("div");
+    wrap.className = "preview-canvas";
+    if (tpl.background.type === "color") {
+      wrap.style.background = tpl.background.value;
+    } else if (tpl.background.type === "gradient") {
+      wrap.style.background = tpl.background.value;
+    } else if (tpl.background.type === "image") {
+      wrap.style.backgroundImage = "url(" + tpl.background.value + ")";
+      wrap.style.backgroundSize = "cover";
+      wrap.style.backgroundPosition = "center";
+    }
+    // We'll render elements statically using absolute positioning, scaled
+    const inner = document.createElement("div");
+    inner.style.position = "absolute";
+    inner.style.inset = "0";
+    tpl.elements.forEach(el => {
+      const node = renderElementStatic(el);
+      if (node) inner.appendChild(node);
+    });
+    wrap.style.position = "relative";
+    wrap.appendChild(inner);
+    return wrap.outerHTML;
+  }
+
+  function renderElementStatic(el) {
+    const node = document.createElement("div");
+    node.style.position = "absolute";
+    // Scale: preview is ~ 280px wide vs canvas 600px
+    const scale = 0.46;
+    node.style.left = (el.x * scale) + "px";
+    node.style.top = (el.y * scale) + "px";
+    node.style.width = (el.width * scale) + "px";
+    node.style.height = (el.height * scale) + "px";
+    node.style.transform = "rotate(" + (el.rotation || 0) + "deg)";
+    node.style.opacity = (el.opacity != null ? el.opacity / 100 : 1);
+    node.style.display = "flex";
+    node.style.alignItems = "center";
+    node.style.justifyContent = "center";
+
+    if (el.type === "text") {
+      const t = document.createElement("div");
+      t.textContent = el.content;
+      t.style.fontSize = (el.fontSize * scale) + "px";
+      t.style.fontFamily = el.fontFamily;
+      t.style.color = el.color;
+      t.style.fontWeight = el.bold ? "bold" : "normal";
+      t.style.fontStyle = el.italic ? "italic" : "normal";
+      t.style.textDecoration = el.underline ? "underline" : "none";
+      t.style.textAlign = el.align || "center";
+      t.style.width = "100%";
+      t.style.lineHeight = "1.2";
+      t.style.wordBreak = "break-word";
+      node.appendChild(t);
+    } else if (el.type === "sticker") {
+      node.innerHTML = el.content || "";
+    } else if (el.type === "image") {
+      const img = document.createElement("img");
+      img.src = el.src;
+      img.style.width = "100%";
+      img.style.height = "100%";
+      img.style.objectFit = "contain";
+      node.appendChild(img);
+    }
+    return node;
+  }
+
+  /* =====================================================
+     8. EDITOR OPEN
+     ===================================================== */
+  function openEditor(themeKey, templateId) {
+    const list = TEMPLATES[themeKey] || [];
+    const tpl = list.find(t => t.id === templateId);
+    if (!tpl) { toast("Template not found", "error"); return; }
+
+    state.selectedTheme = themeKey;
+    state.selectedTemplate = tpl;
+    state.elements = deepClone(tpl.elements).map(el => {
+      el.id = state.nextId++;
+      return el;
+    });
+    state.background = deepClone(tpl.background);
+    state.selectedId = null;
+    state.history = [];
+    state.historyIndex = -1;
+
+    $("#editor-template-name").textContent = tpl.name;
+    state.currentView = "editor"; // ensure saveState works for initial snapshot
+    applyBackground();
+    renderCanvas();
+    renderPropertiesPanel();
+    showView("editor");
+    // Save initial snapshot AFTER view is active
+    state.history = [];
+    state.historyIndex = -1;
+    saveState();
+    updateUndoRedoButtons();
+    toast("Loaded template: " + tpl.name, "success");
+  }
+
+  /* =====================================================
+     9. CANVAS RENDERING
+     ===================================================== */
+  function applyBackground() {
+    const bg = $("#canvas-bg");
+    const bgEl = state.background;
+    if (bgEl.type === "color") {
+      bg.style.background = bgEl.value;
+      bg.style.backgroundImage = "none";
+    } else if (bgEl.type === "gradient") {
+      bg.style.background = bgEl.value;
+      bg.style.backgroundImage = "none";
+    } else if (bgEl.type === "image") {
+      bg.style.backgroundImage = "url(" + bgEl.value + ")";
+      bg.style.backgroundSize = "cover";
+      bg.style.backgroundPosition = "center";
+      bg.style.backgroundColor = "#ffffff";
+    }
+    $("#bg-color").value = (bgEl.type === "color") ? bgEl.value : "#ffffff";
+  }
+
+  function renderCanvas() {
+    const container = $("#canvas-elements");
+    container.innerHTML = "";
+    state.elements.forEach(el => {
+      const node = createCanvasElement(el);
+      container.appendChild(node);
+    });
+  }
+
+  function createCanvasElement(el) {
+    const node = document.createElement("div");
+    node.className = "canvas-element";
+    node.setAttribute("data-id", el.id);
+    node.setAttribute("data-type", el.type);
+    node.style.left = el.x + "px";
+    node.style.top = el.y + "px";
+    node.style.width = el.width + "px";
+    node.style.height = el.height + "px";
+    node.style.transform = "rotate(" + (el.rotation || 0) + "deg)";
+    node.style.opacity = (el.opacity != null ? el.opacity / 100 : 1);
+    node.style.zIndex = state.elements.indexOf(el) + 1;
+
+    if (el.type === "text") {
+      const content = document.createElement("div");
+      content.className = "element-content";
+      content.textContent = el.content;
+      content.style.fontSize = el.fontSize + "px";
+      content.style.fontFamily = el.fontFamily;
+      content.style.color = el.color;
+      content.style.fontWeight = el.bold ? "bold" : "normal";
+      content.style.fontStyle = el.italic ? "italic" : "normal";
+      content.style.textDecoration = el.underline ? "underline" : "none";
+      content.style.textAlign = el.align || "center";
+      content.style.width = "100%";
+      content.style.height = "100%";
+      content.style.display = "flex";
+      content.style.alignItems = "center";
+      content.style.justifyContent = el.align === "left" ? "flex-start" : (el.align === "right" ? "flex-end" : "center");
+      content.style.lineHeight = "1.2";
+      content.style.wordBreak = "break-word";
+      content.style.overflow = "visible";
+      node.appendChild(content);
+    } else if (el.type === "sticker") {
+      const content = document.createElement("div");
+      content.className = "element-content";
+      content.innerHTML = el.content || "";
+      node.appendChild(content);
+    } else if (el.type === "image") {
+      const img = document.createElement("img");
+      img.src = el.src;
+      node.appendChild(img);
+    }
+
+    // Selection state
+    if (el.id === state.selectedId) {
+      node.classList.add("selected");
+      addHandles(node);
+    }
+
+    // Event listeners
+    node.addEventListener("mousedown", onElementMouseDown);
+    node.addEventListener("dblclick", onElementDoubleClick);
+
+    return node;
+  }
+
+  function addHandles(node) {
+    ["handle-tl", "handle-tr", "handle-bl", "handle-br", "handle-rotate"].forEach(cls => {
+      const h = document.createElement("div");
+      h.className = "handle " + cls;
+      h.setAttribute("data-handle", cls);
+      node.appendChild(h);
+    });
+  }
+
+  /* =====================================================
+     10. ELEMENT INTERACTIONS (drag, resize, rotate)
+     ===================================================== */
+  function onElementMouseDown(e) {
+    if (e.button !== 0) return;
+    const node = e.currentTarget;
+    const id = parseInt(node.getAttribute("data-id"), 10);
+    const handle = e.target.classList.contains("handle") ? e.target.getAttribute("data-handle") : null;
+
+    selectElement(id);
+    const el = state.elements.find(x => x.id === id);
+    if (!el) return;
+
+    if (handle === "handle-rotate") {
+      startRotate(e, el, node);
+    } else if (handle) {
+      startResize(e, el, node, handle);
+    } else {
+      // If editing text, don't start drag
+      if (node.classList.contains("editing")) return;
+      startDrag(e, el, node);
+    }
+    e.preventDefault();
+  }
+
+  function startDrag(e, el, node) {
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const startLeft = el.x;
+    const startTop = el.y;
+
+    function onMove(ev) {
+      el.x = Math.round(startLeft + (ev.clientX - startX));
+      el.y = Math.round(startTop + (ev.clientY - startY));
+      node.style.left = el.x + "px";
+      node.style.top = el.y + "px";
+      updatePropertiesPosition();
+    }
+    function onUp() {
+      document.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseup", onUp);
+      saveState();
+    }
+    document.addEventListener("mousemove", onMove);
+    document.addEventListener("mouseup", onUp);
+  }
+
+  function startResize(e, el, node, handleClass) {
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const startW = el.width;
+    const startH = el.height;
+    const startLeft = el.x;
+    const startTop = el.y;
+    const aspect = el.type === "sticker" || el.type === "image";
+
+    function onMove(ev) {
+      const dx = ev.clientX - startX;
+      const dy = ev.clientY - startY;
+      let newW = startW, newH = startH, newX = startLeft, newY = startTop;
+
+      if (handleClass === "handle-br") {
+        newW = Math.max(20, startW + dx);
+        newH = Math.max(20, startH + dy);
+      } else if (handleClass === "handle-bl") {
+        newW = Math.max(20, startW - dx);
+        newH = Math.max(20, startH + dy);
+        newX = startLeft + (startW - newW);
+      } else if (handleClass === "handle-tr") {
+        newW = Math.max(20, startW + dx);
+        newH = Math.max(20, startH - dy);
+        newY = startTop + (startH - newH);
+      } else if (handleClass === "handle-tl") {
+        newW = Math.max(20, startW - dx);
+        newH = Math.max(20, startH - dy);
+        newX = startLeft + (startW - newW);
+        newY = startTop + (startH - newH);
+      }
+
+      if (aspect && ev.shiftKey === false) {
+        const ratio = startW / startH;
+        // Keep aspect ratio for stickers/images
+        if (Math.abs(dx) > Math.abs(dy)) {
+          newH = newW / ratio;
+          if (handleClass === "handle-tl" || handleClass === "handle-tr") newY = startTop + (startH - newH);
+        } else {
+          newW = newH * ratio;
+          if (handleClass === "handle-tl" || handleClass === "handle-bl") newX = startLeft + (startW - newW);
+        }
+      }
+
+      el.width = Math.round(newW);
+      el.height = Math.round(newH);
+      el.x = Math.round(newX);
+      el.y = Math.round(newY);
+      node.style.width = el.width + "px";
+      node.style.height = el.height + "px";
+      node.style.left = el.x + "px";
+      node.style.top = el.y + "px";
+
+      // For text, auto-update font size proportionally if shift held
+      if (el.type === "text") {
+        // Optional: scale font with height
+        // const scale = el.height / startH;
+        // el.fontSize = Math.max(8, Math.round(24 * scale));
+      }
+      updatePropertiesSize();
+    }
+    function onUp() {
+      document.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseup", onUp);
+      saveState();
+    }
+    document.addEventListener("mousemove", onMove);
+    document.addEventListener("mouseup", onUp);
+  }
+
+  function startRotate(e, el, node) {
+    const rect = node.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const startAngle = Math.atan2(e.clientY - cy, e.clientX - cx);
+    const startRotation = el.rotation || 0;
+
+    function onMove(ev) {
+      const angle = Math.atan2(ev.clientY - cy, ev.clientX - cx);
+      const delta = (angle - startAngle) * 180 / Math.PI;
+      let newRot = Math.round(startRotation + delta);
+      // Normalize
+      while (newRot > 180) newRot -= 360;
+      while (newRot < -180) newRot += 360;
+      el.rotation = newRot;
+      node.style.transform = "rotate(" + newRot + "deg)";
+      const rotInput = $("#prop-rotation");
+      const rotVal = $("#prop-rotation-val");
+      if (rotInput) rotInput.value = newRot;
+      if (rotVal) rotVal.textContent = newRot;
+    }
+    function onUp() {
+      document.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseup", onUp);
+      saveState();
+    }
+    document.addEventListener("mousemove", onMove);
+    document.addEventListener("mouseup", onUp);
+  }
+
+  function onElementDoubleClick(e) {
+    const node = e.currentTarget;
+    const id = parseInt(node.getAttribute("data-id"), 10);
+    const el = state.elements.find(x => x.id === id);
+    if (!el || el.type !== "text") return;
+
+    node.classList.add("editing");
+    const content = node.querySelector(".element-content");
+    content.setAttribute("contenteditable", "true");
+    content.style.pointerEvents = "auto";
+    content.focus();
+    // Select all text
+    const range = document.createRange();
+    range.selectNodeContents(content);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+
+    function onBlur() {
+      content.removeAttribute("contenteditable");
+      content.style.pointerEvents = "";
+      node.classList.remove("editing");
+      el.content = content.textContent;
+      // Re-render to apply content cleanly
+      renderCanvas();
+      renderPropertiesPanel();
+      saveState();
+      content.removeEventListener("blur", onBlur);
+    }
+    content.addEventListener("blur", onBlur);
+    e.stopPropagation();
+  }
+
+  /* =====================================================
+     11. SELECTION
+     ===================================================== */
+  function selectElement(id) {
+    if (state.selectedId === id) return;
+    state.selectedId = id;
+    renderCanvas();
+    renderPropertiesPanel();
+  }
+  function deselectElement() {
+    if (state.selectedId == null) return;
+    state.selectedId = null;
+    renderCanvas();
+    renderPropertiesPanel();
+  }
+
+  // Click on canvas background to deselect
+  function initCanvasDeselect() {
+    const canvas = $("#canvas");
+    canvas.addEventListener("mousedown", function (e) {
+      if (e.target === canvas || e.target.id === "canvas-bg" || e.target.id === "canvas-elements") {
+        deselectElement();
+      }
+    });
+  }
+
+  /* =====================================================
+     12. PROPERTIES PANEL
+     ===================================================== */
+  function renderPropertiesPanel() {
+    const noSel = $("#no-selection");
+    const panel = $("#properties-panel");
+    if (state.selectedId == null) {
+      noSel.classList.remove("hidden");
+      panel.classList.add("hidden");
+      return;
+    }
+    const el = state.elements.find(x => x.id === state.selectedId);
+    if (!el) {
+      state.selectedId = null;
+      renderPropertiesPanel();
+      return;
+    }
+    noSel.classList.add("hidden");
+    panel.classList.remove("hidden");
+
+    if (el.type === "text") {
+      $("#prop-text").value = el.content || "";
+      $("#prop-text").disabled = false;
+      $("#prop-font-family").value = el.fontFamily;
+      $("#prop-font-family").disabled = false;
+      $("#prop-font-size").value = el.fontSize;
+      $("#prop-font-size-val").textContent = el.fontSize;
+      $("#prop-font-size").disabled = false;
+      $("#prop-bold").classList.toggle("active", !!el.bold);
+      $("#prop-italic").classList.toggle("active", !!el.italic);
+      $("#prop-underline").classList.toggle("active", !!el.underline);
+      $("#prop-text-color").value = el.color;
+      $all(".align-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-align") === (el.align || "center"));
+      });
+    } else {
+      // Non-text: disable text-specific controls
+      $("#prop-text").value = "";
+      $("#prop-text").disabled = true;
+      $("#prop-font-family").disabled = true;
+      $("#prop-font-size").disabled = true;
+      $("#prop-bold").classList.remove("active");
+      $("#prop-italic").classList.remove("active");
+      $("#prop-underline").classList.remove("active");
+      $all(".align-btn").forEach(b => b.classList.remove("active"));
+    }
+
+    $("#prop-x").value = el.x;
+    $("#prop-y").value = el.y;
+    $("#prop-w").value = el.width;
+    $("#prop-h").value = el.height;
+    $("#prop-rotation").value = el.rotation || 0;
+    $("#prop-rotation-val").textContent = el.rotation || 0;
+    $("#prop-opacity").value = el.opacity != null ? el.opacity : 100;
+    $("#prop-opacity-val").textContent = el.opacity != null ? el.opacity : 100;
+  }
+
+  function updatePropertiesPosition() {
+    if (state.selectedId == null) return;
+    const el = state.elements.find(x => x.id === state.selectedId);
+    if (!el) return;
+    $("#prop-x").value = el.x;
+    $("#prop-y").value = el.y;
+  }
+  function updatePropertiesSize() {
+    if (state.selectedId == null) return;
+    const el = state.elements.find(x => x.id === state.selectedId);
+    if (!el) return;
+    $("#prop-w").value = el.width;
+    $("#prop-h").value = el.height;
+  }
+
+  /* =====================================================
+     13. ADD ELEMENTS
+     ===================================================== */
+  const TEXT_PRESETS = {
+    title: { content: "Baptism Invitation", fontSize: 32, fontFamily: "Cinzel", bold: true, width: 480, height: 50 },
+    subtitle: { content: "With joy and love, we invite you to celebrate", fontSize: 16, fontFamily: "Cormorant Garamond", italic: true, width: 480, height: 30 },
+    body: { content: "We request the honour of your presence on this blessed occasion.", fontSize: 14, fontFamily: "Cormorant Garamond", width: 480, height: 30 },
+    name: { content: "Child's Name", fontSize: 48, fontFamily: "Great Vibes", width: 480, height: 60 },
+    date: { content: "Saturday, June 15, 2026 · 10:30 AM", fontSize: 18, fontFamily: "Cormorant Garamond", width: 480, height: 30 },
+    venue: { content: "St. Mary's Church, 42 Cathedral Avenue", fontSize: 16, fontFamily: "Cormorant Garamond", width: 480, height: 30 },
+  };
+
+  function addText(type) {
+    const preset = TEXT_PRESETS[type] || TEXT_PRESETS.body;
+    const el = Object.assign({
+      id: state.nextId++,
+      type: "text",
+      x: 60, y: 100 + state.elements.length * 10,
+      width: 480, height: 40,
+      color: "#333333",
+      bold: false, italic: false, underline: false,
+      align: "center",
+      rotation: 0, opacity: 100
+    }, preset);
+    state.elements.push(el);
+    renderCanvas();
+    selectElement(el.id);
+    saveState();
+    toast("Text added", "success");
+  }
+
+  function addSticker(stickerId) {
+    const s = STICKERS.find(st => st.id === stickerId);
+    if (!s) return;
+    const el = {
+      id: state.nextId++,
+      type: "sticker",
+      content: s.svg,
+      stickerId: stickerId,
+      x: 260, y: 360,
+      width: 80, height: 80,
+      rotation: 0, opacity: 100
+    };
+    state.elements.push(el);
+    renderCanvas();
+    selectElement(el.id);
+    saveState();
+    toast("Sticker added", "success");
+  }
+
+  function addImageFromFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      const el = {
+        id: state.nextId++,
+        type: "image",
+        src: e.target.result,
+        x: 180, y: 320,
+        width: 240, height: 200,
+        rotation: 0, opacity: 100
+      };
+      state.elements.push(el);
+      renderCanvas();
+      selectElement(el.id);
+      saveState();
+      toast("Image added", "success");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* =====================================================
+     14. DELETE & LAYER
+     ===================================================== */
+  function deleteSelected() {
+    if (state.selectedId == null) return;
+    const idx = state.elements.findIndex(x => x.id === state.selectedId);
+    if (idx < 0) return;
+    state.elements.splice(idx, 1);
+    state.selectedId = null;
+    renderCanvas();
+    renderPropertiesPanel();
+    saveState();
+    toast("Element deleted", "success");
+  }
+
+  function bringForward() {
+    if (state.selectedId == null) return;
+    const idx = state.elements.findIndex(x => x.id === state.selectedId);
+    if (idx < 0 || idx === state.elements.length - 1) return;
+    const tmp = state.elements[idx];
+    state.elements[idx] = state.elements[idx + 1];
+    state.elements[idx + 1] = tmp;
+    renderCanvas();
+    renderPropertiesPanel();
+    saveState();
+  }
+  function sendBackward() {
+    if (state.selectedId == null) return;
+    const idx = state.elements.findIndex(x => x.id === state.selectedId);
+    if (idx <= 0) return;
+    const tmp = state.elements[idx];
+    state.elements[idx] = state.elements[idx - 1];
+    state.elements[idx - 1] = tmp;
+    renderCanvas();
+    renderPropertiesPanel();
+    saveState();
+  }
+
+  /* =====================================================
+     15. BACKGROUND
+     ===================================================== */
+  function setBgColor(color) {
+    state.background = { type: "color", value: color };
+    applyBackground();
+    saveState();
+  }
+  function setBgPreset(value) {
+    if (value.startsWith("linear-gradient") || value.startsWith("radial-gradient")) {
+      state.background = { type: "gradient", value: value };
+    } else {
+      state.background = { type: "color", value: value };
+    }
+    applyBackground();
+    saveState();
+  }
+  function setBgImageFromFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      state.background = { type: "image", value: e.target.result };
+      applyBackground();
+      saveState();
+      toast("Background set", "success");
+    };
+    reader.readAsDataURL(file);
+  }
+  function removeBgImage() {
+    state.background = { type: "color", value: $("#bg-color").value || "#ffffff" };
+    applyBackground();
+    saveState();
+    toast("Background image removed", "success");
+  }
+
+  /* =====================================================
+     16. UNDO / REDO
+     ===================================================== */
+  function saveState() {
+    if (state.currentView !== "editor") return;
+    const snapshot = {
+      elements: deepClone(state.elements),
+      background: deepClone(state.background),
+      selectedId: state.selectedId,
+    };
+    state.history = state.history.slice(0, state.historyIndex + 1);
+    state.history.push(snapshot);
+    if (state.history.length > 60) {
+      state.history.shift();
+    } else {
+      state.historyIndex++;
+    }
+    updateUndoRedoButtons();
+  }
+
+  function restoreState(snap) {
+    state.elements = deepClone(snap.elements);
+    state.background = deepClone(snap.background);
+    state.selectedId = snap.selectedId;
+    applyBackground();
+    renderCanvas();
+    renderPropertiesPanel();
+  }
+
+  function undo() {
+    if (state.historyIndex <= 0) return;
+    state.historyIndex--;
+    restoreState(state.history[state.historyIndex]);
+    updateUndoRedoButtons();
+  }
+  function redo() {
+    if (state.historyIndex >= state.history.length - 1) return;
+    state.historyIndex++;
+    restoreState(state.history[state.historyIndex]);
+    updateUndoRedoButtons();
+  }
+  function updateUndoRedoButtons() {
+    $("#btn-undo").disabled = state.historyIndex <= 0;
+    $("#btn-redo").disabled = state.historyIndex >= state.history.length - 1;
+  }
+
+  /* =====================================================
+     17. EXPORT (Image + PDF)
+     ===================================================== */
+  function exportImage() {
+    // Deselect to hide handles
+    const prevSel = state.selectedId;
+    state.selectedId = null;
+    renderCanvas();
+
+    const canvas = $("#canvas");
+    toast("Generating image...", "");
+    html2canvas(canvas, {
+      backgroundColor: null,
+      scale: 2,
+      useCORS: true,
+      logging: false,
+    }).then(function (outCanvas) {
+      const link = document.createElement("a");
+      link.download = "baptism-invitation-" + Date.now() + ".png";
+      link.href = outCanvas.toDataURL("image/png");
+      link.click();
+      toast("Image downloaded", "success");
+      // Restore selection
+      state.selectedId = prevSel;
+      renderCanvas();
+    }).catch(function (err) {
+      console.error(err);
+      toast("Failed to generate image", "error");
+      state.selectedId = prevSel;
+      renderCanvas();
+    });
+  }
+
+  function exportPDF() {
+    const prevSel = state.selectedId;
+    state.selectedId = null;
+    renderCanvas();
+
+    const canvas = $("#canvas");
+    toast("Generating PDF...", "");
+    html2canvas(canvas, {
+      backgroundColor: null,
+      scale: 2,
+      useCORS: true,
+      logging: false,
+    }).then(function (outCanvas) {
+      const imgData = outCanvas.toDataURL("image/png");
+      const pdf = new jspdf.jsPDF({
+        orientation: "portrait",
+        unit: "px",
+        format: [canvas.offsetWidth, canvas.offsetHeight],
+      });
+      pdf.addImage(imgData, "PNG", 0, 0, canvas.offsetWidth, canvas.offsetHeight);
+      pdf.save("baptism-invitation-" + Date.now() + ".pdf");
+      toast("PDF downloaded", "success");
+      state.selectedId = prevSel;
+      renderCanvas();
+    }).catch(function (err) {
+      console.error(err);
+      toast("Failed to generate PDF", "error");
+      state.selectedId = prevSel;
+      renderCanvas();
+    });
+  }
+
+  /* =====================================================
+     18. PROPERTY CHANGES
+     ===================================================== */
+  function applyPropChange(prop, value) {
+    if (state.selectedId == null) return;
+    const el = state.elements.find(x => x.id === state.selectedId);
+    if (!el) return;
+    el[prop] = value;
+    renderCanvas();
+  }
+  function applyPropChangeDebounced(prop, value) {
+    applyPropChange(prop, value);
+    // Save state on input release handled separately
+  }
+
+  /* =====================================================
+     19. INITIALIZE LIBRARIES (stickers + bg presets)
+     ===================================================== */
+  function renderStickerLibrary() {
+    const lib = $("#sticker-library");
+    lib.innerHTML = "";
+    STICKERS.forEach(s => {
+      const item = document.createElement("div");
+      item.className = "sticker-item";
+      item.title = s.name;
+      item.innerHTML = s.svg;
+      item.addEventListener("click", () => addSticker(s.id));
+      lib.appendChild(item);
+    });
+  }
+
+  function renderBgPresets() {
+    const cont = $("#bg-presets");
+    cont.innerHTML = "";
+    // First solid colors
+    BG_PRESETS.forEach(p => {
+      const sw = document.createElement("div");
+      sw.className = "bg-preset";
+      sw.style.background = p.value;
+      sw.title = p.name;
+      sw.addEventListener("click", () => setBgPreset(p.value));
+      cont.appendChild(sw);
+    });
+    // Then gradients
+    BG_GRADIENTS.forEach(g => {
+      const sw = document.createElement("div");
+      sw.className = "bg-preset";
+      sw.style.background = g;
+      sw.title = "Gradient";
+      sw.addEventListener("click", () => setBgPreset(g));
+      cont.appendChild(sw);
+    });
+  }
+
+  /* =====================================================
+     20. EVENT WIRING
+     ===================================================== */
+  function init() {
+    // Sticker + bg libraries
+    renderStickerLibrary();
+    renderBgPresets();
+
+    // Theme buttons (Create Invitation)
+    $all(".theme-card").forEach(btn => {
+      btn.addEventListener("click", function () {
+        const theme = this.getAttribute("data-theme");
+        openTheme(theme);
+      });
+    });
+
+    // Back buttons
+    $("#back-to-create").addEventListener("click", () => showView("create"));
+    $("#back-to-templates").addEventListener("click", () => showView("templates"));
+
+    // Add text buttons
+    $all(".add-text-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        addText(this.getAttribute("data-text-type"));
+      });
+    });
+
+    // Add image
+    $("#btn-add-image").addEventListener("click", () => $("#image-upload").click());
+    $("#image-upload").addEventListener("change", function () {
+      if (this.files && this.files[0]) addImageFromFile(this.files[0]);
+      this.value = "";
+    });
+
+    // Background controls
+    $("#bg-color").addEventListener("input", function () { setBgColor(this.value); });
+    $("#btn-bg-upload").addEventListener("click", () => $("#bg-upload").click());
+    $("#bg-upload").addEventListener("change", function () {
+      if (this.files && this.files[0]) setBgImageFromFile(this.files[0]);
+      this.value = "";
+    });
+    $("#btn-bg-remove").addEventListener("click", removeBgImage);
+
+    // Top bar actions
+    $("#btn-undo").addEventListener("click", undo);
+    $("#btn-redo").addEventListener("click", redo);
+    $("#btn-download-image").addEventListener("click", exportImage);
+    $("#btn-download-pdf").addEventListener("click", exportPDF);
+
+    // Properties panel
+    $("#prop-text").addEventListener("input", function () { applyPropChange("content", this.value); });
+    $("#prop-text").addEventListener("change", () => saveState());
+    $("#prop-font-family").addEventListener("change", function () {
+      applyPropChange("fontFamily", this.value);
+      saveState();
+    });
+    $("#prop-font-size").addEventListener("input", function () {
+      $("#prop-font-size-val").textContent = this.value;
+      applyPropChange("fontSize", parseInt(this.value, 10));
+    });
+    $("#prop-font-size").addEventListener("change", () => saveState());
+    $("#prop-bold").addEventListener("click", function () {
+      if (state.selectedId == null) return;
+      const el = state.elements.find(x => x.id === state.selectedId);
+      if (!el) return;
+      el.bold = !el.bold;
+      this.classList.toggle("active", el.bold);
+      renderCanvas();
+      saveState();
+    });
+    $("#prop-italic").addEventListener("click", function () {
+      if (state.selectedId == null) return;
+      const el = state.elements.find(x => x.id === state.selectedId);
+      if (!el) return;
+      el.italic = !el.italic;
+      this.classList.toggle("active", el.italic);
+      renderCanvas();
+      saveState();
+    });
+    $("#prop-underline").addEventListener("click", function () {
+      if (state.selectedId == null) return;
+      const el = state.elements.find(x => x.id === state.selectedId);
+      if (!el) return;
+      el.underline = !el.underline;
+      this.classList.toggle("active", el.underline);
+      renderCanvas();
+      saveState();
+    });
+    $all(".align-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        if (state.selectedId == null) return;
+        const el = state.elements.find(x => x.id === state.selectedId);
+        if (!el) return;
+        el.align = this.getAttribute("data-align");
+        $all(".align-btn").forEach(b => b.classList.remove("active"));
+        this.classList.add("active");
+        renderCanvas();
+        saveState();
+      });
+    });
+    $("#prop-text-color").addEventListener("input", function () {
+      applyPropChange("color", this.value);
+    });
+    $("#prop-text-color").addEventListener("change", () => saveState());
+
+    $("#prop-x").addEventListener("input", function () {
+      if (state.selectedId == null) return;
+      const el = state.elements.find(x => x.id === state.selectedId);
+      if (el) { el.x = parseInt(this.value, 10) || 0; renderCanvas(); }
+    });
+    $("#prop-x").addEventListener("change", () => saveState());
+    $("#prop-y").addEventListener("input", function () {
+      if (state.selectedId == null) return;
+      const el = state.elements.find(x => x.id === state.selectedId);
+      if (el) { el.y = parseInt(this.value, 10) || 0; renderCanvas(); }
+    });
+    $("#prop-y").addEventListener("change", () => saveState());
+    $("#prop-w").addEventListener("input", function () {
+      if (state.selectedId == null) return;
+      const el = state.elements.find(x => x.id === state.selectedId);
+      if (el) { el.width = Math.max(10, parseInt(this.value, 10) || 10); renderCanvas(); }
+    });
+    $("#prop-w").addEventListener("change", () => saveState());
+    $("#prop-h").addEventListener("input", function () {
+      if (state.selectedId == null) return;
+      const el = state.elements.find(x => x.id === state.selectedId);
+      if (el) { el.height = Math.max(10, parseInt(this.value, 10) || 10); renderCanvas(); }
+    });
+    $("#prop-h").addEventListener("change", () => saveState());
+
+    $("#prop-rotation").addEventListener("input", function () {
+      $("#prop-rotation-val").textContent = this.value;
+      applyPropChange("rotation", parseInt(this.value, 10));
+    });
+    $("#prop-rotation").addEventListener("change", () => saveState());
+    $("#prop-opacity").addEventListener("input", function () {
+      $("#prop-opacity-val").textContent = this.value;
+      applyPropChange("opacity", parseInt(this.value, 10));
+    });
+    $("#prop-opacity").addEventListener("change", () => saveState());
+
+    $("#btn-delete-element").addEventListener("click", deleteSelected);
+    $("#btn-layer-up").addEventListener("click", bringForward);
+    $("#btn-layer-down").addEventListener("click", sendBackward);
+
+    // Canvas deselect
+    initCanvasDeselect();
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", function (e) {
+      if (state.currentView !== "editor") return;
+      const active = document.activeElement;
+      const isTyping = active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT" || active.getAttribute("contenteditable") === "true");
+      if (isTyping) return;
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.shiftKey) {
+        e.preventDefault();
+        undo();
+      } else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === "y" || (e.shiftKey && e.key.toLowerCase() === "z"))) {
+        e.preventDefault();
+        redo();
+      } else if (e.key === "Delete" || e.key === "Backspace") {
+        if (state.selectedId != null) {
+          e.preventDefault();
+          deleteSelected();
+        }
+      } else if (e.key === "Escape") {
+        deselectElement();
+      }
+    });
+
+    // Initialize undo/redo button states
+    updateUndoRedoButtons();
+  }
+
+  // Wait for DOM
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+})();
+
+</script>
+
+</body>
+</html>
